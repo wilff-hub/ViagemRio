@@ -1683,7 +1683,7 @@ NEWS.forEach(function(n){ n.nova=true; PLACES.push(n); P[n.id]=n; });
   aproxTxt:"Posição aproximada na Rua Sacadura Cabral; com internet, o app ajusta pelo endereço. O Google Maps usa o endereço completo.",
   desc:"Festa queer de Pré-Ano Novo na Saúde, na Zona Portuária, da noite de quarta até a manhã de quinta.",
   dica:"Evento confirmado. Fica longe do hotel: vá e volte de carro por aplicativo. Termina às 8h do dia 31, dia do Réveillon, então reserve a tarde para descansar.",
-  horario:"Quarta, 30/12, das 23h às 8h de quinta, 31/12.", preco:"A confirmar", custo:null, status:"ok", data:"2026-12-30", tags:["lgbt","noite"] };
+  horario:"Quarta, 30/12, das 23h às 8h de quinta, 31/12.", preco:"R$ 88 (ingresso comprado)", custo:88, status:"ok", data:"2026-12-30", tags:["lgbt","noite"] };
   PLACES.push(e); P[e.id]=e; })();
 
 /* ---------- Categorias para filtros e ícones ---------- */
@@ -1906,7 +1906,10 @@ DAYS.forEach(function(d){ if(d.k==="2026-12-28"){ d.tema="Zona Portuária e noit
 DEFAULT_PLAN["2026-12-30"].noite.push(["sindiqueer",1]);
 if((state.pv||0)<4){ var n30=state.plan["2026-12-30"].noite; if(!n30.some(function(x){ return x.id==="sindiqueer"; })) n30.push({ id:"sindiqueer", s:true }); }
 if((state.pv||0)<3){ state.plan["2026-12-28"].noite=NOITE28.map(function(x){ return { id:x[0], s:!!x[1] }; }); state.pv=3; }
-if((state.pv||0)<4){ state.pv=4; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+if((state.pv||0)<4){ state.pv=4; }
+/* v5: manhã do dia 31 vira descanso no hotel, depois da festa que vai até as 8h */
+DEFAULT_PLAN["2026-12-31"].manha=[["hotel",1],["praia-posto5",0],["cafe-ao-leu",0]];
+if((state.pv||0)<5){ state.plan["2026-12-31"].manha=DEFAULT_PLAN["2026-12-31"].manha.map(function(x){ return { id:x[0], s:!!x[1] }; }); state.pv=5; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
 /* ---------- Marcadores ---------- */
 var markers={}, selId=null, tab="map", filter="all", query="", region=null, dayK=DAYS[0].k, ordMap={}, lastShow={}, focusId=null;
@@ -2395,7 +2398,7 @@ function renderPlan(){
     else {
       html+='<div class="tl">';
       sel.forEach(function(x){ var p=P[x.id], c=C(p), leg;
-        if(p.id==="hotel") leg=(n>0?"Retorno ao hotel":"No hotel"); else if(c){ n++; leg="≈ "+km(hav(C(prev),c))+(prev.id==="hotel"?" do hotel":" do anterior"); } else leg="Local a confirmar";
+        if(p.id==="hotel") leg=(n>0?"Retorno ao hotel":(dayK==="2027-01-02"?"No hotel":"Descanso no hotel")); else if(c){ n++; leg="≈ "+km(hav(C(prev),c))+(prev.id==="hotel"?" do hotel":" do anterior"); } else leg="Local a confirmar";
         var pin=c && p.id!=="hotel";
         html+='<div class="it'+(pin?"":" nopin")+(focusId===p.id?" sel":"")+'" data-n="'+(pin?n:"")+'" data-focus="'+p.id+'" role="button" tabindex="0">'+phHtml(p)+'<span class="tx"><h4>'+esc(p.nome)+'</h4><span class="meta">'+esc(p.area)+'</span><span class="leg">'+esc(leg)+'</span></span><button class="go" data-open="'+p.id+'" aria-label="Detalhes">'+UI.chev+'</button></div>';
         if(c) prev=p;
