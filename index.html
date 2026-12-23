@@ -1838,7 +1838,8 @@ var sat = L.layerGroup([
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom:19, maxNativeZoom:18, attribution:"Imagens &copy; Esri, Maxar, Earthstar Geographics" }),
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom:19, maxNativeZoom:18 })
 ]);
-var base = carto.addTo(map), baseName="mapa"; grayRef.addTo(map);
+/* satélite é a vista padrão; o botão de camadas alterna para o mapa claro */
+var base = carto, baseName="sat"; sat.addTo(map); $("#layerBtn").classList.add("on");
 /* base vetorial embutida: aparece só se nenhum servidor de mapas responder */
 var land = L.layerGroup(), offLabels = L.layerGroup();
 GEO.land.forEach(function(rings){ L.polygon(rings,{ pane:"landPane", stroke:true, color:"#DCD3C3", weight:1, fillColor:"#EEE9DF", fillOpacity:1, interactive:false }).addTo(land); });
