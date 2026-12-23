@@ -9,7 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Rio">
 <title>Rio sem perrengue · Réveillon 2026/27</title>
-<script>try{if(localStorage.getItem("riomapa_tema")==="night"){document.documentElement.setAttribute("data-theme","night");document.querySelector('meta[name=theme-color]').content="#18384A";}}catch(e){}</script>
+<script>/* tema azul é o padrão; o claro só aparece se for escolhido no botão */
+(function(){ var th="night"; try{ if(localStorage.getItem("riomapa_tema")==="day") th="day"; }catch(e){}
+  if(th==="night"){ document.documentElement.setAttribute("data-theme","night"); document.querySelector('meta[name=theme-color]').content="#18384A"; } })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
