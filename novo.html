@@ -1677,6 +1677,14 @@ var NEWS = [
     wiki:[["pt","Parque Lage"]], sug:{ d:"2026-12-29", p:"manha" }, tags:["natureza"] }
 ];
 NEWS.forEach(function(n){ n.nova=true; PLACES.push(n); P[n.id]=n; });
+/* evento confirmado pelo viajante */
+(function(){ var e={ id:"sindiqueer", cat:"festa", ic:"festa", nome:"V de Viadão · Sindiqueer", area:"Saúde · Zona Portuária",
+  end:"Rua Sacadura Cabral, 154, Saúde", lat:-22.89770, lng:-43.18430, aprox:true,
+  aproxTxt:"Posição aproximada na Rua Sacadura Cabral; com internet, o app ajusta pelo endereço. O Google Maps usa o endereço completo.",
+  desc:"Festa queer de Pré-Ano Novo na Saúde, na Zona Portuária, da noite de quarta até a manhã de quinta.",
+  dica:"Evento confirmado. Fica longe do hotel: vá e volte de carro por aplicativo. Termina às 8h do dia 31, dia do Réveillon, então reserve a tarde para descansar.",
+  horario:"Quarta, 30/12, das 23h às 8h de quinta, 31/12.", preco:"A confirmar", custo:null, status:"ok", data:"2026-12-30", tags:["lgbt","noite"] };
+  PLACES.push(e); P[e.id]=e; })();
 
 /* ---------- Categorias para filtros e ícones ---------- */
 var GROUPS = {
@@ -1895,7 +1903,10 @@ function isFav(id){ return !!state.fav[id]; }
 var NOITE28=[["hotel",1],["rainbow",1],["deck-pestana",0],["arataca",0],["pink-flamingo",0],["angu-do-gomes",0],["tchiboom",0]];
 DEFAULT_PLAN["2026-12-28"].noite=NOITE28;
 DAYS.forEach(function(d){ if(d.k==="2026-12-28"){ d.tema="Zona Portuária e noite em Copacabana"; d.nota=d.nota.replace("À noite tem a roda gratuita da Pedra do Sal.","À noite, volta para o hotel e programa leve em Copacabana, perto de casa."); } });
-if((state.pv||0)<3){ state.plan["2026-12-28"].noite=NOITE28.map(function(x){ return { id:x[0], s:!!x[1] }; }); state.pv=3; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+DEFAULT_PLAN["2026-12-30"].noite.push(["sindiqueer",1]);
+if((state.pv||0)<4){ var n30=state.plan["2026-12-30"].noite; if(!n30.some(function(x){ return x.id==="sindiqueer"; })) n30.push({ id:"sindiqueer", s:true }); }
+if((state.pv||0)<3){ state.plan["2026-12-28"].noite=NOITE28.map(function(x){ return { id:x[0], s:!!x[1] }; }); state.pv=3; }
+if((state.pv||0)<4){ state.pv=4; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
 /* ---------- Marcadores ---------- */
 var markers={}, selId=null, tab="map", filter="all", query="", region=null, dayK=DAYS[0].k, ordMap={}, lastShow={}, focusId=null;
