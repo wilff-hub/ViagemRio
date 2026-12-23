@@ -714,7 +714,6 @@ a{color:inherit;text-decoration:none}
 .leaflet-container{font-family:var(--sans);background:var(--sea)}
 .leaflet-control-attribution{font-size:9px;background:rgba(255,253,249,.7)!important;border-radius:8px 0 0 0;color:var(--muted)}
 .leaflet-control-attribution a{color:var(--ocean)}
-.leaflet-layer.roads{filter:grayscale(1) brightness(1.7) contrast(1.05)}
 #app.sfull .leaflet-control-attribution{visibility:hidden}
 .leaflet-bottom.leaflet-right{bottom:calc(var(--tabH) + var(--sheetH,320px));transition:bottom .4s var(--ease)}
 .glass{background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
@@ -1764,13 +1763,13 @@ map.createPane("hlPane"); map.getPane("hlPane").style.zIndex=390;
 map.createPane("lblPane"); map.getPane("lblPane").style.zIndex=420; map.getPane("lblPane").style.pointerEvents="none";
 var R = L.Browser.retina ? "@2x" : "";
 var ATT_OSM='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
-/* mapa de ruas no estilo dos apps de mapa, carregado da internet; se o primeiro servidor falhar, tenta o do OpenStreetMap */
-var carto = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}"+R+".png", { subdomains:"abcd", maxZoom:19, attribution:ATT_OSM+' &copy; <a href="https://carto.com/attributions">CARTO</a>' });
+/* mapa de ruas (Esri World Street Map, sem chave); se não responder, tenta o do OpenStreetMap.
+   O CARTO Voyager passou a exigir chave em 2026; para voltar a ele, inclua ?key=SUA_CHAVE na URL e troque "carto" abaixo. */
+var carto = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom:19, maxNativeZoom:18, attribution:"Mapa: Esri, HERE, Garmin, USGS, NGA, "+ATT_OSM });
 var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:19, attribution:ATT_OSM });
+/* satélite com nomes de bairros e lugares, sem desenhar as ruas por cima */
 var sat = L.layerGroup([
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom:19, maxNativeZoom:18, attribution:"Imagens &copy; Esri, Maxar, Earthstar Geographics" }),
-  /* camada de ruas do satélite: o fornecedor desenha as vias em marrom; o filtro "roads" as deixa claras, como asfalto, mantendo os nomes em preto */
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", { maxZoom:19, maxNativeZoom:18, opacity:.9, className:"roads" }),
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom:19, maxNativeZoom:18 })
 ]);
 var base = carto.addTo(map), baseName="mapa";
