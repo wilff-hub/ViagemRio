@@ -1102,6 +1102,16 @@ a{color:inherit;text-decoration:none}
 .dh h2{margin:4px 0 8px;font:400 29px/1.08 var(--serif);color:var(--navy)}
 .dh p{margin:0;font-size:14px;color:#56656A;line-height:1.55}
 .dbtns{display:flex;gap:8px;padding:12px 18px 0}
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 18px 0}
+.wc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px 11px;border-radius:14px;background:var(--white);text-align:center}
+.wc small{font-size:11px;font-weight:500;letter-spacing:.3px;color:var(--muted)}
+.wc svg{width:28px;height:28px;color:var(--navy);margin:3px 0 1px}
+.wc b{font:400 26px/1 var(--serif);color:var(--navy)}
+.wc span{font-size:12px;color:var(--ink);line-height:1.25}
+.wc span.na{color:var(--muted);margin-top:10px}
+.wc em{font-style:normal;font-size:11.5px;color:var(--ocean)}
+.wxsrc{margin:6px 18px 0;font-size:11px;color:var(--muted)}
+.wx-empty{margin:16px 18px 0;padding:12px 14px;border-radius:14px;background:var(--white);font-size:13px;color:var(--muted)}
 .dbtns .btn{flex:1;padding:0 10px;height:42px;font-size:13.5px}
 .per{padding:22px 18px 0}
 .per-h{display:flex;align-items:center;gap:9px;margin-bottom:10px}
@@ -1878,6 +1888,12 @@ if(!state.fav){ state.fav={}; try{ var o4=JSON.parse(localStorage.getItem("riogu
 Object.keys(state.fav).forEach(function(k){ if(!P[k]) delete state.fav[k]; });
 function isFav(id){ return !!state.fav[id]; }
 
+/* ajuste do roteiro (v3): segunda, 28, sem a roda da Pedra do Sal; à noite, volta ao hotel e programa leve em Copacabana */
+var NOITE28=[["hotel",1],["rainbow",1],["deck-pestana",0],["arataca",0],["pink-flamingo",0],["angu-do-gomes",0],["tchiboom",0]];
+DEFAULT_PLAN["2026-12-28"].noite=NOITE28;
+DAYS.forEach(function(d){ if(d.k==="2026-12-28"){ d.tema="Zona Portuária e noite em Copacabana"; d.nota=d.nota.replace("À noite tem a roda gratuita da Pedra do Sal.","À noite, volta para o hotel e programa leve em Copacabana, perto de casa."); } });
+if((state.pv||0)<3){ state.plan["2026-12-28"].noite=NOITE28.map(function(x){ return { id:x[0], s:!!x[1] }; }); state.pv=3; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
 /* ---------- Marcadores ---------- */
 var markers={}, selId=null, tab="map", filter="all", query="", region=null, dayK=DAYS[0].k, ordMap={}, lastShow={}, focusId=null;
 (function(){ var now=new Date(); DAYS.forEach(function(d){ var dd=new Date(d.k+"T12:00:00-03:00"); if(Math.abs(dd-now)<43200000) dayK=d.k; }); })();
@@ -2282,6 +2298,68 @@ function removeFromPlan(id){
 function setPick(d,per,id,val){ state.plan[d][per].forEach(function(x){ if(x.id===id) x.s=val; }); save(); afterPlanChange(id); }
 function afterPlanChange(id){ if(routeOn) drawRoute(); applyMap(); renderChips(); if(!vDt.classList.contains("off-r") && selId) openDetail(selId); else render(); }
 
+/* ---------- Previsão do tempo (Open-Meteo, sem chave), por manhã, tarde e noite ---------- */
+var WX=null, wxState="idle", WKEY="riomapa_tempo";
+try{ var wc=JSON.parse(localStorage.getItem(WKEY)||"null"); if(wc && wc.time) WX=wc; }catch(e){}
+function loadWx(){
+  if(wxState==="loading") return;
+  if(WX && Date.now()-WX.t<3*3600e3){ wxState="ok"; return; }
+  wxState="loading";
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=-22.9761&longitude=-43.1919&hourly=temperature_2m,precipitation_probability,weather_code&timezone=America%2FSao_Paulo&forecast_days=16")
+    .then(function(r){ return r.ok?r.json():null; })
+    .then(function(j){ if(!j || !j.hourly || !j.hourly.time) throw new Error("sem dados");
+      WX={ t:Date.now(), time:j.hourly.time, temp:j.hourly.temperature_2m, pop:j.hourly.precipitation_probability||[], code:j.hourly.weather_code||[] };
+      try{ localStorage.setItem(WKEY, JSON.stringify(WX)); }catch(e){}
+      wxState="ok"; if(tab==="plan" && vDt.classList.contains("off-r")) renderPlan(); })
+    .catch(function(){ wxState=WX?"ok":"err"; if(tab==="plan" && vDt.classList.contains("off-r")) renderPlan(); });
+}
+var WX_PER=[["manha","Manhã",6,12],["tarde","Tarde",12,18],["noite","Noite",18,24]];
+function wxDay(k){
+  if(!WX) return null; var out={}, any=false;
+  WX_PER.forEach(function(pp){ var ts=[], ps=[], cs={};
+    WX.time.forEach(function(tm,i){ if(tm.slice(0,10)!==k) return; var h=+tm.slice(11,13); if(h<pp[2]||h>=pp[3]) return;
+      if(WX.temp[i]!=null) ts.push(WX.temp[i]); if(WX.pop[i]!=null) ps.push(WX.pop[i]); var c=WX.code[i]; if(c!=null) cs[c]=(cs[c]||0)+1; });
+    if(!ts.length){ out[pp[0]]=null; return; } any=true;
+    var code=+Object.keys(cs).sort(function(x,y){ return (cs[y]-cs[x]) || (y-x); })[0];
+    out[pp[0]]={ t:Math.round(ts.reduce(function(s,v){ return s+v; },0)/ts.length), p:ps.length?Math.round(Math.max.apply(null,ps)):null, c:isNaN(code)?null:code };
+  });
+  return any?out:null;
+}
+var WXI={
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+  moon:'<path d="M20 13.5A8 8 0 1 1 10.5 4a6.2 6.2 0 0 0 9.5 9.5z"/>',
+  part:'<path d="M8.5 5.2a3.6 3.6 0 0 1 5.6 2.4"/><path d="M8.5 2.3v.9M3.6 4.6l.7.6M2.6 9.3h1"/><path d="M7 19h10a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.3A2.9 2.9 0 0 0 7 19z"/>',
+  cloud:'<path d="M6.5 19h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 6.5 19z"/>',
+  fog:'<path d="M6.5 14h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 6.5 14z"/><path d="M5 18h14M7 21h10"/>',
+  drizzle:'<path d="M6.5 15h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 6.5 15z"/><path d="M9 18.5v.5M12 19.5v.5M15 18.5v.5"/>',
+  rain:'<path d="M6.5 14h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 6.5 14z"/><path d="m9 17-1 3M13 17l-1 3M17 17l-1 3"/>',
+  storm:'<path d="M6.5 14h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 6.5 14z"/><path d="m12.5 15-2 3.5h3l-2 3.5"/>'
+};
+function wxInfo(c, night){
+  if(c==null) return { i:"cloud", t:"Sem dado" };
+  if(c===0) return { i:night?"moon":"sun", t:"Céu limpo" };
+  if(c<=2) return { i:night?"moon":"part", t:"Poucas nuvens" };
+  if(c===3) return { i:"cloud", t:"Nublado" };
+  if(c===45||c===48) return { i:"fog", t:"Neblina" };
+  if(c>=51 && c<=57) return { i:"drizzle", t:"Garoa" };
+  if((c>=61 && c<=67)||(c>=80 && c<=82)) return { i:"rain", t:(c>=80?"Pancadas de chuva":"Chuva") };
+  if(c>=95) return { i:"storm", t:"Trovoadas" };
+  return { i:"cloud", t:"Nublado" };
+}
+function wxHtml(k){
+  var d=wxDay(k);
+  if(!d){
+    var msg = (wxState==="loading"||wxState==="idle") ? "Carregando a previsão do tempo…" : wxState==="err" ? "Sem conexão para carregar a previsão do tempo agora." : "A previsão deste dia ainda não saiu. Ela aparece até 16 dias antes.";
+    return '<div class="wx-empty">'+msg+'</div>';
+  }
+  var upd=new Date(WX.t), hh=("0"+upd.getHours()).slice(-2)+":"+("0"+upd.getMinutes()).slice(-2);
+  return '<div class="wx">'+WX_PER.map(function(pp){ var x=d[pp[0]];
+    if(!x) return '<div class="wc"><small>'+pp[1]+'</small><span class="na">Sem previsão</span></div>';
+    var inf=wxInfo(x.c, pp[0]==="noite");
+    return '<div class="wc"><small>'+pp[1]+'</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+WXI[inf.i]+'</svg><b>'+x.t+'°</b><span>'+inf.t+'</span>'+(x.p!=null?'<em>Chuva '+x.p+'%</em>':'')+'</div>'; }).join("")+
+    '</div><p class="wxsrc">Previsão Open-Meteo para Copacabana, atualizada às '+hh+'. Pode mudar até o dia.</p>';
+}
+
 /* ---------- Roteiro (timeline) ---------- */
 var routeOn=false, routeLayer=null, legsData=null, routeSeq=0;
 function countTxt(){ var now=new Date(), s=new Date("2026-12-26T00:00:00-03:00"), e=new Date("2027-01-02T12:00:00-03:00");
@@ -2291,6 +2369,7 @@ function renderPlan(){
   var html='<div class="ph-top"><div class="vh"><div><h2>Seu roteiro</h2><p>'+esc(countTxt())+' · 26/12 a 2/1</p></div><div class="acts"><button class="act" id="planFit">'+UI.map+'Dia no mapa</button>'+HIDE_BTN+'</div></div>'+
     '<div class="days" id="dayChips">'+DAYS.map(function(x){ return '<button class="dy'+(x.k===dayK?" on":"")+(x.k==="2026-12-31"?" rv":"")+'" data-day="'+x.k+'"><small>'+x.w+'</small><b>'+x.d+'</b></button>'; }).join("")+'</div></div>';
   html+='<div class="dh"><small>'+esc(d.full)+'</small><h2>'+esc(d.tema)+'</h2><p>'+esc(d.nota)+'</p></div>';
+  html+=wxHtml(dayK);
   html+='<div class="dbtns"><button class="btn '+(routeOn?"b-coral":"b-soft")+'" id="dayRoute">'+UI.route+(routeOn?"Ocultar trajeto":"Mostrar trajeto")+'</button></div>';
   var n=0, prev=HOTEL;
   PERIODS.forEach(function(per){
@@ -2302,7 +2381,7 @@ function renderPlan(){
     else {
       html+='<div class="tl">';
       sel.forEach(function(x){ var p=P[x.id], c=C(p), leg;
-        if(p.id==="hotel") leg="Pausa no hotel"; else if(c){ n++; leg="≈ "+km(hav(C(prev),c))+(prev.id==="hotel"?" do hotel":" do anterior"); } else leg="Local a confirmar";
+        if(p.id==="hotel") leg=(n>0?"Retorno ao hotel":"No hotel"); else if(c){ n++; leg="≈ "+km(hav(C(prev),c))+(prev.id==="hotel"?" do hotel":" do anterior"); } else leg="Local a confirmar";
         var pin=c && p.id!=="hotel";
         html+='<div class="it'+(pin?"":" nopin")+(focusId===p.id?" sel":"")+'" data-n="'+(pin?n:"")+'" data-focus="'+p.id+'" role="button" tabindex="0">'+phHtml(p)+'<span class="tx"><h4>'+esc(p.nome)+'</h4><span class="meta">'+esc(p.area)+'</span><span class="leg">'+esc(leg)+'</span></span><button class="go" data-open="'+p.id+'" aria-label="Detalhes">'+UI.chev+'</button></div>';
         if(c) prev=p;
@@ -2457,7 +2536,7 @@ $("#themeBtn").onclick=function(){ var n=document.documentElement.getAttribute("
 /* ---------- Início ---------- */
 renderChips(); updQuick(); updBadge(); update(false); setSnap("mid");
 setTimeout(function(){ var pts=PLACES.filter(function(p){ return p.has && p.reg && p.reg!=="norte"; }).map(C); fitPts(pts,14); updCtrls(); },150);
-setTimeout(refineGeocodes,2500);
+setTimeout(refineGeocodes,2500); loadWx();
 window.__app={ select:select, setTab:setTab, setSnap:setSnap, state:state, markers:markers, P:P, visible:visible, cluster:cluster, plain:plain, toggleFav:toggleFav, snap:function(){ return snap; } };
 })();
 
