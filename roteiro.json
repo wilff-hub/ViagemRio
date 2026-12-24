@@ -1,0 +1,1190 @@
+{
+  "versao": 1,
+  "atualizado": "2026-12-24T02:45:00-03:00",
+  "sobre": "Roteiro publicado de Rio sem perrengue. O site e o widget leem este arquivo. Em cada período, os itens com escolhido=true formam o roteiro; os demais são alternativas.",
+  "viagem": {
+    "titulo": "Rio sem perrengue · Réveillon 2026/27",
+    "inicio": "2026-12-26",
+    "fim": "2027-01-02",
+    "fuso": "America/Sao_Paulo",
+    "site": "https://wilff-hub.github.io/ViagemRio/",
+    "periodos": {
+      "manha": "Manhã",
+      "tarde": "Tarde",
+      "noite": "Noite"
+    },
+    "hotel": {
+      "id": "hotel",
+      "nome": "ibis Copacabana Posto 5",
+      "endereco": "Rua Xavier da Silveira, 82, Copacabana",
+      "lat": -22.97612,
+      "lng": -43.19187
+    }
+  },
+  "dias": [
+    {
+      "data": "2026-12-26",
+      "semana": "Sáb",
+      "dia": "26",
+      "titulo": "Sábado, 26 de dezembro",
+      "tema": "Chegada sem pressa",
+      "nota": "Dia de chegada: só tarde e noite, tudo a pé ou a poucos minutos do Posto 5.",
+      "periodos": {
+        "manha": [],
+        "tarde": [
+          {
+            "id": "forte-copacabana",
+            "nome": "Forte de Copacabana",
+            "area": "Copacabana · Posto 6",
+            "escolhido": true
+          },
+          {
+            "id": "colombo-forte",
+            "nome": "Confeitaria Colombo do Forte",
+            "area": "Copacabana · Posto 6",
+            "escolhido": false
+          },
+          {
+            "id": "praia-posto5",
+            "nome": "Areia do Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": false
+          }
+        ],
+        "noite": [
+          {
+            "id": "basha",
+            "nome": "Basha",
+            "area": "Copacabana · Lido",
+            "escolhido": true
+          },
+          {
+            "id": "la-cueva",
+            "nome": "Boate La Cueva",
+            "area": "Copacabana · Posto 5",
+            "escolhido": true
+          },
+          {
+            "id": "arataca",
+            "nome": "Arataca",
+            "area": "Copacabana",
+            "escolhido": false
+          },
+          {
+            "id": "pink-flamingo",
+            "nome": "Pink Flamingo",
+            "area": "Copacabana · Posto 6",
+            "escolhido": false
+          },
+          {
+            "id": "xlsior",
+            "nome": "Festa Black apresenta XLSIOR Mykonos",
+            "area": "Centro · Praça Mauá",
+            "escolhido": false
+          }
+        ]
+      }
+    },
+    {
+      "data": "2026-12-27",
+      "semana": "Dom",
+      "dia": "27",
+      "titulo": "Domingo, 27 de dezembro",
+      "tema": "Mirantes e Baía de Guanabara",
+      "nota": "Domingo o Museu do Amanhã é gratuito e costuma lotar, por isso ele ficou para segunda. O Centro fica tranquilo aos domingos; o Paço Imperial abre e a Ilha Fiscal tem passeios de quinta a domingo (confirmar).",
+      "periodos": {
+        "manha": [
+          {
+            "id": "forte-leme",
+            "nome": "Forte do Leme (Duque de Caxias)",
+            "area": "Leme",
+            "escolhido": true
+          },
+          {
+            "id": "cafe-ao-leu",
+            "nome": "Café ao Léu",
+            "area": "Copacabana · Posto 5",
+            "escolhido": false
+          },
+          {
+            "id": "praia-farme",
+            "nome": "Praia da Farme (Ipanema)",
+            "area": "Ipanema",
+            "escolhido": false
+          }
+        ],
+        "tarde": [
+          {
+            "id": "ilha-fiscal",
+            "nome": "Ilha Fiscal",
+            "area": "Centro · Baía de Guanabara",
+            "escolhido": true
+          },
+          {
+            "id": "paco-imperial",
+            "nome": "Paço Imperial",
+            "area": "Centro · Praça XV",
+            "escolhido": true
+          },
+          {
+            "id": "orla-conde",
+            "nome": "Orla Conde e Boulevard Olímpico",
+            "area": "Centro · Zona Portuária",
+            "escolhido": false
+          }
+        ],
+        "noite": [
+          {
+            "id": "black-pre",
+            "nome": "Festa Black Pré-NYE (open air)",
+            "area": "Local a confirmar",
+            "escolhido": false
+          },
+          {
+            "id": "zaza",
+            "nome": "Zaza Bistrô",
+            "area": "Ipanema",
+            "escolhido": false
+          }
+        ]
+      }
+    },
+    {
+      "data": "2026-12-28",
+      "semana": "Seg",
+      "dia": "28",
+      "titulo": "Segunda, 28 de dezembro",
+      "tema": "Zona Portuária e noite em Copacabana",
+      "nota": "Segunda é o melhor dia para o Museu do Amanhã (pago e mais vazio). O AquaRio fica a cerca de 15 minutos a pé, pela Orla Conde. O Forte de Copacabana fecha às segundas. À noite, volta para o hotel e programa leve em Copacabana, perto de casa.",
+      "periodos": {
+        "manha": [
+          {
+            "id": "museu-amanha",
+            "nome": "Museu do Amanhã",
+            "area": "Centro · Praça Mauá",
+            "escolhido": true
+          },
+          {
+            "id": "orla-conde",
+            "nome": "Orla Conde e Boulevard Olímpico",
+            "area": "Centro · Zona Portuária",
+            "escolhido": false
+          }
+        ],
+        "tarde": [
+          {
+            "id": "aquario",
+            "nome": "AquaRio",
+            "area": "Gamboa · Zona Portuária",
+            "escolhido": true
+          },
+          {
+            "id": "mar",
+            "nome": "MAR · Museu de Arte do Rio",
+            "area": "Centro · Praça Mauá",
+            "escolhido": false
+          },
+          {
+            "id": "coffee-five",
+            "nome": "Coffee Five",
+            "area": "Centro",
+            "escolhido": false
+          }
+        ],
+        "noite": [
+          {
+            "id": "hotel",
+            "nome": "ibis Copacabana Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": true
+          },
+          {
+            "id": "rainbow",
+            "nome": "Quiosque Rainbow",
+            "area": "Copacabana · Posto 2",
+            "escolhido": true
+          },
+          {
+            "id": "deck-pestana",
+            "nome": "Deck Bar · Pestana Rio Atlântica",
+            "area": "Copacabana",
+            "escolhido": false
+          },
+          {
+            "id": "arataca",
+            "nome": "Arataca",
+            "area": "Copacabana",
+            "escolhido": false
+          },
+          {
+            "id": "pink-flamingo",
+            "nome": "Pink Flamingo",
+            "area": "Copacabana · Posto 6",
+            "escolhido": false
+          },
+          {
+            "id": "tchiboom",
+            "nome": "Festa Tchiboom e Jungle",
+            "area": "Local a confirmar",
+            "escolhido": false
+          }
+        ]
+      }
+    },
+    {
+      "data": "2026-12-29",
+      "semana": "Ter",
+      "dia": "29",
+      "titulo": "Terça, 29 de dezembro",
+      "tema": "Verde, arte moderna e choro",
+      "nota": "Jardim Botânico logo na abertura, às 8h, quando está mais fresco e vazio. À tarde, o MAM fica no caminho de volta pelo Aterro. O CCBB fecha às terças. No Bip Bip, terça é dia de roda de choro.",
+      "periodos": {
+        "manha": [
+          {
+            "id": "jardim-botanico",
+            "nome": "Jardim Botânico do Rio",
+            "area": "Jardim Botânico",
+            "escolhido": true
+          },
+          {
+            "id": "forte-leme",
+            "nome": "Forte do Leme (Duque de Caxias)",
+            "area": "Leme",
+            "escolhido": false
+          },
+          {
+            "id": "mar",
+            "nome": "MAR · Museu de Arte do Rio",
+            "area": "Centro · Praça Mauá",
+            "escolhido": false
+          }
+        ],
+        "tarde": [
+          {
+            "id": "mam",
+            "nome": "MAM Rio",
+            "area": "Parque do Flamengo",
+            "escolhido": true
+          },
+          {
+            "id": "mar",
+            "nome": "MAR · Museu de Arte do Rio",
+            "area": "Centro · Praça Mauá",
+            "escolhido": false
+          }
+        ],
+        "noite": [
+          {
+            "id": "isabel-lounge",
+            "nome": "Isabel Lounge · Hilton",
+            "area": "Leme",
+            "escolhido": true
+          },
+          {
+            "id": "oculto",
+            "nome": "Festa Oculto",
+            "area": "Local a confirmar",
+            "escolhido": false
+          }
+        ]
+      }
+    },
+    {
+      "data": "2026-12-30",
+      "semana": "Qua",
+      "dia": "30",
+      "titulo": "Quarta, 30 de dezembro",
+      "tema": "Centro histórico a pé",
+      "nota": "O Museu do Amanhã fecha às quartas. Bom dia para Real Gabinete, Confeitaria Colombo, CCBB e Paço Imperial, todos próximos entre si.",
+      "periodos": {
+        "manha": [
+          {
+            "id": "cafe-ao-leu",
+            "nome": "Café ao Léu",
+            "area": "Copacabana · Posto 5",
+            "escolhido": true
+          },
+          {
+            "id": "praia-posto5",
+            "nome": "Areia do Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": false
+          }
+        ],
+        "tarde": [
+          {
+            "id": "real-gabinete",
+            "nome": "Real Gabinete Português de Leitura",
+            "area": "Centro",
+            "escolhido": true
+          },
+          {
+            "id": "colombo-centro",
+            "nome": "Confeitaria Colombo (Centro)",
+            "area": "Centro",
+            "escolhido": true
+          },
+          {
+            "id": "ccbb",
+            "nome": "CCBB Rio",
+            "area": "Centro",
+            "escolhido": false
+          },
+          {
+            "id": "casa-cave",
+            "nome": "Casa Cavé",
+            "area": "Centro",
+            "escolhido": false
+          },
+          {
+            "id": "paco-imperial",
+            "nome": "Paço Imperial",
+            "area": "Centro · Praça XV",
+            "escolhido": false
+          },
+          {
+            "id": "museu-nacional",
+            "nome": "Museu Nacional (visita parcial)",
+            "area": "São Cristóvão",
+            "escolhido": false
+          }
+        ],
+        "noite": [
+          {
+            "id": "deck-pestana",
+            "nome": "Deck Bar · Pestana Rio Atlântica",
+            "area": "Copacabana",
+            "escolhido": true
+          },
+          {
+            "id": "zaza",
+            "nome": "Zaza Bistrô",
+            "area": "Ipanema",
+            "escolhido": false
+          },
+          {
+            "id": "guapo",
+            "nome": "GUAPO: Playground",
+            "area": "Local a confirmar",
+            "escolhido": false
+          },
+          {
+            "id": "ravetheworld",
+            "nome": "RAVETHEWORLD com Alok",
+            "area": "Festival de Verão Rio",
+            "escolhido": false
+          },
+          {
+            "id": "sindiqueer",
+            "nome": "V de Viadão · Sindiqueer",
+            "area": "Saúde · Zona Portuária",
+            "escolhido": true
+          }
+        ]
+      }
+    },
+    {
+      "data": "2026-12-31",
+      "semana": "Qui",
+      "dia": "31",
+      "titulo": "Quinta, 31 de dezembro",
+      "tema": "Réveillon no Posto 5",
+      "nota": "A orla de Copacabana é fechada para carros ao longo do dia (horários oficiais a confirmar). Planeje tudo a pé a partir do hotel e evite compromissos longe à tarde. No último ano, o AquaRio fechou às 15h no dia 31.",
+      "periodos": {
+        "manha": [
+          {
+            "id": "hotel",
+            "nome": "ibis Copacabana Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": true
+          },
+          {
+            "id": "praia-posto5",
+            "nome": "Areia do Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": false
+          },
+          {
+            "id": "cafe-ao-leu",
+            "nome": "Café ao Léu",
+            "area": "Copacabana · Posto 5",
+            "escolhido": false
+          }
+        ],
+        "tarde": [
+          {
+            "id": "baalbeck",
+            "nome": "Baalbeck Delícias Árabes",
+            "area": "Copacabana",
+            "escolhido": true
+          },
+          {
+            "id": "hotel",
+            "nome": "ibis Copacabana Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": true
+          }
+        ],
+        "noite": [
+          {
+            "id": "reveillon-pink",
+            "nome": "Réveillon Pink Flamingo 2027",
+            "area": "Copacabana · Posto 6",
+            "escolhido": true
+          },
+          {
+            "id": "reveillon-posto5",
+            "nome": "Virada na areia do Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": false
+          },
+          {
+            "id": "reveillon-cheers",
+            "nome": "Réveillon Cheers 2027",
+            "area": "Centro · Museu do Amanhã",
+            "escolhido": false
+          },
+          {
+            "id": "reveillon-blk",
+            "nome": "Réveillon BLK Rio (Festa Black)",
+            "area": "Glória · Marina da Glória",
+            "escolhido": false
+          },
+          {
+            "id": "white-rooftop",
+            "nome": "White Rooftop Réveillon · Santa Teresa",
+            "area": "Santa Teresa",
+            "escolhido": false
+          }
+        ]
+      }
+    },
+    {
+      "data": "2027-01-01",
+      "semana": "Sex",
+      "dia": "01",
+      "titulo": "Sexta, 1º de janeiro",
+      "tema": "Feriado e recuperação",
+      "nota": "No último 1º de janeiro, Museu do Amanhã, MAR, CCBB, Jardim Botânico e até o Forte de Copacabana não abriram. Dia de descanso, praia e programação perto do hotel.",
+      "periodos": {
+        "manha": [
+          {
+            "id": "hotel",
+            "nome": "ibis Copacabana Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": true
+          },
+          {
+            "id": "cafe-ao-leu",
+            "nome": "Café ao Léu",
+            "area": "Copacabana · Posto 5",
+            "escolhido": false
+          }
+        ],
+        "tarde": [
+          {
+            "id": "praia-farme",
+            "nome": "Praia da Farme (Ipanema)",
+            "area": "Ipanema",
+            "escolhido": true
+          },
+          {
+            "id": "praia-posto5",
+            "nome": "Areia do Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": false
+          }
+        ],
+        "noite": [
+          {
+            "id": "galeria-cafe",
+            "nome": "Galeria Café",
+            "area": "Ipanema",
+            "escolhido": true
+          },
+          {
+            "id": "festa-raro",
+            "nome": "Festa Raro",
+            "area": "Centro · Praça Mauá",
+            "escolhido": false
+          },
+          {
+            "id": "welcome-rio",
+            "nome": "Welcome Rio 2027",
+            "area": "Local a confirmar",
+            "escolhido": false
+          },
+          {
+            "id": "tau-bar",
+            "nome": "Tau Bar Club",
+            "area": "Copacabana · Posto 6",
+            "escolhido": false
+          }
+        ]
+      }
+    },
+    {
+      "data": "2027-01-02",
+      "semana": "Sáb",
+      "dia": "02",
+      "titulo": "Sábado, 2 de janeiro",
+      "tema": "Café e aeroporto",
+      "nota": "Voo pela manhã: só café da manhã e deslocamento. Confirme o aeroporto (Galeão ou Santos Dumont) e saia com folga.",
+      "periodos": {
+        "manha": [
+          {
+            "id": "hotel",
+            "nome": "ibis Copacabana Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": true
+          },
+          {
+            "id": "aeroporto",
+            "nome": "Saída para o aeroporto",
+            "area": "Galeão ou Santos Dumont",
+            "escolhido": true
+          }
+        ],
+        "tarde": [],
+        "noite": []
+      }
+    }
+  ],
+  "lugares": {
+    "forte-copacabana": {
+      "nome": "Forte de Copacabana",
+      "categoria": "arlivre",
+      "categoria_nome": "Praias e natureza",
+      "area": "Copacabana · Posto 6",
+      "endereco": "Praça Coronel Eugênio Franco, 1, Posto 6, Copacabana",
+      "lat": -22.9861,
+      "lng": -43.1871,
+      "horario": "Terça a domingo, das 10h às 19h. Fecha às segundas. No último fim de ano não abriu em 24, 25 e 31/12 nem em 1º/01.",
+      "preco": "R$ 10 inteira, R$ 5 meia (dinheiro ou Pix)",
+      "descricao": "Fortificação histórica na ponta da praia, com museu do Exército e mesas na mureta com vista para toda a orla de Copacabana.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Forte%20de%20Copacabana%2C%20Pra%C3%A7a%20Coronel%20Eug%C3%AAnio%20Franco%2C%201%2C%20Posto%206%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "colombo-forte": {
+      "nome": "Confeitaria Colombo do Forte",
+      "categoria": "cafe",
+      "categoria_nome": "Café",
+      "area": "Copacabana · Posto 6",
+      "endereco": "Forte de Copacabana, Praça Coronel Eugênio Franco, 1",
+      "lat": -22.98625,
+      "lng": -43.18745,
+      "horario": "Segue o horário do Forte (terça a domingo). No último ano o Forte fechou em 31/12 e 1º/01.",
+      "preco": "Entrada do Forte + consumo (preços a confirmar)",
+      "descricao": "Filial da centenária Colombo dentro do Forte, com mesas ao ar livre e vista do Pão de Açúcar e da praia.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Confeitaria%20Colombo%20do%20Forte%2C%20Forte%20de%20Copacabana%2C%20Pra%C3%A7a%20Coronel%20Eug%C3%AAnio%20Franco%2C%201%2C%20Rio%20de%20Janeiro"
+    },
+    "praia-posto5": {
+      "nome": "Areia do Posto 5",
+      "categoria": "arlivre",
+      "categoria_nome": "Praias e natureza",
+      "area": "Copacabana · Posto 5",
+      "endereco": "Av. Atlântica, altura da Rua Xavier da Silveira",
+      "lat": -22.979,
+      "lng": -43.1876,
+      "aproximado": true,
+      "horario": "Livre",
+      "preco": "Gratuito",
+      "descricao": "A praia em frente ao seu hotel. De manhã cedo é mais vazia e o mar costuma estar mais calmo.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Areia%20do%20Posto%205%2C%20Av.%20Atl%C3%A2ntica%2C%20altura%20da%20Rua%20Xavier%20da%20Silveira%2C%20Rio%20de%20Janeiro"
+    },
+    "basha": {
+      "nome": "Basha",
+      "categoria": "restaurante",
+      "categoria_nome": "Gastronomia",
+      "area": "Copacabana · Lido",
+      "endereco": "Av. Nossa Senhora de Copacabana, 198, Copacabana",
+      "lat": -22.965,
+      "lng": -43.1768,
+      "aproximado": true,
+      "cozinha": "Libanesa",
+      "horario": "Por volta das 10h às 23h (confirmar dias e horários de fim de ano).",
+      "preco": "A confirmar",
+      "descricao": "Restaurante libanês de porções generosas, com falafel e homus muito elogiados e cardápio com opções veganas e vegetarianas identificadas.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Basha%2C%20Av.%20Nossa%20Senhora%20de%20Copacabana%2C%20198%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "la-cueva": {
+      "nome": "Boate La Cueva",
+      "categoria": "lgbt",
+      "categoria_nome": "Experiência LGBT",
+      "area": "Copacabana · Posto 5",
+      "endereco": "Rua Miguel Lemos, 51, subsolo, Copacabana",
+      "lat": -22.9774,
+      "lng": -43.1904,
+      "aproximado": true,
+      "horario": "Terça a quinta, 22h às 4h; sexta e sábado, 22h às 5h; domingo, 22h às 4h; fecha às segundas (confirmar).",
+      "preco": "A confirmar",
+      "descricao": "Bar e boate de 1964, a casa gay mais antiga de Copacabana. Público mais maduro e bears, com pop, brasilidades e retrô.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Boate%20La%20Cueva%2C%20Rua%20Miguel%20Lemos%2C%2051%2C%20subsolo%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "arataca": {
+      "nome": "Arataca",
+      "categoria": "restaurante",
+      "categoria_nome": "Gastronomia",
+      "area": "Copacabana",
+      "endereco": "Rua Domingos Ferreira, 41, Copacabana",
+      "lat": -22.9725,
+      "lng": -43.187,
+      "aproximado": true,
+      "horario": "A confirmar",
+      "preco": "Bom custo-benefício (valores a confirmar)",
+      "descricao": "Casa de culinária do Norte, com sabores da Amazônia, listada pelo Visit Rio entre os bons e baratos de Copacabana.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Arataca%2C%20Rua%20Domingos%20Ferreira%2C%2041%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "pink-flamingo": {
+      "nome": "Pink Flamingo",
+      "categoria": "lgbt",
+      "categoria_nome": "Experiência LGBT",
+      "area": "Copacabana · Posto 6",
+      "endereco": "Rua Raul Pompéia, 102, Copacabana",
+      "lat": -22.9843,
+      "lng": -43.1918,
+      "aproximado": true,
+      "horario": "Segunda a quinta, 21h às 4h; sexta e sábado, 21h às 5h30; domingo, 21h às 4h (confirmar).",
+      "preco": "Ingresso antecipado a partir de cerca de R$ 34 (noites comuns)",
+      "descricao": "Boate LGBTQIA+ de Copacabana conhecida pelos shows de drag queens seguidos de DJs pop. Agora no novo endereço da Raul Pompéia, a uma caminhada curta do hotel.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Pink%20Flamingo%2C%20Rua%20Raul%20Pomp%C3%A9ia%2C%20102%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "xlsior": {
+      "nome": "Festa Black apresenta XLSIOR Mykonos",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Centro · Praça Mauá",
+      "endereco": "Edifício Touring, Zona Portuária",
+      "lat": -22.8946,
+      "lng": -43.1813,
+      "horario": "26/12, a partir das 21h.",
+      "preco": "A confirmar",
+      "descricao": "Abertura do BLK Summer Festival: festa de circuito com a marca XLSIOR, de Mykonos, e DJs como Manuel Coby e Chris Turina.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Festa%20Black%20apresenta%20XLSIOR%20Mykonos%2C%20Edif%C3%ADcio%20Touring%2C%20Zona%20Portu%C3%A1ria%2C%20Rio%20de%20Janeiro"
+    },
+    "forte-leme": {
+      "nome": "Forte do Leme (Duque de Caxias)",
+      "categoria": "arlivre",
+      "categoria_nome": "Praias e natureza",
+      "area": "Leme",
+      "endereco": "Praça Almirante Júlio de Noronha, Leme",
+      "lat": -22.96385,
+      "lng": -43.16775,
+      "aproximado": true,
+      "horario": "Terça a domingo, das 9h30 às 16h. Fecha às segundas.",
+      "preco": "R$ 10 inteira (gratuito às terças)",
+      "descricao": "Trilha curta e fácil, em subida pavimentada, até um mirante com Copacabana, Pão de Açúcar e Cristo no mesmo enquadramento. Muito menos cheio que os mirantes clássicos.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Forte%20do%20Leme%20(Duque%20de%20Caxias)%2C%20Pra%C3%A7a%20Almirante%20J%C3%BAlio%20de%20Noronha%2C%20Leme%2C%20Rio%20de%20Janeiro"
+    },
+    "cafe-ao-leu": {
+      "nome": "Café ao Léu",
+      "categoria": "cafe",
+      "categoria_nome": "Café",
+      "area": "Copacabana · Posto 5",
+      "endereco": "Rua Almirante Gonçalves, 50, loja L, Copacabana",
+      "lat": -22.98135,
+      "lng": -43.18965,
+      "aproximado": true,
+      "horario": "A confirmar",
+      "preco": "A confirmar",
+      "descricao": "Pequena cafeteria de cafés especiais com marca própria, que nomeia os grãos pelos produtores. Já foi eleita a casa com o melhor café do Rio (Veja Comer e Beber 2019/2020) e segue citada em rankings recentes.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20ao%20L%C3%A9u%2C%20Rua%20Almirante%20Gon%C3%A7alves%2C%2050%2C%20loja%20L%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "praia-farme": {
+      "nome": "Praia da Farme (Ipanema)",
+      "categoria": "lgbt",
+      "categoria_nome": "Experiência LGBT",
+      "area": "Ipanema",
+      "endereco": "Praia de Ipanema, em frente à Rua Farme de Amoedo",
+      "lat": -22.98665,
+      "lng": -43.20045,
+      "horario": "Livre",
+      "preco": "Gratuito",
+      "descricao": "Trecho LGBT da praia de Ipanema, marcado pelas bandeiras de arco-íris. É onde muita gente distribui convites das festas da semana.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Praia%20da%20Farme%20(Ipanema)%2C%20Praia%20de%20Ipanema%2C%20em%20frente%20%C3%A0%20Rua%20Farme%20de%20Amoedo%2C%20Rio%20de%20Janeiro"
+    },
+    "ilha-fiscal": {
+      "nome": "Ilha Fiscal",
+      "categoria": "cultura",
+      "categoria_nome": "Cultura e história",
+      "area": "Centro · Baía de Guanabara",
+      "endereco": "Espaço Cultural da Marinha, Av. Alfred Agache, s/nº, Centro",
+      "lat": -22.8996,
+      "lng": -43.1733,
+      "aproximado": true,
+      "horario": "Quinta a domingo, saídas por volta de 12h45, 14h15 e 15h30 (confirmar).",
+      "preco": "R$ 30 meia-entrada em jul/2026; inteira a confirmar",
+      "descricao": "Castelinho na Baía de Guanabara onde aconteceu o \"último baile do Império\", em 1889. O passeio guiado sai de barco do Espaço Cultural da Marinha.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Ilha%20Fiscal%2C%20Espa%C3%A7o%20Cultural%20da%20Marinha%2C%20Av.%20Alfred%20Agache%2C%20s%2Fn%C2%BA%2C%20Centro%2C%20Rio%20de%20Janeiro"
+    },
+    "paco-imperial": {
+      "nome": "Paço Imperial",
+      "categoria": "cultura",
+      "categoria_nome": "Cultura e história",
+      "area": "Centro · Praça XV",
+      "endereco": "Praça Quinze de Novembro, 48, Centro",
+      "lat": -22.9036,
+      "lng": -43.1742,
+      "horario": "Terça a domingo e feriados, 12h às 18h. Exposição de dezembro a confirmar.",
+      "preco": "Gratuito",
+      "descricao": "Antiga sede do poder colonial e imperial, do século XVIII, hoje centro cultural com exposições gratuitas, livraria e bistrô no pátio.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Pa%C3%A7o%20Imperial%2C%20Pra%C3%A7a%20Quinze%20de%20Novembro%2C%2048%2C%20Centro%2C%20Rio%20de%20Janeiro"
+    },
+    "orla-conde": {
+      "nome": "Orla Conde e Boulevard Olímpico",
+      "categoria": "arlivre",
+      "categoria_nome": "Praias e natureza",
+      "area": "Centro · Zona Portuária",
+      "endereco": "Orla Prefeito Luiz Paulo Conde, Saúde",
+      "lat": -22.8952,
+      "lng": -43.1858,
+      "horario": "Livre",
+      "preco": "Gratuito",
+      "descricao": "Calçadão à beira da baía entre a Praça Mauá e a Praça XV, com grandes murais de arte urbana, como o Etnias, de Eduardo Kobra. Excelente para fotografar.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Orla%20Conde%20e%20Boulevard%20Ol%C3%ADmpico%2C%20Orla%20Prefeito%20Luiz%20Paulo%20Conde%2C%20Sa%C3%BAde%2C%20Rio%20de%20Janeiro"
+    },
+    "black-pre": {
+      "nome": "Festa Black Pré-NYE (open air)",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Local a confirmar",
+      "endereco": "Local a confirmar",
+      "horario": "27/12 (horário a confirmar).",
+      "preco": "A confirmar",
+      "descricao": "Edição ao ar livre da Festa Black, com Allison Nunes, John W e Karol Figueiredo, entre outros DJs.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Festa%20Black%20Pr%C3%A9-NYE%20(open%20air)%2C%20Local%20a%20confirmar%2C%20Rio%20de%20Janeiro"
+    },
+    "zaza": {
+      "nome": "Zaza Bistrô",
+      "categoria": "restaurante",
+      "categoria_nome": "Gastronomia",
+      "area": "Ipanema",
+      "endereco": "Rua Joana Angélica, 40, Ipanema",
+      "lat": -22.9858,
+      "lng": -43.2032,
+      "aproximado": true,
+      "cozinha": "Bistrô",
+      "horario": "Segunda a quinta, 12h às 0h; sexta a domingo, 12h às 0h30 (confirmar).",
+      "preco": "Médio a alto (valores a confirmar)",
+      "descricao": "Bistrô LGBT-friendly em Ipanema, com coquetéis e clima descontraído. Combina com fim de tarde na Praia da Farme.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Zaza%20Bistr%C3%B4%2C%20Rua%20Joana%20Ang%C3%A9lica%2C%2040%2C%20Ipanema%2C%20Rio%20de%20Janeiro"
+    },
+    "museu-amanha": {
+      "nome": "Museu do Amanhã",
+      "categoria": "cultura",
+      "categoria_nome": "Cultura e história",
+      "area": "Centro · Praça Mauá",
+      "endereco": "Praça Mauá, 1, Centro",
+      "lat": -22.89395,
+      "lng": -43.17945,
+      "horario": "Quinta a terça, 10h às 18h (última entrada às 17h). Fecha às quartas. No último ano não abriu em 25/12 e 1º/01.",
+      "preco": "R$ 50 inteira, R$ 25 meia (valores de 2026). Gratuito aos domingos e feriados nacionais.",
+      "descricao": "Museu de ciências com arquitetura de Santiago Calatrava sobre a Baía de Guanabara. Além da exposição principal \"Do Cosmos a Nós\", ganhou em dezembro de 2025 a mostra permanente \"Oceano: o mundo é um arquipélago\".",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Museu%20do%20Amanh%C3%A3%2C%20Pra%C3%A7a%20Mau%C3%A1%2C%201%2C%20Centro%2C%20Rio%20de%20Janeiro"
+    },
+    "aquario": {
+      "nome": "AquaRio",
+      "categoria": "cultura",
+      "categoria_nome": "Cultura e história",
+      "area": "Gamboa · Zona Portuária",
+      "endereco": "Praça Muhammad Ali, s/nº, Gamboa",
+      "lat": -22.89315,
+      "lng": -43.19245,
+      "horario": "Segunda a sexta, 9h às 17h (última entrada às 16h); sábados, domingos e feriados, 9h às 18h. No último réveillon: 31/12 até 15h e 1º/01 das 12h às 18h.",
+      "preco": "R$ 160 na bilheteria; R$ 140 comprando antes pelo site (inteira, confirmar)",
+      "descricao": "Maior aquário marinho da América do Sul, com o grande tanque oceânico e um túnel subaquático.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=AquaRio%2C%20Pra%C3%A7a%20Muhammad%20Ali%2C%20s%2Fn%C2%BA%2C%20Gamboa%2C%20Rio%20de%20Janeiro"
+    },
+    "mar": {
+      "nome": "MAR · Museu de Arte do Rio",
+      "categoria": "cultura",
+      "categoria_nome": "Cultura e história",
+      "area": "Centro · Praça Mauá",
+      "endereco": "Praça Mauá, 5, Centro",
+      "lat": -22.8964,
+      "lng": -43.18185,
+      "horario": "Costuma abrir de terça a domingo, das 11h às 18h (confirmar). No último ano não abriu em 25/12 e 1º/01.",
+      "preco": "R$ 20 inteira, R$ 10 meia; costuma ser gratuito às terças (confirmar)",
+      "descricao": "Museu de arte com a cobertura ondulada que lembra o mar e um terraço com vista para a baía. Todas as exposições são temporárias.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=MAR%20%C2%B7%20Museu%20de%20Arte%20do%20Rio%2C%20Pra%C3%A7a%20Mau%C3%A1%2C%205%2C%20Centro%2C%20Rio%20de%20Janeiro"
+    },
+    "coffee-five": {
+      "nome": "Coffee Five",
+      "categoria": "cafe",
+      "categoria_nome": "Café",
+      "area": "Centro",
+      "endereco": "Rua da Quitanda, 86, Centro",
+      "lat": -22.9025,
+      "lng": -43.1774,
+      "aproximado": true,
+      "horario": "A confirmar (Centro costuma ter horário de dias úteis)",
+      "preco": "A confirmar",
+      "descricao": "Quiosque de cafés especiais no antigo prédio da Sul América Seguros. Eleito o melhor café do Brasil no The Best Coffee Shops Brasil 2026 e 92º no ranking mundial.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Coffee%20Five%2C%20Rua%20da%20Quitanda%2C%2086%2C%20Centro%2C%20Rio%20de%20Janeiro"
+    },
+    "hotel": {
+      "nome": "ibis Copacabana Posto 5",
+      "categoria": "hotel",
+      "categoria_nome": "Hospedagem",
+      "area": "Copacabana · Posto 5",
+      "endereco": "Rua Xavier da Silveira, 82, Copacabana",
+      "lat": -22.97612,
+      "lng": -43.19187,
+      "horario": "Check-in em 26/12 e check-out em 02/01.",
+      "preco": "Já reservado",
+      "descricao": "Sua base. A estação de metrô Cantagalo fica ao lado e a praia a poucos minutos a pé.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=ibis%20Copacabana%20Posto%205%2C%20Rua%20Xavier%20da%20Silveira%2C%2082%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "rainbow": {
+      "nome": "Quiosque Rainbow",
+      "categoria": "lgbt",
+      "categoria_nome": "Experiência LGBT",
+      "area": "Copacabana · Posto 2",
+      "endereco": "Av. Atlântica, em frente ao Copacabana Palace",
+      "lat": -22.9674,
+      "lng": -43.1781,
+      "horario": "Domingo a quinta, 8h às 0h; sexta e sábado, 8h à 1h (confirmar).",
+      "preco": "Consumo (valores a confirmar)",
+      "descricao": "Quiosque LGBT na orla, ponto de encontro tradicional para drinques e petiscos depois da praia.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Quiosque%20Rainbow%2C%20Av.%20Atl%C3%A2ntica%2C%20em%20frente%20ao%20Copacabana%20Palace%2C%20Rio%20de%20Janeiro"
+    },
+    "deck-pestana": {
+      "nome": "Deck Bar · Pestana Rio Atlântica",
+      "categoria": "bar",
+      "categoria_nome": "Bar",
+      "area": "Copacabana",
+      "endereco": "Av. Atlântica, 2964, Copacabana",
+      "lat": -22.9756,
+      "lng": -43.1847,
+      "aproximado": true,
+      "horario": "A confirmar",
+      "preco": "Consumo (valores a confirmar)",
+      "descricao": "Bar na cobertura do Pestana, aberto ao público, com vista panorâmica da praia e do Pão de Açúcar. Bom para um drinque no pôr do sol.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Deck%20Bar%20%C2%B7%20Pestana%20Rio%20Atl%C3%A2ntica%2C%20Av.%20Atl%C3%A2ntica%2C%202964%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "tchiboom": {
+      "nome": "Festa Tchiboom e Jungle",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Local a confirmar",
+      "endereco": "Local a confirmar",
+      "horario": "28/12 (a confirmar).",
+      "preco": "A confirmar",
+      "descricao": "Festa LGBT listada no calendário de circuito de fim de ano no Rio.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Festa%20Tchiboom%20e%20Jungle%2C%20Local%20a%20confirmar%2C%20Rio%20de%20Janeiro"
+    },
+    "jardim-botanico": {
+      "nome": "Jardim Botânico do Rio",
+      "categoria": "arlivre",
+      "categoria_nome": "Praias e natureza",
+      "area": "Jardim Botânico",
+      "endereco": "Rua Jardim Botânico, 1008, Jardim Botânico",
+      "lat": -22.96745,
+      "lng": -43.2242,
+      "horario": "Quinta a terça, das 8h às 17h; quarta, das 11h às 17h. Em 31/12, das 8h às 14h. Fechado em 25/12 e 1º/01.",
+      "preco": "R$ 40 para residentes no Brasil; R$ 80 para estrangeiros",
+      "descricao": "Arboreto fundado em 1808, com a famosa aleia de palmeiras imperiais, estufas, orquidário, lago das vitórias-régias e trechos de mata. Passeio plano, à sombra e muito tranquilo em dia útil cedo.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Jardim%20Bot%C3%A2nico%20do%20Rio%2C%20Rua%20Jardim%20Bot%C3%A2nico%2C%201008%2C%20Jardim%20Bot%C3%A2nico%2C%20Rio%20de%20Janeiro"
+    },
+    "mam": {
+      "nome": "MAM Rio",
+      "categoria": "cultura",
+      "categoria_nome": "Cultura e história",
+      "area": "Parque do Flamengo",
+      "endereco": "Av. Infante Dom Henrique, 85, Parque do Flamengo",
+      "lat": -22.9136,
+      "lng": -43.1714,
+      "horario": "Fecha às segundas. Horários e ingressos a confirmar.",
+      "preco": "A confirmar",
+      "descricao": "Prédio modernista de Affonso Eduardo Reidy no Aterro, um dos melhores lugares do Rio para fotografar arquitetura. A exposição \"Carnaval como método\" fica até fevereiro de 2027.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=MAM%20Rio%2C%20Av.%20Infante%20Dom%20Henrique%2C%2085%2C%20Parque%20do%20Flamengo%2C%20Rio%20de%20Janeiro"
+    },
+    "isabel-lounge": {
+      "nome": "Isabel Lounge · Hilton",
+      "categoria": "bar",
+      "categoria_nome": "Bar",
+      "area": "Leme",
+      "endereco": "Av. Atlântica, 1020, Leme",
+      "lat": -22.9637,
+      "lng": -43.173,
+      "aproximado": true,
+      "horario": "19h às 23h, segundo a divulgação do hotel (confirmar para dezembro).",
+      "preco": "Consumo (valores a confirmar)",
+      "descricao": "Rooftop no 39º andar do Hilton Copacabana, com Pão de Açúcar, Cristo e praia no mesmo olhar.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Isabel%20Lounge%20%C2%B7%20Hilton%2C%20Av.%20Atl%C3%A2ntica%2C%201020%2C%20Leme%2C%20Rio%20de%20Janeiro"
+    },
+    "oculto": {
+      "nome": "Festa Oculto",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Local a confirmar",
+      "endereco": "Local a confirmar",
+      "horario": "29/12 (a confirmar).",
+      "preco": "A confirmar",
+      "descricao": "Festa listada no calendário de circuito de fim de ano no Rio.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Festa%20Oculto%2C%20Local%20a%20confirmar%2C%20Rio%20de%20Janeiro"
+    },
+    "real-gabinete": {
+      "nome": "Real Gabinete Português de Leitura",
+      "categoria": "cultura",
+      "categoria_nome": "Cultura e história",
+      "area": "Centro",
+      "endereco": "Rua Luís de Camões, 30, Centro",
+      "lat": -22.9056,
+      "lng": -43.1822,
+      "horario": "Segunda a sexta, 10h às 17h. Funcionamento em 31/12 a confirmar.",
+      "preco": "Gratuito",
+      "descricao": "Biblioteca em estilo neomanuelino, com fachada de 1887 e cerca de 350 mil volumes. Aparece em listas das bibliotecas mais bonitas do mundo.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Real%20Gabinete%20Portugu%C3%AAs%20de%20Leitura%2C%20Rua%20Lu%C3%ADs%20de%20Cam%C3%B5es%2C%2030%2C%20Centro%2C%20Rio%20de%20Janeiro"
+    },
+    "colombo-centro": {
+      "nome": "Confeitaria Colombo (Centro)",
+      "categoria": "cafe",
+      "categoria_nome": "Café",
+      "area": "Centro",
+      "endereco": "Rua Gonçalves Dias, 32, Centro",
+      "lat": -22.905,
+      "lng": -43.17889,
+      "horario": "A confirmar para o fim de ano",
+      "preco": "Médio (valores a confirmar)",
+      "descricao": "Salão Belle Époque de 1894, com espelhos e vitrais, que já foi eleito um dos cafés mais bonitos do mundo.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Confeitaria%20Colombo%20(Centro)%2C%20Rua%20Gon%C3%A7alves%20Dias%2C%2032%2C%20Centro%2C%20Rio%20de%20Janeiro"
+    },
+    "ccbb": {
+      "nome": "CCBB Rio",
+      "categoria": "cultura",
+      "categoria_nome": "Cultura e história",
+      "area": "Centro",
+      "endereco": "Rua Primeiro de Março, 66, Centro",
+      "lat": -22.9011,
+      "lng": -43.1761,
+      "horario": "Quarta a segunda, 9h às 20h. Fecha às terças. No último ano não abriu em 25/12 e 1º/01.",
+      "preco": "Gratuito (retirada de ingresso)",
+      "descricao": "Centro cultural em prédio neoclássico com rotunda monumental. Em cartaz desde 7/11/2026, a mostra gratuita \"MEME: no Br@sil da memeficação\" reúne mais de 800 criações.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=CCBB%20Rio%2C%20Rua%20Primeiro%20de%20Mar%C3%A7o%2C%2066%2C%20Centro%2C%20Rio%20de%20Janeiro"
+    },
+    "casa-cave": {
+      "nome": "Casa Cavé",
+      "categoria": "cafe",
+      "categoria_nome": "Café",
+      "area": "Centro",
+      "endereco": "Rua Sete de Setembro, 137, Centro",
+      "lat": -22.9056,
+      "lng": -43.1795,
+      "aproximado": true,
+      "horario": "A confirmar",
+      "preco": "Barato a médio (valores a confirmar)",
+      "descricao": "Confeitaria tradicional do Centro, citada entre os cafés clássicos da região. Boa parada para doces portugueses.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Casa%20Cav%C3%A9%2C%20Rua%20Sete%20de%20Setembro%2C%20137%2C%20Centro%2C%20Rio%20de%20Janeiro"
+    },
+    "museu-nacional": {
+      "nome": "Museu Nacional (visita parcial)",
+      "categoria": "cultura",
+      "categoria_nome": "Cultura e história",
+      "area": "São Cristóvão",
+      "endereco": "Quinta da Boa Vista, São Cristóvão",
+      "lat": -22.9058,
+      "lng": -43.2262,
+      "horario": "A confirmar para dezembro",
+      "preco": "Gratuito com retirada no Sympla (quando aberto)",
+      "descricao": "O palácio em reconstrução após o incêndio de 2018 teve visitação parcial gratuita em 2026, com ingressos pelo Sympla. A última temporada divulgada ia até 25/10/2026.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Museu%20Nacional%20(visita%20parcial)%2C%20Quinta%20da%20Boa%20Vista%2C%20S%C3%A3o%20Crist%C3%B3v%C3%A3o%2C%20Rio%20de%20Janeiro"
+    },
+    "guapo": {
+      "nome": "GUAPO: Playground",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Local a confirmar",
+      "endereco": "Local a confirmar",
+      "horario": "30/12 (a confirmar).",
+      "preco": "A confirmar",
+      "descricao": "Festa da marca GUAPO, conhecida pelas edições de circuito no Rio.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=GUAPO%3A%20Playground%2C%20Local%20a%20confirmar%2C%20Rio%20de%20Janeiro"
+    },
+    "ravetheworld": {
+      "nome": "RAVETHEWORLD com Alok",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Festival de Verão Rio",
+      "endereco": "Local a confirmar",
+      "horario": "30/12 (horário e local a confirmar).",
+      "preco": "A confirmar",
+      "descricao": "Noite do Festival de Verão Rio, que vai de 30/12 a 3/01 com festas de estilos diferentes.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=RAVETHEWORLD%20com%20Alok%2C%20Local%20a%20confirmar%2C%20Rio%20de%20Janeiro"
+    },
+    "sindiqueer": {
+      "nome": "V de Viadão · Sindiqueer",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Saúde · Zona Portuária",
+      "endereco": "Rua Sacadura Cabral, 154, Saúde",
+      "lat": -22.8977,
+      "lng": -43.1843,
+      "aproximado": true,
+      "horario": "Quarta, 30/12, das 23h às 8h de quinta, 31/12.",
+      "preco": "R$ 88 por pessoa (ingresso comprado)",
+      "descricao": "Festa queer de Pré-Ano Novo na Saúde, na Zona Portuária, da noite de quarta até a manhã de quinta.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=V%20de%20Viad%C3%A3o%20%C2%B7%20Sindiqueer%2C%20Rua%20Sacadura%20Cabral%2C%20154%2C%20Sa%C3%BAde%2C%20Rio%20de%20Janeiro"
+    },
+    "baalbeck": {
+      "nome": "Baalbeck Delícias Árabes",
+      "categoria": "restaurante",
+      "categoria_nome": "Gastronomia",
+      "area": "Copacabana",
+      "endereco": "Galeria Menescal, Av. Nossa Senhora de Copacabana, Copacabana",
+      "lat": -22.97,
+      "lng": -43.186,
+      "aproximado": true,
+      "horario": "A confirmar",
+      "preco": "Bom e barato (valores a confirmar)",
+      "descricao": "Rotisseria libanesa inaugurada em 1959 na Galeria Menescal. Esfirras, quibes, burrecas e doces árabes que fazem sucesso entre cariocas e turistas.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Baalbeck%20Del%C3%ADcias%20%C3%81rabes%2C%20Galeria%20Menescal%2C%20Av.%20Nossa%20Senhora%20de%20Copacabana%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "reveillon-pink": {
+      "nome": "Réveillon Pink Flamingo 2027",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Copacabana · Posto 6",
+      "endereco": "Rua Raul Pompéia, 102, Copacabana",
+      "lat": -22.98445,
+      "lng": -43.1916,
+      "aproximado": true,
+      "horario": "31/12, 20h até 6h.",
+      "preco": "Lotes de R$ 400, R$ 500, R$ 600 e R$ 700 (lote atual a confirmar)",
+      "descricao": "De 31/12 às 20h até 1º/01 às 6h: open bar e open food premium, DJs, drags e dancers, 10 horas de festa e saída permitida para ver a queima de fogos na praia.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=R%C3%A9veillon%20Pink%20Flamingo%202027%2C%20Rua%20Raul%20Pomp%C3%A9ia%2C%20102%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "reveillon-posto5": {
+      "nome": "Virada na areia do Posto 5",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Copacabana · Posto 5",
+      "endereco": "Av. Atlântica, altura do Posto 5",
+      "lat": -22.979,
+      "lng": -43.1877,
+      "horario": "31/12 à noite.",
+      "preco": "Gratuito",
+      "descricao": "A festa pública de Copacabana é gratuita. Os palcos ficam no Posto 2 (Copacabana Palace), na Rua República do Peru e no Leme, então o Posto 5 é bem mais tranquilo e dá para ver os fogos e voltar a pé ao hotel.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Virada%20na%20areia%20do%20Posto%205%2C%20Av.%20Atl%C3%A2ntica%2C%20altura%20do%20Posto%205%2C%20Rio%20de%20Janeiro"
+    },
+    "reveillon-cheers": {
+      "nome": "Réveillon Cheers 2027",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Centro · Museu do Amanhã",
+      "endereco": "Museu do Amanhã, Praça Mauá, 1, Centro",
+      "lat": -22.8937,
+      "lng": -43.1791,
+      "horario": "31/12 (horário a confirmar).",
+      "preco": "A confirmar no site oficial",
+      "descricao": "Apresentada como o maior evento LGBTQIA+ da América Latina, na edição de 15 anos, com Pabllo Vittar, Gloria Groove e Orel Sabag, de frente para a Baía de Guanabara.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=R%C3%A9veillon%20Cheers%202027%2C%20Museu%20do%20Amanh%C3%A3%2C%20Pra%C3%A7a%20Mau%C3%A1%2C%201%2C%20Centro%2C%20Rio%20de%20Janeiro"
+    },
+    "reveillon-blk": {
+      "nome": "Réveillon BLK Rio (Festa Black)",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Glória · Marina da Glória",
+      "endereco": "Marina da Glória, Glória",
+      "lat": -22.9203,
+      "lng": -43.1701,
+      "horario": "31/12 (horário a confirmar).",
+      "preco": "A confirmar (lotes no Instagram)",
+      "descricao": "Festa de circuito da Festa Black, de São Paulo, com música eletrônica e vista da água. Fecha o BLK Summer Festival, que começa em 26/12.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=R%C3%A9veillon%20BLK%20Rio%20(Festa%20Black)%2C%20Marina%20da%20Gl%C3%B3ria%2C%20Gl%C3%B3ria%2C%20Rio%20de%20Janeiro"
+    },
+    "white-rooftop": {
+      "nome": "White Rooftop Réveillon · Santa Teresa",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Santa Teresa",
+      "endereco": "Local secreto em Santa Teresa (revelado aos compradores)",
+      "lat": -22.9215,
+      "lng": -43.187,
+      "horario": "31/12, 20h às 6h.",
+      "preco": "Pré-venda de R$ 690 (esgotável); valor cheio divulgado de R$ 1.090",
+      "descricao": "Festa intimista e all inclusive numa casa em Santa Teresa, com endereço revelado só para quem compra.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=White%20Rooftop%20R%C3%A9veillon%20%C2%B7%20Santa%20Teresa%2C%20Local%20secreto%20em%20Santa%20Teresa%20(revelado%20aos%20compradores)%2C%20Rio%20de%20Janeiro"
+    },
+    "galeria-cafe": {
+      "nome": "Galeria Café",
+      "categoria": "lgbt",
+      "categoria_nome": "Experiência LGBT",
+      "area": "Ipanema",
+      "endereco": "Rua Teixeira de Melo, 31, Ipanema",
+      "lat": -22.985,
+      "lng": -43.1989,
+      "aproximado": true,
+      "horario": "Quinta a sábado, 23h às 4h (confirmar abertura em 1º/01).",
+      "preco": "A confirmar",
+      "descricao": "Clube LGBT tradicional de Ipanema, com cerca de 20 anos de história: pop, house e drag, público bem diverso.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Galeria%20Caf%C3%A9%2C%20Rua%20Teixeira%20de%20Melo%2C%2031%2C%20Ipanema%2C%20Rio%20de%20Janeiro"
+    },
+    "festa-raro": {
+      "nome": "Festa Raro",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Centro · Praça Mauá",
+      "endereco": "Praça Mauá, 1, Centro",
+      "lat": -22.8942,
+      "lng": -43.1799,
+      "horario": "1º/01 (horário a confirmar).",
+      "preco": "A confirmar",
+      "descricao": "Festa do Festival de Verão Rio no dia 1º, com Ben Bakson, Sagi Kariv, Allison Nunes e John W, entre outros DJs.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Festa%20Raro%2C%20Pra%C3%A7a%20Mau%C3%A1%2C%201%2C%20Centro%2C%20Rio%20de%20Janeiro"
+    },
+    "welcome-rio": {
+      "nome": "Welcome Rio 2027",
+      "categoria": "festa",
+      "categoria_nome": "Festa e evento",
+      "area": "Local a confirmar",
+      "endereco": "Local a confirmar",
+      "horario": "1º/01 (a confirmar).",
+      "preco": "A confirmar",
+      "descricao": "Festa de 1º de janeiro listada no calendário de circuito, com Erik Vilar, Junyo e Karol Figueiredo, entre outros.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Welcome%20Rio%202027%2C%20Local%20a%20confirmar%2C%20Rio%20de%20Janeiro"
+    },
+    "tau-bar": {
+      "nome": "Tau Bar Club",
+      "categoria": "lgbt",
+      "categoria_nome": "Experiência LGBT",
+      "area": "Copacabana · Posto 6",
+      "endereco": "Av. Nossa Senhora de Copacabana, 1417, Copacabana",
+      "lat": -22.9838,
+      "lng": -43.1902,
+      "aproximado": true,
+      "horario": "Segunda a sábado, 20h às 5h; domingo, 22h às 5h (confirmar).",
+      "preco": "A confirmar",
+      "descricao": "Bar e clube LGBT de Copacabana: shows mais cedo e DJs até tarde, com clima misto e amistoso.",
+      "lgbt": true,
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Tau%20Bar%20Club%2C%20Av.%20Nossa%20Senhora%20de%20Copacabana%2C%201417%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "aeroporto": {
+      "nome": "Saída para o aeroporto",
+      "categoria": "hotel",
+      "categoria_nome": "Hospedagem",
+      "area": "Galeão ou Santos Dumont",
+      "endereco": "Aeroporto a confirmar",
+      "horario": "Manhã de 02/01",
+      "preco": "Táxi ou aplicativo (valor a confirmar)",
+      "descricao": "O Galeão fica a cerca de 24 km do hotel e o Santos Dumont a cerca de 8 km. Em dia de volta de feriado, saia com bastante folga.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Sa%C3%ADda%20para%20o%20aeroporto%2C%20Aeroporto%20a%20confirmar%2C%20Rio%20de%20Janeiro"
+    }
+  }
+}

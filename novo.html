@@ -1966,6 +1966,7 @@ DEFAULT_PLAN["2026-12-31"].manha=[["hotel",1],["praia-posto5",0],["cafe-ao-leu",
 })();
 if((state.pv||0)<5){ state.plan["2026-12-31"].manha=DEFAULT_PLAN["2026-12-31"].manha.map(function(x){ return { id:x[0], s:!!x[1] }; }); state.pv=5; }
 if((state.pv||0)<6){ state.pv=6; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+if(!state.rev) state.rev=1; /* versão 1 do roteiro.json é igual ao roteiro embutido acima */
 
 /* ---------- Marcadores ---------- */
 var markers={}, selId=null, tab="map", filter="all", query="", region=null, dayK=DAYS[0].k, ordMap={}, lastShow={}, focusId=null;
@@ -1987,12 +1988,13 @@ var cluster=L.markerClusterGroup({ maxClusterRadius:function(z){ return z<13?62:
   zoomToBoundsOnClick:true, animate:true, iconCreateFunction:clusterIcon, spiderLegPolylineOptions:{ weight:1.2, color:"#18384A", opacity:.45 } });
 var plain=L.layerGroup();
 map.addLayer(cluster); plain.addTo(map);
-PLACES.forEach(function(p){
-  if(!p.has) return;
+function makeMarker(p){
+  if(!p.has || markers[p.id]) return;
   var m=L.marker(C(p),{ icon:iconFor(p), keyboard:true, title:p.nome, pid:p.id, zIndexOffset:zOf(p.id) });
   m.on("click", function(e){ if(e.originalEvent) L.DomEvent.stopPropagation(e.originalEvent); select(p.id,{ from:"map" }); });
   markers[p.id]=m;
-});
+}
+PLACES.forEach(makeMarker);
 function refreshIcon(id){ var m=markers[id]; if(!m) return; m.setIcon(iconFor(P[id])); m.setZIndexOffset(zOf(id)); }
 
 /* ---------- Filtro, busca ---------- */
@@ -2635,11 +2637,47 @@ function applyTheme(th){ if(th==="night") document.documentElement.setAttribute(
   try{ localStorage.setItem("riomapa_tema",th); }catch(e){} var mt=document.querySelector('meta[name=theme-color]'); if(mt) mt.content=(th==="night"?"#18384A":"#F5F1E9"); }
 $("#themeBtn").onclick=function(){ var n=document.documentElement.getAttribute("data-theme")==="night"?"day":"night"; applyTheme(n); toast(n==="night"?"Tema azul":"Tema claro"); };
 
+/* ---------- roteiro.json: roteiro publicado, o mesmo arquivo que o widget do iPhone lê ----------
+   O site abre com o roteiro embutido e, com internet, carrega o roteiro.json. Se a "versao" do arquivo
+   for maior que a já aplicada neste aparelho, o roteiro publicado substitui o salvo no celular. */
+var ROT_TAGS={ cultura:["cultura"], restaurante:["gastro"], cafe:["gastro"], arlivre:["natureza"], bar:["noite"], lgbt:["lgbt","noite"], festa:["noite"], hotel:[] };
+var ROT_IC={ cultura:"cultura", restaurante:"gastro", cafe:"cafe", arlivre:"natureza", bar:"bar", lgbt:"lgbt", festa:"festa", hotel:"hotel" };
+function addPlaceFromJson(id, l){
+  var p={ id:id, cat:ROT_IC[l.categoria]?l.categoria:"cultura", nome:l.nome||id, area:l.area||"", end:l.endereco||"", lat:l.lat, lng:l.lng, aprox:!!l.aproximado,
+    desc:l.descricao||"", dica:l.dica||"", horario:l.horario||"", preco:l.preco||"", cozinha:l.cozinha, status:"confirmar", wiki:null };
+  p.tags=(ROT_TAGS[p.cat]||[]).slice(); if(l.lgbt && p.tags.indexOf("lgbt")<0) p.tags.push("lgbt");
+  p.ic=ROT_IC[p.cat]; p.grp=p.cat==="hotel"?"hotel":(p.tags[0]||"cultura"); p.has=typeof p.lat==="number" && typeof p.lng==="number";
+  if(p.cat==="restaurante") p.rest=true;
+  p.reg=regionOf(p); PLACES.push(p); P[id]=p; makeMarker(p);
+}
+function applyRoteiro(j){
+  if(!j || !j.dias || !j.dias.length) return;
+  var lug=j.lugares||{};
+  j.dias.forEach(function(d){
+    var day=dayBy(d.data); if(!day) return;
+    if(d.tema) day.tema=d.tema; if(d.nota) day.nota=d.nota;
+    var dp={};
+    PERIODS.forEach(function(per){ dp[per.k]=((d.periodos||{})[per.k]||[]).filter(function(x){
+      if(!P[x.id] && lug[x.id]) addPlaceFromJson(x.id, lug[x.id]); return !!P[x.id]; }).map(function(x){ return [x.id, x.escolhido?1:0]; }); });
+    DEFAULT_PLAN[d.data]=dp;
+  });
+  var rev=+j.versao||1;
+  if(rev>(state.rev||1)){
+    DAYS.forEach(function(d){ if(!DEFAULT_PLAN[d.k]) return; state.plan[d.k]={}; PERIODS.forEach(function(per){ state.plan[d.k][per.k]=(DEFAULT_PLAN[d.k][per.k]||[]).map(function(x){ return { id:x[0], s:!!x[1] }; }); }); });
+    state.rev=rev; save(); toast("Roteiro atualizado");
+  }
+  if(routeOn) drawRoute(); applyMap(); renderChips(); if(vDt.classList.contains("off-r")) render();
+}
+function loadRoteiro(){
+  if(location.protocol==="file:") return;
+  fetch("roteiro.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(applyRoteiro).catch(function(){});
+}
+
 /* ---------- Início ---------- */
 renderChips(); updQuick(); updBadge(); update(false); setSnap("mid");
 setTimeout(function(){ var pts=PLACES.filter(function(p){ return p.has && p.reg && p.reg!=="norte"; }).map(C); fitPts(pts,14); updCtrls(); },150);
-setTimeout(refineGeocodes,2500); loadWx();
-window.__app={ select:select, setTab:setTab, setSnap:setSnap, state:state, markers:markers, P:P, visible:visible, cluster:cluster, plain:plain, toggleFav:toggleFav, snap:function(){ return snap; } };
+setTimeout(refineGeocodes,2500); loadWx(); loadRoteiro();
+window.__app={ applyRoteiro:applyRoteiro, select:select, setTab:setTab, setSnap:setSnap, state:state, markers:markers, P:P, visible:visible, cluster:cluster, plain:plain, toggleFav:toggleFav, snap:function(){ return snap; } };
 })();
 
 </script>
