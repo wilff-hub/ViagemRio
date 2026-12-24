@@ -851,6 +851,7 @@ a{color:inherit;text-decoration:none}
     <button id="hotelBtn" aria-label="Ir para o hotel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V8M3 14h18v6M21 14v-2a3 3 0 0 0-3-3h-7v5M7 12.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z"/></svg></button>
   </div>
 </div>
+<button class="mbtn glass" id="metroBtn" aria-label="Mostrar ou ocultar estações de metrô"><b>M</b>Metrô</button>
 <button class="offline" id="offline">Mapa simplificado: as ruas não carregaram aqui. Elas aparecem quando a página abre num navegador com internet.</button>
 
 <style>
@@ -887,6 +888,25 @@ a{color:inherit;text-decoration:none}
 @keyframes gd{50%{transform:scale(1.6);opacity:.5}}
 .pin.hint{transform:scale(1.15) translateY(-2px)}
 .pin.hint .hd{box-shadow:0 0 0 5px rgba(24,56,74,.14),0 2px 6px rgba(24,56,74,.24)}
+/* metrô */
+.mbtn{position:absolute;left:12px;z-index:550;display:flex;align-items:center;gap:7px;height:38px;padding:0 13px 0 8px;border-radius:12px;box-shadow:var(--sh1);font-size:13px;font-weight:600;color:var(--muted);transition:opacity .25s,transform .35s var(--ease)}
+.mbtn b{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:700 12.5px/1 var(--sans);background:var(--muted);color:var(--paper)}
+.mbtn.on{color:var(--navy)}
+.mbtn.on b{background:var(--navy);color:var(--paper)}
+.mbtn.hide{opacity:0;pointer-events:none;transform:translateX(-16px)}
+.mtw{background:none;border:0}
+.mt{position:relative;width:26px;height:26px;display:grid;place-items:center}
+.mt b{width:19px;height:19px;border-radius:5px;display:grid;place-items:center;font:700 11.5px/1 var(--sans);background:#FBF9F4;color:#18384A;border:1.5px solid #18384A;box-shadow:0 1px 4px rgba(24,56,74,.35)}
+.mt span{position:absolute;left:25px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 11.5px/1 var(--sans);color:#18384A;text-shadow:0 0 2px #FBF9F4,0 0 3px #FBF9F4,0 0 4px #FBF9F4,0 0 6px #FBF9F4;display:none}
+.m-name .mt span{display:block}
+.m-dot .mt b{width:9px;height:9px;border-radius:3px;font-size:0}
+.mtpop .leaflet-popup-content-wrapper{background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:0 8px 24px rgba(24,56,74,.28)}
+.mtpop .leaflet-popup-tip{background:var(--paper)}
+.mtpop .leaflet-popup-content{margin:12px 15px 13px}
+.mtp small{font:500 11.5px/1.2 var(--sans);color:var(--muted)}
+.mtp h4{margin:2px 0 3px;font:400 20px/1.1 var(--serif);color:var(--navy)}
+.mtpop .mtp p{margin:0 0 9px;font:400 12.5px/1.35 var(--sans);color:var(--ink)}
+.leaflet-container .mtp a{font:600 13px/1 var(--sans);color:var(--ocean)}
 /* clusters */
 .clw{background:none;border:0}
 .cl{width:100%;height:100%;border-radius:50%;padding:3px;background:var(--ring);box-shadow:0 2px 8px rgba(24,56,74,.22);transition:transform .25s var(--spring)}
@@ -2072,9 +2092,9 @@ function setSnap(s){
 function updTop(){ $("#top").classList.toggle("nochips", snap==="full" || tab==="plan" || tab==="saved"); }
 function updCtrls(px){
   var top=$("#top").getBoundingClientRect().bottom - (($("#top").classList.contains("nochips"))?46:0);
-  var c=$("#ctrls"); c.style.top=(top+6)+"px"; $("#offline").style.top=(top+8)+"px";
+  var c=$("#ctrls"); c.style.top=(top+6)+"px"; $("#offline").style.top=(top+52)+"px"; $("#metroBtn").style.top=(top+6)+"px";
   var free=H()-TB()-(px==null?snapPx(snap):px);
-  c.classList.toggle("hide", free < top+6+c.offsetHeight+8);
+  c.classList.toggle("hide", free < top+6+c.offsetHeight+8); $("#metroBtn").classList.toggle("hide", free < top+60);
 }
 function snapTo(h, v){
   var order=["hide","low","mid","full"], cur=order.indexOf(snap), t;
@@ -2672,6 +2692,36 @@ function loadRoteiro(){
   if(location.protocol==="file:") return;
   fetch("roteiro.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(applyRoteiro).catch(function(){});
 }
+
+/* ---------- Estações de metrô ----------
+   [nome, latitude, longitude, linhas]. Coordenadas: Wikipédia, Wikimedia Commons, Wikidata, Structurae e OpenStreetMap,
+   conferidas com as distâncias entre estações do IPP/Prefeitura. */
+var METRO=[
+  ["Jardim Oceânico",-23.006663,-43.312762,"4"],["Antero de Quental",-22.984675,-43.223300,"4"],["Jardim de Alah",-22.983889,-43.214444,"4"],
+  ["Nossa Senhora da Paz",-22.983611,-43.206111,"4"],["General Osório",-22.98472,-43.19722,"1 e 4"],["Cantagalo",-22.97639,-43.19389,"1"],
+  ["Siqueira Campos",-22.966900,-43.186400,"1"],["Cardeal Arcoverde",-22.964636,-43.180664,"1"],["Botafogo",-22.950236,-43.184197,"1 e 2"],
+  ["Flamengo",-22.937810,-43.178150,"1 e 2"],["Largo do Machado",-22.930925,-43.178286,"1 e 2"],["Catete",-22.926183,-43.176656,"1 e 2"],
+  ["Glória",-22.920200,-43.176700,"1 e 2"],["Cinelândia",-22.910889,-43.175772,"1 e 2"],["Carioca",-22.907969,-43.179979,"1 e 2"],
+  ["Uruguaiana",-22.90294,-43.18173,"1 e 2"],["Presidente Vargas",-22.903100,-43.185800,"1 e 2"],["Central do Brasil",-22.904000,-43.191400,"1 e 2"],
+  ["Praça Onze",-22.910138,-43.200156,"1"],["Cidade Nova",-22.90875,-43.2063,"2"],["Estácio",-22.913500,-43.206500,"1"],
+  ["Afonso Pena",-22.918561,-43.219254,"1"],["São Francisco Xavier",-22.920873,-43.223712,"1"],["Saens Peña",-22.923653,-43.231893,"1"],
+  ["Uruguai",-22.9325,-43.238611,"1"],["São Cristóvão",-22.910000,-43.221667,"2"],["Maracanã",-22.910000,-43.233611,"2"]
+];
+map.createPane("metroPane"); map.getPane("metroPane").style.zIndex=595;
+var metroLayer=L.layerGroup(), metroOn=true;
+try{ metroOn=localStorage.getItem("riomapa_metro")!=="off"; }catch(e){}
+METRO.forEach(function(s){
+  var ll=[s[1],s[2]], q="Estação "+s[0]+", metrô, Rio de Janeiro";
+  var mk=L.marker(ll,{ pane:"metroPane", title:"Metrô "+s[0], keyboard:true, icon:L.divIcon({ className:"mtw", iconSize:[26,26], iconAnchor:[13,13], html:'<div class="mt"><b>M</b><span>'+esc(s[0])+'</span></div>' }) });
+  mk.bindPopup('<div class="mtp"><small>Metrô · '+(s[3].length>1?"Linhas ":"Linha ")+s[3]+'</small><h4>'+esc(s[0])+'</h4><p>≈ '+km(hav(ll,[HOTEL.lat,HOTEL.lng]))+' do hotel, em linha reta</p><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'" target="_blank" rel="noopener">Abrir no Google Maps</a></div>',
+    { className:"mtpop", closeButton:false, offset:[0,-8], minWidth:170, maxWidth:230, autoPan:false });
+  mk.on("click",function(e){ if(e.originalEvent) L.DomEvent.stopPropagation(e.originalEvent); if(snap==="full") setSnap("mid"); panInto(L.latLng(ll)); });
+  metroLayer.addLayer(mk);
+});
+function setMetro(on){ metroOn=on; if(on) metroLayer.addTo(map); else map.removeLayer(metroLayer); var b=$("#metroBtn"); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); try{ localStorage.setItem("riomapa_metro",on?"on":"off"); }catch(e){} }
+$("#metroBtn").onclick=function(){ setMetro(!metroOn); toast(metroOn?"Estações de metrô visíveis":"Estações de metrô ocultas"); };
+function metroCls(){ var z=map.getZoom(), c=map.getContainer(); c.classList.toggle("m-dot",z<13.25); c.classList.toggle("m-name",z>=14.5); }
+map.on("zoomend",metroCls); metroCls(); setMetro(metroOn);
 
 /* ---------- Início ---------- */
 renderChips(); updQuick(); updBadge(); update(false); setSnap("mid");
