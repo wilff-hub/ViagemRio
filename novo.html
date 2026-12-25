@@ -1033,6 +1033,7 @@ a{color:inherit;text-decoration:none}
 .b-navy{background:var(--navy);color:#F5F1E9}.b-coral{background:var(--coral);color:#FBF9F4}.b-soft{background:var(--sand);color:var(--navy)}.b-line{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
 .tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:0 18px}
 .ct{display:flex;align-items:center;gap:11px;height:64px;padding:0 12px;border-radius:16px;background:var(--white);box-shadow:0 1px 2px rgba(24,56,74,.04);text-align:left}
+.ct:last-child:nth-child(odd){grid-column:1/-1}
 .ct span{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--sea2);color:var(--navy);flex:none}
 .ct span svg{width:20px;height:20px}
 .ct b{font-size:13.5px;line-height:1.2;font-weight:600;color:var(--ink)}
@@ -1740,6 +1741,34 @@ NEWS.forEach(function(n){ n.nova=true; PLACES.push(n); P[n.id]=n; });
     desc:"Casa de pescados e frutos do mar em Ipanema, do mesmo grupo do Nino Cucina, famosa pela sobremesa Limone.",
     dica:"Combina com o fim de tarde na Praia da Farme.", horario:"Segunda a quinta, 12h às 16h e 19h à 0h; sexta e sábado, 12h à 1h; domingo, 12h às 22h (confirmar fim de ano).", preco:"Cerca de R$ 200 por pessoa, segundo a Time Out", status:"confirmar" }
 ].forEach(function(r){ r.cat="restaurante"; r.custo=null; r.tags=["gastro"]; r.rest=true; if(!r.wiki) r.wiki=null; PLACES.push(r); P[r.id]=r; });
+/* cafés e sorveterias bem avaliados, perto do hotel e dos lugares do roteiro (seleção de 24/12/2026) */
+[
+  { id:"nooma", nome:"Nooma Copacabana", cozinha:"Café e brunch", area:"Copacabana", end:"Rua Barão de Ipanema, 94, Copacabana", lat:-22.9743, lng:-43.1909,
+    desc:"Café e restaurante com cardápio variado, o mais perto do hotel nesta seleção.", dica:"Boa parada para um café sem pressa antes da praia.", horario:"Segunda a sábado, 9h às 20h; domingo, 8h às 18h (confirmar no fim de ano)." },
+  { id:"copa-colonial", nome:"Copa Colonial Cafeteria", cozinha:"Café da manhã", area:"Copacabana · Posto 5", end:"Rua Djalma Ulrich, 184 A, Copacabana", lat:-22.9786, lng:-43.1913,
+    desc:"Cafeteria pequena com varandinha, sucos frescos e pratos feitos na hora.", dica:"Só abre de manhã e fecha às segundas.", horario:"Terça a domingo, 7h às 13h (confirmar no fim de ano)." },
+  { id:"florir-copa", nome:"Florir Café Bistrô", cozinha:"Café e doces", area:"Copacabana", end:"Rua Paula Freitas, 45 C, Copacabana", lat:-22.9682, lng:-43.1829,
+    desc:"Café bistrô de Copacabana, com doces como a torta banoffee e café da manhã.", dica:"É bastante conhecido: prefira o meio da tarde ou dias de semana para evitar espera.", horario:"Diariamente, 8h às 19h (confirmar no fim de ano)." },
+  { id:"lab-cafe", nome:"Lab Café", cozinha:"Café especial", area:"Ipanema", end:"Rua Visconde de Pirajá, 244, Ipanema", lat:-22.9841, lng:-43.2020,
+    desc:"Cafeteria de cafés especiais em Ipanema, elogiada pelo preparo e pelo atendimento.", dica:"Fica perto da Praia da Farme: combine os dois.", horario:"Segunda a sexta, 7h às 21h; sábado, 7h às 20h; domingo, 9h às 17h (confirmar no fim de ano)." },
+  { id:"aussie-coffee", nome:"Aussie Coffee", cozinha:"Café especial e brunch", area:"Ipanema", end:"Rua Visconde de Pirajá, 98, loja 2, Ipanema", lat:-22.9843, lng:-43.1980,
+    desc:"Café de estilo australiano, escondido no fim de um corredor, ao lado da Praça General Osório.", dica:"Procure o corredor do número 98. Fica junto ao metrô General Osório.", horario:"Por volta das 8h às 17h (confirmar dias e horários no fim de ano)." },
+  { id:"dark-coffee", nome:"DarkCoffee Centro", cozinha:"Café especial e doces", area:"Centro · Praça Mauá", end:"Rua São Bento, 29, Centro", lat:-22.8981, lng:-43.1807,
+    desc:"Cafeteria de ambiente tranquilo, com café preparado no sifão e sobremesas.", dica:"Fica perto do Museu do Amanhã: encaixa na segunda, 28.", horario:"Segunda a quarta, 8h às 20h; sábado e domingo, 9h às 18h; quinta e sexta a confirmar." },
+  { id:"trivo", nome:"Trivo Cafés Especiais", cozinha:"Café especial", area:"Centro", end:"Rua Senador Dantas, 80, loja E, Centro", lat:-22.9094, lng:-43.1778,
+    desc:"Cafés especiais coados e café da manhã, a poucos passos da Catedral.", dica:"Fecha aos domingos.", horario:"Segunda a sexta, 8h às 19h; sábado, 9h às 15h (confirmar no fim de ano)." },
+  { id:"piemonte-atlantica", ic:"sorvete", nome:"Gelateria Piemonte · Av. Atlântica", cozinha:"Sorvete e gelato", area:"Copacabana · orla", end:"Av. Atlântica, 3056, loja B, Copacabana", lat:-22.9758, lng:-43.1883,
+    desc:"Gelateria de frente para a praia, a mais perto do hotel nesta seleção. Também serve café.", dica:"Fica aberta até tarde: boa para depois do jantar.", horario:"Diariamente, 8h à 0h (confirmar no fim de ano)." },
+  { id:"bacio-di-latte", ic:"sorvete", nome:"Bacio di Latte · Arpoador", cozinha:"Sorvete e gelato", area:"Copacabana · divisa com Ipanema", end:"Rua Francisco Otaviano, 23, Copacabana", lat:-22.9867, lng:-43.1894,
+    desc:"Gelateria entre Copacabana e Ipanema, com bastante lugar para sentar.", dica:"No caminho entre o Forte de Copacabana e o Arpoador.", horario:"Diariamente, 10h às 22h (confirmar no fim de ano)." },
+  { id:"calebito", ic:"sorvete", nome:"Calebito Sorveteria", cozinha:"Sorvete e gelato", area:"Ipanema", end:"Rua Vinícius de Moraes, 124, Ipanema", lat:-22.9836, lng:-43.2027,
+    desc:"Sorveteria de Ipanema com sabores tradicionais e tropicais brasileiros.", dica:"Peça para provar os sabores antes. Fica perto da Praia da Farme.", horario:"Diariamente, 11h às 23h (confirmar no fim de ano)." },
+  { id:"piemonte-leblon", ic:"sorvete", nome:"Gelateria Piemonte · Leblon", cozinha:"Sorvete e gelato", area:"Leblon", end:"Rua Humberto de Campos, 827, Leblon", lat:-22.9825, lng:-43.2231,
+    desc:"Unidade do Leblon da gelateria, com boa variedade de sabores.", dica:"Opção para depois do Jardim Botânico, na terça, 29.", horario:"Domingo a quarta, 11h às 23h; quinta a sábado, 11h à 0h (confirmar no fim de ano)." },
+  { id:"momo-copa", ic:"sorvete", nome:"Momo Gelato · Copacabana Palace", cozinha:"Sorvete e gelato", area:"Copacabana · Posto 2", end:"Av. Atlântica, 1702, Copacabana", lat:-22.9673, lng:-43.1789,
+    desc:"Gelateria na frente do Copacabana Palace, com sabores diferentes e café.", dica:"Evite na noite do dia 26: o show no Palco Rio, em frente, deve lotar a região.", horario:"Domingo a quinta, 8h às 22h; sexta e sábado, 8h à 0h (confirmar no fim de ano)." }
+].forEach(function(r){ r.cat="cafe"; r.custo=null; r.preco="A confirmar"; r.status="confirmar"; r.tags=["gastro","doce"]; r.wiki=null; PLACES.push(r); P[r.id]=r; });
+["colombo-forte","cafe-18-forte","cafe-ao-leu","coffee-five","colombo-centro","casa-cave"].forEach(function(id){ if(P[id]) P[id].tags=["gastro","doce"]; });
 /* ambientes de boteco ficam fora da escolha de restaurantes */
 ["bip-bip","angu-do-gomes","arataca","baalbeck"].forEach(function(id){ if(P[id]) P[id].casual=true; });
 if(P.zaza){ P.zaza.rest=true; P.zaza.cozinha="Bistrô"; }
@@ -1747,6 +1776,7 @@ if(P.emiliano){ P.emiliano.rest=true; P.emiliano.cozinha="Rooftop com menu do ch
 
 /* ---------- Categorias para filtros e ícones ---------- */
 var GROUPS = {
+  doce:{ nome:"Cafés e sorvetes", cor:"#18384A" },
   cultura:{ nome:"Cultura e história", cor:"#2F5D8A" },
   gastro:{ nome:"Gastronomia", cor:"#D9822B" },
   natureza:{ nome:"Praias e natureza", cor:"#5E9A6E" },
@@ -1771,6 +1801,7 @@ PLACES.forEach(function(p){
 var IC = {
   cultura:'<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2.5 10L12 4l9.5 6z"/>',
   gastro:'<path d="M7 2v9M4 2v5a3 3 0 0 0 6 0V2M7 11v11M17 22V2c-2.5 1.5-4 4.5-4 8h4"/>',
+  sorvete:'<path d="M7 11.5 12 21.5l5-10"/><path d="M5.8 11.5h12.4a1.2 1.2 0 0 0 .4-2.3 6.7 6.7 0 0 0-13.2 0 1.2 1.2 0 0 0 .4 2.3z"/>',
   cafe:'<path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V9zM17 11h1.5a2.5 2.5 0 0 1 0 5H16M7 2.5c0 1.5 1 1.5 1 3M11 2.5c0 1.5 1 1.5 1 3"/>',
   praia:'<path d="M3.5 11.5a8.5 8.5 0 0 1 17 0z"/><path d="M12 11.5V19a2 2 0 0 1-4 0"/><path d="M12 3v.5"/>',
   natureza:'<path d="M12 21v-5"/><path d="M6.5 16h11l-3.6-5H16l-4-7-4 7h2.1z"/>',
@@ -1807,7 +1838,7 @@ var PH_COL = { cultura:["#2F5D8A","#173A61"], gastro:["#E09A52","#B8622B"], cafe
 /* ---------- Regiões ---------- */
 var REG = {
   copa:{ nome:"Copacabana e Leme", b:["Copacabana","Leme"] },
-  ipanema:{ nome:"Ipanema", b:["Ipanema","Leblon"] },
+  ipanema:{ nome:"Ipanema e Leblon", b:["Ipanema","Leblon"] },
   lagoa:{ nome:"Lagoa e Jardim Botânico", b:["Lagoa","Jardim Botânico","Gávea","Humaitá"] },
   botafogo:{ nome:"Botafogo, Urca e Laranjeiras", b:["Botafogo","Urca","Laranjeiras","Flamengo","Cosme Velho"] },
   centro:{ nome:"Centro, Lapa e Glória", b:["Centro","Lapa","Glória","Santa Teresa","Catete"] },
@@ -1823,6 +1854,7 @@ function regionOf(p){
   if(la>-22.9 && ln<-43.175) return "porto";
   if(la>-22.94 && ln<-43.21) return "norte";
   if(la>-22.925 && ln>-43.21) return "centro";
+  if(la<-22.98 && ln<-43.215) return "ipanema";
   if(ln<-43.205 && la<-22.955) return "lagoa";
   if(ln<-43.1935 && la<-22.98) return "ipanema";
   if(la>-22.96) return "botafogo";
@@ -1950,7 +1982,7 @@ UI.expand='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 UI.list='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>';
 
 /* miniaturas sem foto: tons suaves da paleta, [fundo, ícone] */
-PH_COL = { cultura:["#E3ECEA","#18384A"], gastro:["#EFE6D6","#7A6243"], cafe:["#EFE6D6","#7A6243"], praia:["#E3ECEA","#3E6A6A"], natureza:["#E3ECEA","#3E6A6A"],
+PH_COL = { cultura:["#E3ECEA","#18384A"], gastro:["#ECE5D7","#18384A"], cafe:["#ECE5D7","#18384A"], sorvete:["#E3ECEA","#18384A"], praia:["#E3ECEA","#3E6A6A"], natureza:["#E3ECEA","#3E6A6A"],
   bar:["#E6E9EA","#3F5157"], musica:["#E6E9EA","#3F5157"], lgbt:["#F2E4DC","#A85F47"], festa:["#F2E4DC","#A85F47"], hotel:["#E8DDC6","#18384A"] };
 /* favoritos (Salvos) */
 try{ var o3=JSON.parse(localStorage.getItem(KEY)||"null"); if(o3 && o3.fav) state.fav=o3.fav; }catch(e){}
@@ -2020,7 +2052,7 @@ function refreshIcon(id){ var m=markers[id]; if(!m) return; m.setIcon(iconFor(P[
 /* ---------- Filtro, busca ---------- */
 var CHIPS=[
   { k:"all", t:"Tudo", ic:"grid" }, { k:"rot", t:"Meu roteiro", ic:"cal", c:"#0B2545" }, { k:"new", t:"Novas sugestões", ic:"festa", c:"#E2574A" },
-  { k:"cultura", t:GROUPS.cultura.nome, ic:"cultura", c:GROUPS.cultura.cor }, { k:"gastro", t:GROUPS.gastro.nome, ic:"gastro", c:GROUPS.gastro.cor },
+  { k:"cultura", t:GROUPS.cultura.nome, ic:"cultura", c:GROUPS.cultura.cor }, { k:"gastro", t:GROUPS.gastro.nome, ic:"gastro", c:GROUPS.gastro.cor }, { k:"doce", t:GROUPS.doce.nome, ic:"sorvete", c:GROUPS.doce.cor },
   { k:"natureza", t:GROUPS.natureza.nome, ic:"praia", c:GROUPS.natureza.cor }, { k:"noite", t:GROUPS.noite.nome, ic:"bar", c:GROUPS.noite.cor },
   { k:"lgbt", t:GROUPS.lgbt.nome, ic:"lgbt", rb:true }, { k:"perto", t:"Perto do hotel", ic:"hotel", c:"#B08D4C" }
 ];
@@ -2182,7 +2214,7 @@ function applyPhoto(el,res){
 function tagHtml(p){ var st=status(p), g=GROUPS[p.grp];
   var txt= p.id==="hotel" ? "Sua base" : st==="rot" ? "No roteiro" : st==="new" ? "Sugestão nova" : (g?g.nome:"");
   return '<span class="tag '+(st==="new"?"new":st==="rot"?"rot":"")+'" style="--c:'+(g?g.cor:"#9a7a3a")+'">'+svg(p.ic,2.2)+esc(txt)+'</span>'; }
-function catName(p){ return p.id==="hotel" ? "Hospedagem" : (GROUPS[p.grp]||{}).nome || ""; }
+function catName(p){ return p.id==="hotel" ? "Hospedagem" : p.cozinha ? p.cozinha : (GROUPS[p.grp]||{}).nome || ""; }
 function distTxt(p){ var d=dHotel(p); return p.id==="hotel" ? "Sua hospedagem" : d!=null ? km(d)+" do hotel" : "Local a confirmar"; }
 function favBtn(p, cls){ if(p.id==="hotel") return ""; return '<button class="fav '+(cls||"")+(isFav(p.id)?" on":"")+'" data-fav="'+p.id+'" aria-label="Salvar">'+UI.heart+'</button>'; }
 function stHtml(p){ var s=status(p); return s==="rot"?'<em class="st st-rot">No roteiro</em>':s==="new"?'<em class="st st-new">Nova</em>':s==="hotel"?'<em class="st st-hotel">Sua base</em>':''; }
@@ -2243,7 +2275,7 @@ function renderExplore(){
   html+='<div class="vh"><div><h2>Explorar</h2><p>Ideias para 26/12 a 2/1, a partir do Posto 5</p></div><div class="acts">'+HIDE_BTN+'</div></div>';
   var news=PLACES.filter(function(p){ return p.nova; });
   html+='<div class="sect"><h3>Novas para esta semana</h3><span>'+news.length+' ideias</span></div><div class="car">'+news.map(function(p){ return cardHtml(p); }).join("")+'</div>';
-  html+='<div class="sect"><h3>Categorias</h3></div><div class="tiles">'+CHIPS.filter(function(c){ return ["cultura","gastro","natureza","noite","lgbt","perto"].indexOf(c.k)>=0; }).map(function(c){
+  html+='<div class="sect"><h3>Categorias</h3></div><div class="tiles">'+CHIPS.filter(function(c){ return ["cultura","gastro","doce","natureza","noite","lgbt","perto"].indexOf(c.k)>=0; }).map(function(c){
     var n=PLACES.filter(function(p){ return p.has && matchFilter(p,c.k); }).length;
     return '<button class="ct'+(c.rb?" rb":"")+'" data-cat="'+c.k+'" style="--c:'+(c.c||"#D63C7A")+'"><span>'+svg(c.ic,2)+'</span><b>'+esc(c.t)+'<small>'+n+' no mapa</small></b></button>'; }).join("")+'</div>';
   var near=sortList(PLACES.filter(function(p){ return matchFilter(p,"perto"); })).slice(0,10);
