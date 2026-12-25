@@ -1289,7 +1289,8 @@ a{color:inherit;text-decoration:none}
 /* cabeçalho azul com a onda do calçadão, no Roteiro e no Explorar */
 .sheet:has(#vDetail.off-r):has(#vPlan:not(.off)),.sheet:has(#vDetail.off-r):has(#vExplore:not(.off)){background:linear-gradient(var(--head) 0 120px,var(--paper) 120px)}
 .sheet:has(#vDetail.off-r):has(#vPlan:not(.off)) .handle,.sheet:has(#vDetail.off-r):has(#vExplore:not(.off)) .handle{background:var(--sun)}
-#vPlan,#vExplore{background:var(--paper)}
+.sheet:has(#vDetail.off-r):has(#vExplore:not(.off)){background:linear-gradient(var(--head) 0 23px,var(--paper) 23px)}
+#vPlan .dh{box-shadow:0 -1px 0 var(--head)} /* evita linhas finas entre os blocos azuis */
 #vPlan .ph-top,#vPlan .dh,#vExplore>.vh:first-child{background-color:var(--head)}
 #vPlan .ph-top h2,#vPlan .dh h2,#vExplore>.vh:first-child h2{color:#FFFFFF}
 #vPlan .ph-top p,#vPlan .dh p,#vPlan .dh small,#vExplore>.vh:first-child p{color:var(--headmuted)}
