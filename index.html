@@ -1737,6 +1737,9 @@ NEWS.forEach(function(n){ n.nova=true; PLACES.push(n); P[n.id]=n; });
   { id:"dumare", nome:"Dumare", cozinha:"Frutos do mar", area:"Copacabana", end:"Av. Atlântica, altura do nº 2204, Copacabana", lat:-22.9704, lng:-43.1805, aprox:true,
     desc:"Quiosque de frutos do mar com cardápio de Dudu Mesquita, na orla, com lounges externos em formato de barco.",
     dica:"Bom para um jantar leve olhando o mar.", horario:"A confirmar", preco:"Cerca de R$ 150 por pessoa, segundo a Time Out", status:"confirmar" },
+  { id:"pareo", nome:"Páreo Restaurante", cozinha:"Brasileira, com vista", area:"Gávea · Jockey Club", end:"Rua Mário Ribeiro, 410, Jockey Club Brasileiro, Gávea", lat:-22.975275, lng:-43.2198104,
+    desc:"Restaurante dentro do Jockey Club, aberto a não sócios, com varanda e vista para a pista e a Pedra da Gávea. A varanda de trás olha para o Cristo Redentor.",
+    dica:"Chegue por volta das 17h30 para pegar o pôr do sol e fique para jantar. Reserve antes e peça mesa na varanda: (21) 99843-8813.", horario:"Terça a sexta, 18h à 0h; sábado, 12h à 1h; domingo, 12h às 23h. Fecha às segundas (confirmar no fim de ano).", preco:"A confirmar", status:"confirmar", links:{ site:"https://restaurantepareo.com.br/" } },
   { id:"da-marino", nome:"Da Marino", cozinha:"Frutos do mar, italiana", area:"Ipanema", end:"Rua Barão da Torre, 482, Ipanema", lat:-22.9840, lng:-43.2050, aprox:true,
     desc:"Casa de pescados e frutos do mar em Ipanema, do mesmo grupo do Nino Cucina, famosa pela sobremesa Limone.",
     dica:"Combina com o fim de tarde na Praia da Farme.", horario:"Segunda a quinta, 12h às 16h e 19h à 0h; sexta e sábado, 12h à 1h; domingo, 12h às 22h (confirmar fim de ano).", preco:"Cerca de R$ 200 por pessoa, segundo a Time Out", status:"confirmar" }
@@ -1901,7 +1904,10 @@ function copyText(txt, ok){
 }
 
 /* ---------- Estado (salvo no aparelho) ---------- */
-var KEY="riomapa_v2", PKEY="riomapa_fotos_v1";
+/* a prévia (novo.html) usa uma cópia do que está salvo, para não alterar o link principal */
+var PREVIA=/novo\.html$/.test(location.pathname), KEY=PREVIA?"riomapa_previa":"riomapa_v2";
+if(PREVIA){ try{ var kv=localStorage.getItem("riomapa_v2"); if(kv && !localStorage.getItem(KEY)) localStorage.setItem(KEY,kv); }catch(e){} }
+var PKEY="riomapa_fotos_v1";
 function freshPlan(){
   var plan={};
   Object.keys(DEFAULT_PLAN).forEach(function(k){ plan[k]={}; PERIODS.forEach(function(per){ plan[k][per.k]=(DEFAULT_PLAN[k][per.k]||[]).map(function(x){ return { id:x[0], s:!!x[1] }; }); }); });
@@ -2035,6 +2041,20 @@ DEFAULT_PLAN["2026-12-31"].manha=[["hotel",1],["praia-posto5",0],["cafe-ao-leu",
 })();
 if((state.pv||0)<5){ state.plan["2026-12-31"].manha=DEFAULT_PLAN["2026-12-31"].manha.map(function(x){ return { id:x[0], s:!!x[1] }; }); state.pv=5; }
 if((state.pv||0)<6){ state.pv=6; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+/* v7: domingo, 27, com jantar no Páreo; só a Ilha Fiscal à tarde. Muda apenas esse dia e mantém o resto do que foi escolhido no celular */
+(function(){
+  var D=DEFAULT_PLAN["2026-12-27"];
+  D.tarde=[["ilha-fiscal",1],["paco-imperial",0],["orla-conde",0]];
+  D.noite=[["pareo",1]].concat(D.noite);
+  DAYS.forEach(function(d){ if(d.k==="2026-12-27"){ d.tema="Baía de Guanabara e jantar com vista";
+    d.nota="À tarde, só a Ilha Fiscal (passeios de quinta a domingo, confirmar horário). Saia do Centro a tempo de chegar ao Páreo por volta das 17h30, para o pôr do sol. O Paço Imperial fica como opção, e o Museu do Amanhã, que é gratuito e costuma lotar aos domingos, ficou para segunda."; } });
+  if((state.pv||0)<7){
+    var p=state.plan["2026-12-27"];
+    p.tarde.forEach(function(x){ if(x.id==="paco-imperial") x.s=false; });
+    if(!p.noite.some(function(x){ return x.id==="pareo"; })) p.noite.unshift({ id:"pareo", s:true });
+    state.pv=7; save();
+  }
+})();
 if(!state.rev) state.rev=1; /* versão 1 do roteiro.json é igual ao roteiro embutido acima */
 
 /* ---------- Marcadores ---------- */
@@ -2739,7 +2759,7 @@ function applyRoteiro(j){
 }
 function loadRoteiro(){
   if(location.protocol==="file:") return;
-  fetch("roteiro.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(applyRoteiro).catch(function(){});
+  fetch((PREVIA?"roteiro-previa.json":"roteiro.json")+"?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(applyRoteiro).catch(function(){});
 }
 
 /* ---------- Estações de metrô ----------
