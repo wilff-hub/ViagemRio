@@ -1773,6 +1773,17 @@ NEWS.forEach(function(n){ n.nova=true; PLACES.push(n); P[n.id]=n; });
     desc:"Gelateria na frente do Copacabana Palace, com sabores diferentes e café.", dica:"Evite na noite do dia 26: o show no Palco Rio, em frente, deve lotar a região.", horario:"Domingo a quinta, 8h às 22h; sexta e sábado, 8h à 0h (confirmar no fim de ano)." }
 ].forEach(function(r){ r.cat="cafe"; r.custo=null; r.preco="A confirmar"; r.status="confirmar"; r.tags=["gastro","doce"]; r.wiki=null; PLACES.push(r); P[r.id]=r; });
 ["colombo-forte","cafe-18-forte","cafe-ao-leu","coffee-five","colombo-centro","casa-cave"].forEach(function(id){ if(P[id]) P[id].tags=["gastro","doce"]; });
+/* pontos de referência pedidos: aeroporto e palco da virada */
+[
+  { id:"santos-dumont", cat:"hotel", ic:"aviao", nome:"Aeroporto Santos Dumont", cozinha:"Aeroporto", area:"Centro", end:"Praça Senador Salgado Filho, s/n, Centro", lat:-22.9097959, lng:-43.1638162, noGeo:true,
+    desc:"Aeroporto de voos domésticos, na beira da Baía de Guanabara, ao lado do Centro.", dica:"Confira na passagem se o seu voo é no Santos Dumont ou no Galeão e saia com folga, porque é fim de semana de volta de feriado.",
+    horario:"Confira o horário do seu voo.", preco:"Táxi ou aplicativo (valor a confirmar)", custo:null, status:"ok", tags:[], wiki:[["pt","Aeroporto Santos Dumont"]] },
+  { id:"palco-rio", cat:"festa", ic:"palco", nome:"Palco Rio · palco da virada", cozinha:"Palco principal do Réveillon", area:"Copacabana · Posto 2", end:"Areia em frente ao Copacabana Palace, Av. Atlântica, 1702", lat:-22.9682, lng:-43.1780, aprox:true, noGeo:true,
+    aproxTxt:"O ponto marca a areia em frente ao Copacabana Palace. A posição exata da estrutura é aproximada.",
+    desc:"Palco principal do Réveillon de Copacabana, montado na areia. Em 31/12: DJ JP às 18h, Djavan às 20h, Simone Mendes às 22h09, fogos à meia-noite, Xande de Pilares com Revelação e Ferrugem às 0h16, Pedro Sampaio às 1h55 e Unidos do Viradouro às 3h22.",
+    dica:"É o ponto mais cheio da festa. Para ver os fogos com mais calma, fique na altura do Posto 5, perto do hotel.",
+    horario:"31/12, a partir das 18h (horários divulgados, sujeitos a mudança).", data:"2026-12-31", preco:"Gratuito", custo:0, status:"ok", tags:["noite"], wiki:null, links:{ site:"https://riotur.rio/editorial/rio-reveillon-2027-programacao/" } }
+].forEach(function(r){ PLACES.push(r); P[r.id]=r; });
 /* ambientes de boteco ficam fora da escolha de restaurantes */
 ["bip-bip","angu-do-gomes","arataca","baalbeck"].forEach(function(id){ if(P[id]) P[id].casual=true; });
 if(P.zaza){ P.zaza.rest=true; P.zaza.cozinha="Bistrô"; }
@@ -1803,6 +1814,8 @@ PLACES.forEach(function(p){
 });
 
 var IC = {
+  aviao:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  palco:'<path d="M3 20h18M5 20v-4h14v4M4 4h16M5 4v12M19 4v12M9 4l-1.5 4M15 4l1.5 4M12 9.5v3"/>',
   cultura:'<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2.5 10L12 4l9.5 6z"/>',
   gastro:'<path d="M7 2v9M4 2v5a3 3 0 0 0 6 0V2M7 11v11M17 22V2c-2.5 1.5-4 4.5-4 8h4"/>',
   sorvete:'<path d="M7 11.5 12 21.5l5-10"/><path d="M5.8 11.5h12.4a1.2 1.2 0 0 0 .4-2.3 6.7 6.7 0 0 0-13.2 0 1.2 1.2 0 0 0 .4 2.3z"/>',
@@ -1986,7 +1999,7 @@ UI.expand='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 UI.list='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>';
 
 /* miniaturas sem foto: tons suaves da paleta, [fundo, ícone] */
-PH_COL = { cultura:["#E3ECEA","#18384A"], gastro:["#ECE5D7","#18384A"], cafe:["#ECE5D7","#18384A"], sorvete:["#E3ECEA","#18384A"], praia:["#E3ECEA","#3E6A6A"], natureza:["#E3ECEA","#3E6A6A"],
+PH_COL = { cultura:["#E3ECEA","#18384A"], gastro:["#ECE5D7","#18384A"], cafe:["#ECE5D7","#18384A"], sorvete:["#E3ECEA","#18384A"], aviao:["#E3ECEA","#18384A"], palco:["#E3ECEA","#18384A"], praia:["#E3ECEA","#3E6A6A"], natureza:["#E3ECEA","#3E6A6A"],
   bar:["#E6E9EA","#3F5157"], musica:["#E6E9EA","#3F5157"], lgbt:["#F2E4DC","#A85F47"], festa:["#F2E4DC","#A85F47"], hotel:["#E8DDC6","#18384A"] };
 /* favoritos (Salvos) */
 try{ var o3=JSON.parse(localStorage.getItem(KEY)||"null"); if(o3 && o3.fav) state.fav=o3.fav; }catch(e){}
