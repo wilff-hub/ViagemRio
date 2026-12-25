@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#F5F1E9">
+<meta name="theme-color" content="#EDF6FA">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Rio">
 <title>Rio sem perrengue · Réveillon 2026/27</title>
-<script>/* tema azul é o padrão; o claro só aparece se for escolhido no botão */
-(function(){ var th="night"; try{ if(localStorage.getItem("riomapa_tema")==="day") th="day"; }catch(e){}
-  if(th==="night"){ document.documentElement.setAttribute("data-theme","night"); document.querySelector('meta[name=theme-color]').content="#18384A"; } })();</script>
+<script>/* tema claro é o padrão; o noturno só aparece se for escolhido no botão */
+(function(){ var th="day"; try{ if(localStorage.getItem("riomapa_tema")==="night") th="night"; }catch(e){}
+  if(th==="night"){ document.documentElement.setAttribute("data-theme","night"); document.querySelector('meta[name=theme-color]').content="#06233D"; } })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <style>
 /* required styles */
 
@@ -834,7 +834,7 @@ a{color:inherit;text-decoration:none}
       <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Buscar no Rio" aria-label="Buscar lugar, bairro ou categoria">
       <button class="clr" id="qClear" type="button" aria-label="Limpar busca"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </label>
-    <button class="qbtn glass tbtn" id="themeBtn" aria-label="Alternar tema claro e azul"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg></button>
+    <button class="qbtn glass tbtn" id="themeBtn" aria-label="Alternar tema claro e noturno"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg></button>
     <button class="qbtn glass" id="qPlan" aria-label="Abrir roteiro do dia"><small id="qPlanW">Sáb</small><b id="qPlanD">26</b></button>
   </div>
   <div class="chips" id="chips" role="tablist" aria-label="Filtros"></div>
@@ -1199,6 +1199,178 @@ a{color:inherit;text-decoration:none}
 .pers button{height:46px;border-radius:13px;background:var(--white);box-shadow:none;font-weight:500}
 .pers button.on{background:var(--navy);color:#F5F1E9;box-shadow:none}
 .mbox .btn{width:100%}
+</style>
+<style>
+/* ===== Identidade visual: azul do mar, verde da mata e amarelo do sol =====
+   Este bloco vem por último e define cores, fontes e botões.
+   O mapa (#map) mantém as cores originais dos marcadores. */
+:root{
+  --deep:#0B3355; --navy:#0B3355; --ocean:#0067B0; --sea2:#D6EAF6; --sandc:#A9CFE4; --sand:#D6EAF6; --sand2:#BFE0F2;
+  --paper:#EDF6FA; --white:#FFFFFF; --coral:#0B7A4B; --coral2:#D8F0E3; --green2:#D8F0E3; --ink:#0B3355; --muted:#4B6577; --line:rgba(11,51,85,.13);
+  --serif:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --fill:#0067B0; --onfill:#FFFFFF; --go:#0B7A4B; --ongo:#FFFFFF; --sun:#FFC42E; --onsun:#0B3355;
+  --head:#0067B0; --headsoft:#00528C; --headmuted:#E3F1FA;
+  --tarde:#D8F0E3; --ontarde:#0A6640; --noite:#0B3355; --onnoite:#FFFFFF;
+  --tabH:calc(64px + var(--sb)); --glass:rgba(255,255,255,.96);
+  --sh1:0 1px 2px rgba(11,51,85,.08),0 4px 14px rgba(11,51,85,.16);
+}
+[data-theme=night]{
+  --navy:#F2F8FC; --ink:#F2F8FC; --muted:#A9C6DA; --ocean:#7CC4F5; --sea2:#123F65; --sandc:#2F678F; --sand:#164A73; --sand2:#1E5A89;
+  --paper:#06233D; --white:#0E3557; --coral:#4FC38A; --coral2:#174F45; --green2:#174F45; --line:rgba(242,248,252,.15);
+  --fill:#5DB4F0; --onfill:#06233D; --go:#4FC38A; --ongo:#06233D;
+  --head:#0B4A7D; --headsoft:#1A5F98; --headmuted:#D3E7F5;
+  --tarde:#1B6B46; --ontarde:#FFFFFF; --noite:#CDE9FB; --onnoite:#0B3355;
+  --glass:rgba(11,51,85,.96); --sh1:0 1px 2px rgba(0,0,0,.25),0 4px 14px rgba(0,0,0,.3);
+}
+/* mapa: valores originais, iguais nos dois temas */
+#map{
+  --deep:#18384A; --navy:#18384A; --ocean:#2D5466; --seagreen:#A9C5C3; --sandc:#D8C6A5; --paper:#F5F1E9; --white:#FBF9F4; --coral:#C9785D;
+  --ink:#1D2C33; --muted:#69777B; --serif:Georgia,"Times New Roman",serif;
+}
+/* títulos */
+.vh h2,.dh h2,.dt h2,.mbox h3{font-weight:800;letter-spacing:-.3px}
+.vh h2{font-size:22px}
+.dh h2{font-size:26px;line-height:1.18}
+.dt h2{font-size:23px;line-height:1.18}
+.mbox h3{font-size:21px;line-height:1.25}
+.sect h3,.h3,.legs h3{font-weight:700;font-size:18px;line-height:1.3}
+.empty h4{font-weight:700;font-size:19px}
+.card h3{font-weight:700;font-size:15.5px;line-height:1.3}
+.it h4,.rinfo h4{font-weight:700;font-size:15px;line-height:1.3}
+.tip b{font-weight:700;font-size:14.5px}
+.rg b{font-weight:700;font-size:15.5px;line-height:1.2}
+.rg small{opacity:1}
+.wc b{font-weight:800;font-size:23px}
+.dy b{font-weight:800;font-size:18px}
+.qbtn b{font-weight:800;font-size:17px;margin-top:2px}
+.card p,.dh p,.dt p.desc,[data-theme=night] .card p{color:var(--muted)}
+.dt p.desc,[data-theme=night] .dt p.desc,.tip,[data-theme=night] .tip{color:var(--ink)}
+/* barra do topo */
+.top::before,[data-theme=night] .top::before{background:none}
+.search{border-radius:999px;padding-left:16px}
+.search svg{color:var(--ocean)}
+.search input::placeholder,[data-theme=night] .search input::placeholder{color:var(--muted)}
+.qbtn{border-radius:999px;color:var(--ocean)}
+.tbtn{width:48px}
+#qPlan{width:auto;padding:0 15px;flex-direction:row;gap:5px;background:var(--sun);color:var(--onsun)}
+#qPlan small{font-size:12.5px;color:var(--onsun);letter-spacing:0}
+#qPlan b{margin:0}
+.chip{height:40px;padding:0 16px 0 13px;box-shadow:var(--sh1);font-weight:600}
+.chip svg,.chip.rb svg{color:var(--ocean)}
+.chip .n{color:var(--muted)}
+.chip.on,[data-theme=night] .chip.on{background:var(--fill);color:var(--onfill)}
+.chip.on svg,.chip.rb.on svg,[data-theme=night] .chip.on svg,.chip.on .n,[data-theme=night] .chip.on .n{color:var(--onfill)}
+.ctrls .grp{border-radius:999px}
+.ctrls button{color:var(--ocean)}
+.ctrls .grp button+button{border-top:0}
+.ctrls button.on,[data-theme=night] .ctrls button.on{background:var(--fill);color:var(--onfill);border-radius:999px}
+.mbtn{height:44px;border-radius:999px;padding:0 16px 0 9px}
+.mbtn b{width:26px;height:26px;border-radius:50%}
+.mbtn.on b{background:var(--go);color:var(--ongo)}
+.toast,[data-theme=night] .toast{background:var(--deep);color:#FFFFFF;border-radius:999px}
+[data-theme=night] .toast{background:var(--sun);color:var(--onsun)}
+/* painel */
+.sheet{border-radius:30px 30px 0 0;overflow:hidden}
+.handle,[data-theme=night] .handle{width:48px;height:9px;border-radius:0;margin:0 auto 6px;background:var(--ocean);-webkit-mask:var(--wavem) center/48px 9px no-repeat;mask:var(--wavem) center/48px 9px no-repeat}
+:root{--wavem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='9'%3E%3Cpath d='M1 4.5q5.75-6 11.5 0t11.5 0 11.5 0 11.5 0' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='14'%3E%3Cpath d='M-12 7q6-9 12 0t12 0 12 0 12 0 12 0 12 0' fill='none' stroke='%23FFC42E' stroke-width='3.4'/%3E%3C/svg%3E")}
+.vh .act{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;font-size:0;gap:0;color:var(--ocean)}
+.vh .act svg{width:20px;height:20px}
+.hb{width:44px;height:44px;color:var(--ocean)}
+.hb svg{width:20px;height:20px}
+.pill{height:48px;padding:0 20px 0 16px;color:var(--ocean)}
+/* navegação: a aba atual mostra ícone e nome; as outras, só o ícone */
+.tabs,[data-theme=night] .tabs{display:flex;align-items:center;justify-content:space-between;padding:0 22px var(--sb);background:var(--white);border-top-color:var(--line)}
+.tab{flex-direction:row;gap:8px;min-width:52px;height:48px;padding:0 14px;border-radius:999px;font-size:0;color:var(--muted);transition:background .25s,color .25s}
+.tab.on{background:var(--fill);color:var(--onfill);font-size:14.5px;font-weight:600;padding:0 20px 0 16px}
+.tab.on svg{transform:none}
+.tab i{display:none}
+.tab .bd{top:3px;left:auto;right:5px;background:var(--sun);color:var(--onsun);font-weight:700}
+/* cabeçalho azul com a onda do calçadão, no Roteiro e no Explorar */
+.sheet:has(#vDetail.off-r):has(#vPlan:not(.off)),.sheet:has(#vDetail.off-r):has(#vExplore:not(.off)){background:linear-gradient(var(--head) 0 120px,var(--paper) 120px)}
+.sheet:has(#vDetail.off-r):has(#vPlan:not(.off)) .handle,.sheet:has(#vDetail.off-r):has(#vExplore:not(.off)) .handle{background:var(--sun)}
+#vPlan,#vExplore{background:var(--paper)}
+#vPlan .ph-top,#vPlan .dh,#vExplore>.vh:first-child{background-color:var(--head)}
+#vPlan .ph-top h2,#vPlan .dh h2,#vExplore>.vh:first-child h2{color:#FFFFFF}
+#vPlan .ph-top p,#vPlan .dh p,#vPlan .dh small,#vExplore>.vh:first-child p{color:var(--headmuted)}
+#vPlan .dh small{font-size:13.5px;letter-spacing:0}
+#vPlan .ph-top .act,#vPlan .ph-top .hb,#vExplore>.vh:first-child .act,#vExplore>.vh:first-child .hb{background:#FFFFFF;color:#00528C}
+#vPlan .dh{padding-bottom:30px;background-image:var(--wave);background-repeat:repeat-x;background-position:0 calc(100% - 8px)}
+#vExplore>.vh:first-child{padding-bottom:30px;background-image:var(--wave);background-repeat:repeat-x;background-position:0 calc(100% - 8px)}
+#vPlan .dy{background:var(--headsoft)}
+#vPlan .dy small,#vPlan .dy b{color:#FFFFFF}
+.dy{width:50px;height:64px;border-radius:999px;gap:3px}
+.dy small{font-size:12px}
+.dy.on,#vPlan .dy.on,[data-theme=night] .dy.on{background:var(--sun);box-shadow:none}
+.dy.on small,.dy.on b,#vPlan .dy.on small,#vPlan .dy.on b,[data-theme=night] .dy.on small,[data-theme=night] .dy.on b{color:var(--onsun)}
+.dy.rv::after{top:5px;right:8px;width:8px;height:8px;background:var(--sun);box-shadow:0 0 0 2px var(--head)}
+.dy.rv.on::after{background:var(--go);box-shadow:none}
+/* roteiro */
+.wc,.wx-empty,.legs{border-radius:22px}
+.wc svg{color:var(--ocean)}
+.per-h{display:inline-flex;gap:7px;height:36px;padding:0 16px 0 11px;border-radius:999px;margin-bottom:12px;background:var(--tarde);color:var(--ontarde)}
+.per-h span{width:20px;height:20px;color:inherit}
+.per-h h3{font-weight:700;font-size:14.5px;color:inherit}
+.per-h.p-manha{background:var(--sun);color:var(--onsun)}
+.per-h.p-noite{background:var(--noite);color:var(--onnoite)}
+.it{border-radius:24px}
+.it .ph{width:64px;height:64px;border-radius:18px}
+.it .go{width:44px;height:44px;color:var(--ocean)}
+.it::before,[data-theme=night] .it::before{background:var(--fill);color:var(--onfill);border-color:var(--paper)}
+.it.nopin::before,[data-theme=night] .it.nopin::before{background:var(--sandc)}
+.it.sel,.card.sel{box-shadow:0 0 0 2.5px var(--sun)}
+.alt summary{padding:10px 0;font-size:13.5px}
+.arow .ph,.rinfo .ph{border-radius:16px}
+.pick{height:40px;padding:0 16px;color:var(--ocean)}
+.rpick{border-radius:999px;min-height:48px;padding:0 16px}
+.rpick svg{color:var(--ocean)}
+/* cartões */
+.card{border-radius:26px;padding:12px 8px 12px 12px}
+.card .th{border-radius:20px}
+.kind{white-space:nowrap}
+.card .bx .kind{overflow:hidden;letter-spacing:0;font-size:11px}
+.card .st{font-size:11px}
+.card .st::before{margin:0 4px}
+.card .fav,.fav{width:44px;height:44px;color:var(--ocean)}
+.fav.on,.dfav.on{color:var(--go)}
+.st{color:var(--ocean)}
+.st-new,[data-theme=night] .st-new,.st-hotel,[data-theme=night] .st-hotel{color:var(--go)}
+.ct{border-radius:999px;padding:0 12px 0 9px;height:64px}
+.ct span{width:46px;height:46px;border-radius:50%;color:var(--ocean)}
+.ct.rb span,[data-theme=night] .ct.rb span{background:var(--coral2);color:var(--go)}
+.rg{border-radius:26px;padding:16px}
+.empty{border-radius:28px}
+.empty svg{color:var(--ocean)}
+.news{background:var(--sea2)}
+/* botões */
+.btn{height:50px;border-radius:999px;font-weight:600}
+.b-navy,[data-theme=night] .b-navy{background:var(--fill);color:var(--onfill)}
+.b-coral{background:var(--go);color:var(--ongo)}
+.b-soft{color:var(--ocean)}
+.dbtns .btn{height:50px;font-size:15px}
+#dayRoute{background:var(--go);color:var(--ongo)}
+.more .btn{height:46px}
+.pers button{border-radius:999px}
+.pers button.on,[data-theme=night] .pers button.on{background:var(--fill);color:var(--onfill)}
+/* detalhe do lugar */
+.dclose,.dfav{width:44px;height:44px;color:var(--ocean)}
+.dback{height:44px;padding:0 16px 0 9px;color:var(--ocean)}
+.dhero{border-radius:28px}
+.dtitle .dic{border-radius:18px}
+.qa{grid-template-columns:minmax(0,2.35fr) repeat(3,minmax(0,1fr));align-items:start}
+.qa a,.qa button,[data-theme=night] .qa a,[data-theme=night] .qa button{height:auto;background:none;box-shadow:none;border-radius:20px;font-size:12px;color:var(--ink)}
+.qa a,.qa button{white-space:nowrap}
+.qa svg{box-sizing:content-box;padding:14px;border-radius:50%;background:var(--sand);color:var(--ocean)}
+.qa .on svg{background:var(--go);color:var(--ongo)}
+.qa .pri,[data-theme=night] .qa .pri{flex-direction:row;gap:7px;height:48px;border-radius:999px;background:var(--fill);color:var(--onfill);font-size:14px;font-weight:600;white-space:nowrap}
+.qa .pri svg{padding:0;background:none;color:inherit}
+.tip{border-radius:24px;background:var(--green2)}
+.lk{height:44px;padding:0 16px;font-weight:600;color:var(--ocean)}
+.nr{border-radius:22px}
+.mbox{border-radius:30px 30px 0 0}
+[data-theme=night] .ph{background:#164A73;color:#CDE9FB}
+[data-theme=night] .rg[data-reg=copa]{background:var(--fill)!important;color:var(--onfill)!important}
+[data-theme=night] .rg[data-reg=centro],[data-theme=night] .rg[data-reg=norte]{background:#164A73!important;color:#F2F8FC!important}
 </style>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -2005,8 +2177,8 @@ UI.expand='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 UI.list='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>';
 
 /* miniaturas sem foto: tons suaves da paleta, [fundo, ícone] */
-PH_COL = { cultura:["#E3ECEA","#18384A"], gastro:["#ECE5D7","#18384A"], cafe:["#ECE5D7","#18384A"], sorvete:["#E3ECEA","#18384A"], aviao:["#E3ECEA","#18384A"], palco:["#E3ECEA","#18384A"], praia:["#E3ECEA","#3E6A6A"], natureza:["#E3ECEA","#3E6A6A"],
-  bar:["#E6E9EA","#3F5157"], musica:["#E6E9EA","#3F5157"], lgbt:["#F2E4DC","#A85F47"], festa:["#F2E4DC","#A85F47"], hotel:["#E8DDC6","#18384A"] };
+PH_COL = { cultura:["#D8F0E3","#0A6640"], gastro:["#FFF0C2","#6B4A00"], cafe:["#FFF0C2","#6B4A00"], sorvete:["#D6EAF6","#00528C"], aviao:["#D6EAF6","#00528C"], palco:["#0B3355","#FFFFFF"], praia:["#D6EAF6","#00528C"], natureza:["#D8F0E3","#0A6640"],
+  bar:["#0B3355","#FFFFFF"], musica:["#0B3355","#FFFFFF"], lgbt:["#0B3355","#FFFFFF"], festa:["#0B3355","#FFFFFF"], hotel:["#FFF0C2","#6B4A00"] };
 /* favoritos (Salvos) */
 try{ var o3=JSON.parse(localStorage.getItem(KEY)||"null"); if(o3 && o3.fav) state.fav=o3.fav; }catch(e){}
 if(!state.fav){ state.fav={}; try{ var o4=JSON.parse(localStorage.getItem("rioguia_reveillon_v1")||"null"); if(o4 && o4.fav) Object.keys(o4.fav).forEach(function(k){ if(o4.fav[k] && P[k]) state.fav[k]=true; }); }catch(e){} }
@@ -2300,7 +2472,7 @@ function resetFilters(){ query=""; $("#q").value=""; $("#searchBox").classList.r
 
 /* explorar */
 /* regiões em blocos chapados da paleta: [fundo, texto] */
-var REG_COL={ copa:["#18384A","#F5F1E9"], ipanema:["#A9C5C3","#18384A"], lagoa:["#D8C6A5","#18384A"], botafogo:["#69777B","#F5F1E9"], centro:["#E3ECEA","#18384A"], porto:["#2D5466","#F5F1E9"], norte:["#ECE5D7","#18384A"], niteroi:["#C9785D","#FBF9F4"] };
+var REG_COL={ copa:["#0067B0","#FFFFFF"], ipanema:["#FFC42E","#0B3355"], lagoa:["#0B7A4B","#FFFFFF"], botafogo:["#0B3355","#FFFFFF"], centro:["#D6EAF6","#0B3355"], porto:["#0067B0","#FFFFFF"], norte:["#D8F0E3","#0B3355"], niteroi:["#FFC42E","#0B3355"] };
 function renderExplore(){
   var html='';
   if(query){
@@ -2566,7 +2738,7 @@ function renderPlan(){
     var list=state.plan[dayK][per.k];
     if(!list.length && ((dayK==="2027-01-02" && per.k!=="manha") || (dayK==="2026-12-26" && per.k==="manha"))) return;
     var sel=list.filter(function(x){ return x.s && P[x.id]; }), opt=list.filter(function(x){ return !x.s && P[x.id]; });
-    html+='<div class="per"><div class="per-h"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+PIC[per.k]+'</svg></span><h3>'+per.nome+'</h3></div>';
+    html+='<div class="per"><div class="per-h p-'+per.k+'"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+PIC[per.k]+'</svg></span><h3>'+per.nome+'</h3></div>';
     if(!sel.length) html+='<div class="free">Período livre. Escolha uma alternativa abaixo ou adicione um lugar pelo mapa.</div>';
     else {
       html+='<div class="tl">';
@@ -2723,8 +2895,8 @@ Object.keys(state.geo).forEach(function(id){ if(id.indexOf("__")!==0 && markers[
 
 /* tema claro ou azul, salvo no aparelho */
 function applyTheme(th){ if(th==="night") document.documentElement.setAttribute("data-theme","night"); else document.documentElement.removeAttribute("data-theme");
-  try{ localStorage.setItem("riomapa_tema",th); }catch(e){} var mt=document.querySelector('meta[name=theme-color]'); if(mt) mt.content=(th==="night"?"#18384A":"#F5F1E9"); }
-$("#themeBtn").onclick=function(){ var n=document.documentElement.getAttribute("data-theme")==="night"?"day":"night"; applyTheme(n); toast(n==="night"?"Tema azul":"Tema claro"); };
+  try{ localStorage.setItem("riomapa_tema",th); }catch(e){} var mt=document.querySelector('meta[name=theme-color]'); if(mt) mt.content=(th==="night"?"#06233D":"#EDF6FA"); }
+$("#themeBtn").onclick=function(){ var n=document.documentElement.getAttribute("data-theme")==="night"?"day":"night"; applyTheme(n); toast(n==="night"?"Tema noturno":"Tema claro"); };
 
 /* ---------- roteiro.json: roteiro publicado, o mesmo arquivo que o widget do iPhone lê ----------
    O site abre com o roteiro embutido e, com internet, carrega o roteiro.json. Se a "versao" do arquivo
