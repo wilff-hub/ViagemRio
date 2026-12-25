@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Rio">
 <title>Rio sem perrengue · Réveillon 2026/27</title>
 <script>/* tema claro é o padrão; o noturno só aparece se for escolhido no botão */
-(function(){ var th="day"; try{ if(localStorage.getItem("riomapa_tema")==="night") th="night"; }catch(e){}
+(function(){ var th="day"; try{ if(localStorage.getItem("riomapa_tema_v2")==="night") th="night"; }catch(e){}
   if(th==="night"){ document.documentElement.setAttribute("data-theme","night"); document.querySelector('meta[name=theme-color]').content="#06233D"; } })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2895,7 +2895,7 @@ Object.keys(state.geo).forEach(function(id){ if(id.indexOf("__")!==0 && markers[
 
 /* tema claro ou azul, salvo no aparelho */
 function applyTheme(th){ if(th==="night") document.documentElement.setAttribute("data-theme","night"); else document.documentElement.removeAttribute("data-theme");
-  try{ localStorage.setItem("riomapa_tema",th); }catch(e){} var mt=document.querySelector('meta[name=theme-color]'); if(mt) mt.content=(th==="night"?"#06233D":"#EDF6FA"); }
+  try{ localStorage.setItem("riomapa_tema_v2",th); }catch(e){} var mt=document.querySelector('meta[name=theme-color]'); if(mt) mt.content=(th==="night"?"#06233D":"#EDF6FA"); }
 $("#themeBtn").onclick=function(){ var n=document.documentElement.getAttribute("data-theme")==="night"?"day":"night"; applyTheme(n); toast(n==="night"?"Tema noturno":"Tema claro"); };
 
 /* ---------- roteiro.json: roteiro publicado, o mesmo arquivo que o widget do iPhone lê ----------
