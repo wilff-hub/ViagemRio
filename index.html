@@ -1372,6 +1372,9 @@ a{color:inherit;text-decoration:none}
 [data-theme=night] .ph{background:#164A73;color:#CDE9FB}
 [data-theme=night] .rg[data-reg=copa]{background:var(--fill)!important;color:var(--onfill)!important}
 [data-theme=night] .rg[data-reg=centro],[data-theme=night] .rg[data-reg=norte]{background:#164A73!important;color:#F2F8FC!important}
+/* selo das imagens que não são do próprio lugar */
+.card .ph.th.ilu.ok::after{content:"Ilustrativa";display:block;position:absolute;left:0;right:0;bottom:0;padding:3px 2px 4px;font-size:9.5px;line-height:1.1;font-weight:600;text-align:center;color:#fff;background:rgba(12,34,60,.72);z-index:2}
+.dhero .cap b{font-weight:700}
 </style>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -2377,13 +2380,79 @@ window.addEventListener("resize",function(){ setSnap(snap); });
 window.addEventListener("scroll",function(){ if(window.scrollY||window.scrollX) window.scrollTo(0,0); });
 
 /* ---------- Fotos reais (Wikipédia) ---------- */
+/* ---------- Fotos escolhidas a dedo (Wikimedia Commons, licença livre) ----------
+   tipo: L = foto do próprio lugar; R = foto da rua ou dos arredores; I = imagem ilustrativa.
+   Têm prioridade sobre a foto automática da Wikipédia. */
+var FOTOS={
+  "hotel":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Rua_Xavier_da_Silveira.jpg/960px-Rua_Xavier_da_Silveira.jpg","autor":"Eduardo P","lic":"CC BY-SA 3.0","leg":"Rua Xavier da Silveira, a rua do hotel","page":"https://commons.wikimedia.org/wiki/File:Rua_Xavier_da_Silveira.jpg"},
+  "cafe-18-forte":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Caf%C3%A9_no_Forte.jpg/960px-Caf%C3%A9_no_Forte.jpg","autor":"DianaSampaio","lic":"CC BY-SA 4.0","leg":"Mesas de café no Forte de Copacabana","page":"https://commons.wikimedia.org/wiki/File:Caf%C3%A9_no_Forte.jpg"},
+  "cafe-ao-leu":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Latte_art_on_cappuccino_%28Unsplash%29.jpg/960px-Latte_art_on_cappuccino_%28Unsplash%29.jpg","autor":"Drew Coffman","lic":"CC0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Latte_art_on_cappuccino_%28Unsplash%29.jpg"},
+  "baalbeck":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Galeria_Menescal_-_Copacabana.JPG/960px-Galeria_Menescal_-_Copacabana.JPG","autor":"Eduardo P","lic":"CC BY-SA 3.0","leg":"Galeria Menescal, onde fica a casa","page":"https://commons.wikimedia.org/wiki/File:Galeria_Menescal_-_Copacabana.JPG"},
+  "arataca":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Tacac%C3%A1_servido_na_loja_Tacac%C3%A1_do_Norte_em_2016-12-15.jpg/960px-Tacac%C3%A1_servido_na_loja_Tacac%C3%A1_do_Norte_em_2016-12-15.jpg","autor":"Carlos Alberto Teixeira","lic":"CC BY-SA 4.0","leg":"Tacacá, prato da culinária do Norte","page":"https://commons.wikimedia.org/wiki/File:Tacac%C3%A1_servido_na_loja_Tacac%C3%A1_do_Norte_em_2016-12-15.jpg"},
+  "bip-bip":{"k":"L","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Roda_de_samba_no_Bip_Bip_-_Copacabana_-_RJ.jpg/960px-Roda_de_samba_no_Bip_Bip_-_Copacabana_-_RJ.jpg","autor":"Lgjunior","lic":"CC BY-SA 4.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Roda_de_samba_no_Bip_Bip_-_Copacabana_-_RJ.jpg"},
+  "emiliano":{"k":"L","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Hotel_Emiliano_Rio_%28cidade_do_Rio_de_Janeiro%2C_Brasil%29_0.jpg/960px-Hotel_Emiliano_Rio_%28cidade_do_Rio_de_Janeiro%2C_Brasil%29_0.jpg","autor":"Eugenio Hansen, OFS","lic":"CC BY-SA 2.0","leg":"Prédio do Emiliano visto da orla","page":"https://commons.wikimedia.org/wiki/File:Hotel_Emiliano_Rio_%28cidade_do_Rio_de_Janeiro%2C_Brasil%29_0.jpg"},
+  "deck-pestana":{"k":"L","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Pestana_view_of_Cocacabana_-_panoramio.jpg/960px-Pestana_view_of_Cocacabana_-_panoramio.jpg","autor":"slippymark","lic":"CC BY-SA 3.0","leg":"Vista do hotel Pestana","page":"https://commons.wikimedia.org/wiki/File:Pestana_view_of_Cocacabana_-_panoramio.jpg"},
+  "isabel-lounge":{"k":"L","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Fachada_Hilton_Copacabana.jpg/960px-Fachada_Hilton_Copacabana.jpg","autor":"Hiltoncopacabana","lic":"CC BY-SA 4.0","leg":"Hilton Copacabana, à esquerda","page":"https://commons.wikimedia.org/wiki/File:Fachada_Hilton_Copacabana.jpg"},
+  "zaza":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Rua_Prudente_de_Morais_%28Rio_de_Janeiro%29.jpg/960px-Rua_Prudente_de_Morais_%28Rio_de_Janeiro%29.jpg","autor":"Eduardo P","lic":"CC BY-SA 3.0","leg":"Rua Prudente de Morais, em Ipanema","page":"https://commons.wikimedia.org/wiki/File:Rua_Prudente_de_Morais_%28Rio_de_Janeiro%29.jpg"},
+  "pink-flamingo":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Rainbow_Flag_being_waved.jpg/960px-Rainbow_Flag_being_waved.jpg","autor":"Chinchu.C","lic":"CC BY-SA 4.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Rainbow_Flag_being_waved.jpg"},
+  "la-cueva":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Pr%C3%A9dios_da_Rua_Miguel_Lemos_e_Av._N._Sra._de_Copacabana.jpg/960px-Pr%C3%A9dios_da_Rua_Miguel_Lemos_e_Av._N._Sra._de_Copacabana.jpg","autor":"Eduardo P","lic":"CC BY-SA 3.0","leg":"Rua Miguel Lemos, em Copacabana","page":"https://commons.wikimedia.org/wiki/File:Pr%C3%A9dios_da_Rua_Miguel_Lemos_e_Av._N._Sra._de_Copacabana.jpg"},
+  "tau-bar":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Waving_the_rainbow_flag_%2814670719760%29.jpg/960px-Waving_the_rainbow_flag_%2814670719760%29.jpg","autor":"Robert Ashworth","lic":"CC BY 2.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Waving_the_rainbow_flag_%2814670719760%29.jpg"},
+  "maxims":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Copacabana_06_2016_2216.jpg/960px-Copacabana_06_2016_2216.jpg","autor":"Mario Roberto Durán Ortiz","lic":"CC BY-SA 4.0","leg":"Orla de Copacabana","page":"https://commons.wikimedia.org/wiki/File:Copacabana_06_2016_2216.jpg"},
+  "rainbow":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Rainbow_flag_breeze.jpg/960px-Rainbow_flag_breeze.jpg","autor":"Benson Kua","lic":"CC BY-SA 2.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Rainbow_flag_breeze.jpg"},
+  "black-cat":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Avenida_Princesa_Isabel.jpg/960px-Avenida_Princesa_Isabel.jpg","autor":"LD17","lic":"CC BY-SA 3.0","leg":"Avenida Princesa Isabel, em Copacabana","page":"https://commons.wikimedia.org/wiki/File:Avenida_Princesa_Isabel.jpg"},
+  "galeria-cafe":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Pra%C3%A7a_General_Os%C3%B3rio_%282023-08-19%29.jpg/960px-Pra%C3%A7a_General_Os%C3%B3rio_%282023-08-19%29.jpg","autor":"Avelludo","lic":"CC BY-SA 4.0","leg":"Praça General Osório, em Ipanema","page":"https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_General_Os%C3%B3rio_%282023-08-19%29.jpg"},
+  "turma-ok":{"k":"L","src":"https://upload.wikimedia.org/wikipedia/commons/2/2d/Fl%C3%A2mula_do_clube_Turma_OK.jpg","autor":"Guilherme Altmayer","lic":"CC BY-SA 4.0","leg":"Flâmula do clube","page":"https://commons.wikimedia.org/wiki/File:Fl%C3%A2mula_do_clube_Turma_OK.jpg"},
+  "angu-do-gomes":{"k":"L","src":"https://upload.wikimedia.org/wikipedia/commons/f/f7/Angu_do_Gomes.jpg","autor":"Alexandre Macieira","lic":"CC BY 3.0 BR","leg":"","page":"https://commons.wikimedia.org/wiki/File:Angu_do_Gomes.jpg"},
+  "coffee-five":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Close-up_of_espresso_machine_with_two_brown_coffee_cups.jpg/960px-Close-up_of_espresso_machine_with_two_brown_coffee_cups.jpg","autor":"Chevanon Photography","lic":"CC0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Close-up_of_espresso_machine_with_two_brown_coffee_cups.jpg"},
+  "casa-cave":{"k":"L","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Casa_cave_centro_rio.jpg/960px-Casa_cave_centro_rio.jpg","autor":"Carlos Luis M C da Cruz","lic":"CC BY-SA 3.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Casa_cave_centro_rio.jpg"},
+  "museu-nacional":{"k":"L","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Fachada_do_Museu_Nacional_da_UFRJ_-_S%C3%A3o_Crist%C3%B3v%C3%A3o%2C_Rio_de_Janeiro.JPG/960px-Fachada_do_Museu_Nacional_da_UFRJ_-_S%C3%A3o_Crist%C3%B3v%C3%A3o%2C_Rio_de_Janeiro.JPG","autor":"Paulo R C M Jr.","lic":"CC BY-SA 3.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Fachada_do_Museu_Nacional_da_UFRJ_-_S%C3%A3o_Crist%C3%B3v%C3%A3o%2C_Rio_de_Janeiro.JPG"},
+  "reveillon-pink":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Fireworks_%288333336004%29.jpg/960px-Fireworks_%288333336004%29.jpg","autor":"Leandro Neumann Ciuffo","lic":"CC BY 2.0","leg":"Fogos de artifício","page":"https://commons.wikimedia.org/wiki/File:Fireworks_%288333336004%29.jpg"},
+  "white-rooftop":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Downtown_of_Rio_de_Janeiro%2C_seen_from_Chacara_do_Ceu_Museum_%28Santa_Teresa%29.jpg/960px-Downtown_of_Rio_de_Janeiro%2C_seen_from_Chacara_do_Ceu_Museum_%28Santa_Teresa%29.jpg","autor":"Virgilio Luiz","lic":"CC BY-SA 3.0","leg":"Vista de Santa Teresa para o Centro","page":"https://commons.wikimedia.org/wiki/File:Downtown_of_Rio_de_Janeiro%2C_seen_from_Chacara_do_Ceu_Museum_%28Santa_Teresa%29.jpg"},
+  "black-pre":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Concert_Confetti.jpg/960px-Concert_Confetti.jpg","autor":"Julie, Dave, & Family","lic":"CC BY-SA 2.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Concert_Confetti.jpg"},
+  "tchiboom":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Parada_do_Orgulho_Gay_2008_%282869702808%29.jpg/960px-Parada_do_Orgulho_Gay_2008_%282869702808%29.jpg","autor":"Talita Oliveira","lic":"CC BY 2.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Parada_do_Orgulho_Gay_2008_%282869702808%29.jpg"},
+  "oculto":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/ABC_Disco_Ball_1.jpg/960px-ABC_Disco_Ball_1.jpg","autor":"GiollaUidir","lic":"CC BY-SA 2.5","leg":"","page":"https://commons.wikimedia.org/wiki/File:ABC_Disco_Ball_1.jpg"},
+  "guapo":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Zenith_Nightclub_Munich_Disco_Ball.jpg/960px-Zenith_Nightclub_Munich_Disco_Ball.jpg","autor":"deuxcvsix","lic":"CC BY 2.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Zenith_Nightclub_Munich_Disco_Ball.jpg"},
+  "ravetheworld":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Alok_no_Lounge_037%2C_Par%C3%A1_de_Minas%2C_Minas_Gerais.jpg/960px-Alok_no_Lounge_037%2C_Par%C3%A1_de_Minas%2C_Minas_Gerais.jpg","autor":"Pablo Diego","lic":"CC BY-SA 2.0","leg":"Alok em outra apresentação","page":"https://commons.wikimedia.org/wiki/File:Alok_no_Lounge_037%2C_Par%C3%A1_de_Minas%2C_Minas_Gerais.jpg"},
+  "welcome-rio":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Club_Tigerheat_on_the_Dance_Floor_with_Laser_Lights.jpg/960px-Club_Tigerheat_on_the_Dance_Floor_with_Laser_Lights.jpg","autor":"Lanisha Cole","lic":"CC BY-SA 4.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Club_Tigerheat_on_the_Dance_Floor_with_Laser_Lights.jpg"},
+  "aeroporto":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Aeroporto_galeao_rj_ME.jpg/960px-Aeroporto_galeao_rj_ME.jpg","autor":"Portal Brasil 2016","lic":"CC BY 3.0 BR","leg":"Galeão, uma das opções de aeroporto","page":"https://commons.wikimedia.org/wiki/File:Aeroporto_galeao_rj_ME.jpg"},
+  "arvore":{"k":"L","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/%C3%81rvore_de_Natal_da_Lagoa_2010_%282%29_%285239337367%29.jpg/960px-%C3%81rvore_de_Natal_da_Lagoa_2010_%282%29_%285239337367%29.jpg","autor":"Leandro Neumann Ciuffo","lic":"CC BY 2.0","leg":"Árvore da Lagoa na edição de 2010","page":"https://commons.wikimedia.org/wiki/File:%C3%81rvore_de_Natal_da_Lagoa_2010_%282%29_%285239337367%29.jpg"},
+  "trab":{"k":"L","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Samba_do_Trabalhador.jpg/960px-Samba_do_Trabalhador.jpg","autor":"Lgjunior","lic":"CC BY-SA 4.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Samba_do_Trabalhador.jpg"},
+  "sindiqueer":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Largo_de_S%C3%A3o_Francisco_da_Prainha_-_Rio_de_Janeiro_-_20240914092227.jpg/960px-Largo_de_S%C3%A3o_Francisco_da_Prainha_-_Rio_de_Janeiro_-_20240914092227.jpg","autor":"Juliana Cunha Oliv","lic":"CC BY-SA 4.0","leg":"Largo da Prainha, na Saúde","page":"https://commons.wikimedia.org/wiki/File:Largo_de_S%C3%A3o_Francisco_da_Prainha_-_Rio_de_Janeiro_-_20240914092227.jpg"},
+  "basha":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Larnaca_Bay%2C_mezze.jpg/960px-Larnaca_Bay%2C_mezze.jpg","autor":"Gerda Arendt","lic":"CC0","leg":"Mezze, entradas árabes","page":"https://commons.wikimedia.org/wiki/File:Larnaca_Bay%2C_mezze.jpg"},
+  "marisqueira":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Bolinho_de_Bacalhau.jpg/960px-Bolinho_de_Bacalhau.jpg","autor":"Alanaleticia","lic":"CC BY-SA 4.0","leg":"Bolinho de bacalhau","page":"https://commons.wikimedia.org/wiki/File:Bolinho_de_Bacalhau.jpg"},
+  "marius":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Seafood_platter_in_Paris.jpg/960px-Seafood_platter_in_Paris.jpg","autor":"林高志","lic":"CC BY-SA 4.0","leg":"Frutos do mar","page":"https://commons.wikimedia.org/wiki/File:Seafood_platter_in_Paris.jpg"},
+  "wave":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Othon_Palace%2C_Copacabana%21_%2815686854106%29.jpg/960px-Othon_Palace%2C_Copacabana%21_%2815686854106%29.jpg","autor":"Anne Lotte","lic":"CC BY-SA 2.0","leg":"Rio Othon Palace, em frente ao quiosque","page":"https://commons.wikimedia.org/wiki/File:Othon_Palace%2C_Copacabana%21_%2815686854106%29.jpg"},
+  "dumare":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Seafood_platter_-_London%2C_UK.jpg/960px-Seafood_platter_-_London%2C_UK.jpg","autor":"Daderot","lic":"CC0","leg":"Frutos do mar","page":"https://commons.wikimedia.org/wiki/File:Seafood_platter_-_London%2C_UK.jpg"},
+  "pareo":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Hip%C3%B3dromo_da_G%C3%A1vea_01.jpg/960px-Hip%C3%B3dromo_da_G%C3%A1vea_01.jpg","autor":"Halley Pacheco de Oliveira","lic":"CC BY-SA 3.0","leg":"Hipódromo da Gávea, onde fica o restaurante","page":"https://commons.wikimedia.org/wiki/File:Hip%C3%B3dromo_da_G%C3%A1vea_01.jpg"},
+  "da-marino":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Plate_of_Pasta_%28Unsplash%29.jpg/960px-Plate_of_Pasta_%28Unsplash%29.jpg","autor":"Eaters Collective","lic":"CC0","leg":"Massa italiana","page":"https://commons.wikimedia.org/wiki/File:Plate_of_Pasta_%28Unsplash%29.jpg"},
+  "nooma":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Spicy_Avocado_%26_Poached_Egg_Toast.jpg/960px-Spicy_Avocado_%26_Poached_Egg_Toast.jpg","autor":"Sannidhishetty","lic":"CC BY-SA 4.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Spicy_Avocado_%26_Poached_Egg_Toast.jpg"},
+  "copa-colonial":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Pao_de_queijo_com_cafe.jpg/960px-Pao_de_queijo_com_cafe.jpg","autor":"nwerneck","lic":"CC BY 3.0","leg":"Café com pão de queijo","page":"https://commons.wikimedia.org/wiki/File:Pao_de_queijo_com_cafe.jpg"},
+  "florir-copa":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Banoffee_pie_-_Richmond_Park%2C_UK.jpg/960px-Banoffee_pie_-_Richmond_Park%2C_UK.jpg","autor":"Daderot","lic":"CC0","leg":"Torta banoffee","page":"https://commons.wikimedia.org/wiki/File:Banoffee_pie_-_Richmond_Park%2C_UK.jpg"},
+  "lab-cafe":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Cappuccino_latte_art_20260712_-_02.jpg/960px-Cappuccino_latte_art_20260712_-_02.jpg","autor":"Wiki Asmah","lic":"CC BY-SA 4.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Cappuccino_latte_art_20260712_-_02.jpg"},
+  "aussie-coffee":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Avocado_%26_Scrambled_Egg_Toast_Duo.jpg/960px-Avocado_%26_Scrambled_Egg_Toast_Duo.jpg","autor":"Sannidhishetty","lic":"CC BY-SA 4.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Avocado_%26_Scrambled_Egg_Toast_Duo.jpg"},
+  "dark-coffee":{"k":"I","src":"https://upload.wikimedia.org/wikipedia/commons/6/69/Vacpot3.jpg","autor":"Einar Faanes","lic":"CC BY-SA 3.0","leg":"Café preparado no sifão","page":"https://commons.wikimedia.org/wiki/File:Vacpot3.jpg"},
+  "trivo":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Manual_Brew_V60.jpg/960px-Manual_Brew_V60.jpg","autor":"Robijuniarta","lic":"CC BY-SA 4.0","leg":"Café coado","page":"https://commons.wikimedia.org/wiki/File:Manual_Brew_V60.jpg"},
+  "gato-cafe-copa":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Cat_on_table_at_a_cat_cafe.jpg/960px-Cat_on_table_at_a_cat_cafe.jpg","autor":"Emma Neru","lic":"CC0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Cat_on_table_at_a_cat_cafe.jpg"},
+  "gato-cafe-botafogo":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/A_cat_in_a_cafe.jpg/960px-A_cat_in_a_cafe.jpg","autor":"Zahradila","lic":"CC BY 4.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:A_cat_in_a_cafe.jpg"},
+  "piemonte-atlantica":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Artisanal_Italian_gelato_display_counter_inside_an_Amorino_gelateria_in_Brussels%2C_Belgium.jpg/960px-Artisanal_Italian_gelato_display_counter_inside_an_Amorino_gelateria_in_Brussels%2C_Belgium.jpg","autor":"Dev Jadiya","lic":"CC BY-SA 4.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Artisanal_Italian_gelato_display_counter_inside_an_Amorino_gelateria_in_Brussels%2C_Belgium.jpg"},
+  "bacio-di-latte":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Bacio_di_Latte_gelato_kiosk_on_a_Piaggio_Ape_in_a_shopping_mall%2C_S%C3%A3o_Paulo.jpg/960px-Bacio_di_Latte_gelato_kiosk_on_a_Piaggio_Ape_in_a_shopping_mall%2C_S%C3%A3o_Paulo.jpg","autor":"Wilfredo Rodríguez","lic":"CC0","leg":"Outra unidade da rede, em São Paulo","page":"https://commons.wikimedia.org/wiki/File:Bacio_di_Latte_gelato_kiosk_on_a_Piaggio_Ape_in_a_shopping_mall%2C_S%C3%A3o_Paulo.jpg"},
+  "calebito":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Ice_cream_in_cones.jpg/960px-Ice_cream_in_cones.jpg","autor":"AlphaLemur","lic":"CC BY-SA 4.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Ice_cream_in_cones.jpg"},
+  "piemonte-leblon":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Rua_no_Leblon_em_2021.jpg/960px-Rua_no_Leblon_em_2021.jpg","autor":"Boaventuravinicius","lic":"CC BY-SA 4.0","leg":"Rua no Leblon","page":"https://commons.wikimedia.org/wiki/File:Rua_no_Leblon_em_2021.jpg"},
+  "momo-copa":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Copacabana_Palace_in_2025.jpg/960px-Copacabana_Palace_in_2025.jpg","autor":"Vitorperrut555","lic":"CC0","leg":"Copacabana Palace","page":"https://commons.wikimedia.org/wiki/File:Copacabana_Palace_in_2025.jpg"},
+  "palco-rio":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Rio_New_Year_Fireworks.jpg/960px-Rio_New_Year_Fireworks.jpg","autor":"Porto Bay Hotels & Resorts","lic":"CC BY 2.0","leg":"Virada em Copacabana, em outro ano","page":"https://commons.wikimedia.org/wiki/File:Rio_New_Year_Fireworks.jpg"},
+  "restaurante*":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Moqueca_de_camar%C3%A3o.jpeg/960px-Moqueca_de_camar%C3%A3o.jpeg","autor":"Valugi","lic":"CC BY-SA 3.0","leg":"Moqueca de camarão","page":"https://commons.wikimedia.org/wiki/File:Moqueca_de_camar%C3%A3o.jpeg"}
+};
+var FOTO_CAT={ restaurante:"restaurante*", cafe:"cafe-ao-leu", lgbt:"rainbow", festa:"black-pre" };
+function fotoDe(p){ if(FOTOS[p.id]) return FOTOS[p.id]; if(p.wiki) return null; var f=FOTOS[FOTO_CAT[p.cat]||"maxims"]; return { k:"I", src:f.src, autor:f.autor, lic:f.lic, leg:FOTO_CAT[p.cat]?f.leg:"", page:f.page }; }
 function colOf(p){ return PH_COL[p.ic]||PH_COL.natureza; }
-function phHtml(p, cls, inner){ var c=colOf(p); return '<div class="ph '+(cls||"")+(p.wiki?" ld":"")+'" data-ph="'+p.id+'" style="--c1:'+c[0]+';--c2:'+c[1]+'">'+svg(p.ic,1.6)+(inner||"")+'</div>'; }
-var pend={};
+function kFoto(p){ var f=fotoDe(p); return f?f.k:""; }
+function phHtml(p, cls, inner){ var c=colOf(p); return '<div class="ph '+(cls||"")+" ld"+(kFoto(p)==="I"?" ilu":"")+'" data-ph="'+p.id+'" style="--c1:'+c[0]+';--c2:'+c[1]+'">'+svg(p.ic,1.6)+(inner||"")+'</div>'; }
+var pend={}, fotoVista={};
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); loadPh(e.target); } }); },{ rootMargin:"200px" }):null;
 function hydrate(root){
   root.querySelectorAll("[data-ph]").forEach(function(el){
-    var p=P[el.getAttribute("data-ph")]; if(!p||!p.wiki) return;
+    var p=P[el.getAttribute("data-ph")]; if(!p) return;
+    var f=fotoDe(p); if(f){ if(fotoVista[f.src]) applyPhoto(el,f); else if(io) io.observe(el); else loadPh(el); return; }
     var c=photoCache[p.id];
     if(c && c.src){ applyPhoto(el,c); return; }
     if(c && c.none && Date.now()-(c.t||0)<86400000){ el.classList.remove("ld"); return; }
@@ -2392,6 +2461,7 @@ function hydrate(root){
 }
 function loadPh(el){
   var p=P[el.getAttribute("data-ph")]; if(!p) return;
+  var f=fotoDe(p); if(f){ applyPhoto(el,f); return; }
   var c=photoCache[p.id]; if(c && c.src){ applyPhoto(el,c); return; }
   if(pend[p.id]) return; pend[p.id]=1;
   wikiPhoto(p.wiki,0,function(res){ delete pend[p.id]; photoCache[p.id]=res||{ none:true, t:Date.now() }; savePhotos();
@@ -2414,10 +2484,11 @@ function wikiPhoto(list,i,cb){
 function applyPhoto(el,res){
   if(el.querySelector("img")) return;
   var img=new Image(); img.alt=""; img.decoding="async"; img.referrerPolicy="no-referrer";
-  img.onload=function(){ el.classList.add("ok"); el.classList.remove("ld"); if(el.classList.contains("dhero") && snap==="mid") setTimeout(function(){ setSnap("mid"); },60); };
+  img.onload=function(){ fotoVista[res.src]=1; el.classList.add("ok"); el.classList.remove("ld"); if(el.classList.contains("dhero") && snap==="mid") setTimeout(function(){ setSnap("mid"); },60); };
   img.onerror=function(){ el.classList.remove("ld"); img.remove(); };
   img.src=res.src; el.insertBefore(img, el.firstChild.nextSibling);
-  var cap=el.querySelector(".cap"); if(cap) cap.innerHTML='Foto: Wikipédia · <a href="'+esc(res.page)+'" target="_blank" rel="noopener">'+esc(res.t)+'</a>';
+  var cap=el.querySelector(".cap"); if(cap && res.k) cap.innerHTML=(res.k==="I"?"<b>Imagem ilustrativa</b> · ":"")+(res.leg?esc(res.leg)+" · ":"")+'Foto: <a href="'+esc(res.page)+'" target="_blank" rel="noopener">'+esc(res.autor)+'</a>, '+esc(res.lic);
+  else if(cap) cap.innerHTML='Foto: Wikipédia · <a href="'+esc(res.page)+'" target="_blank" rel="noopener">'+esc(res.t)+'</a>';
 }
 
 /* ---------- Cards ---------- */
@@ -2564,7 +2635,7 @@ function openDetail(id){
     '<div class="dtop"><button class="dback'+(history.length?" on":"")+'" id="dtBack">'+UI.back+'Voltar</button><span style="flex:1"></span>'+
     (p.id==="hotel"?'':'<button class="dfav'+(isFav(id)?" on":"")+'" data-fav="'+id+'" aria-label="Salvar">'+UI.heart+'</button>')+
     '<button class="dclose" id="dtX" aria-label="Fechar">'+UI.x+'</button></div>'+
-    (p.wiki?'<div class="ph dhero" data-ph="'+p.id+'" style="--c1:'+c[0]+';--c2:'+c[1]+'"><span class="cap"></span></div>':'')+
+    '<div class="ph dhero" data-ph="'+p.id+'" style="--c1:'+c[0]+';--c2:'+c[1]+'"><span class="cap"></span></div>'+
     '<div class="dt"><div class="dtitle">'+phHtml(p,"dic")+'<div><span class="kind" style="--k:'+(g?g.cor:"#9a7a3a")+'"><i></i>'+esc(catName(p))+stHtml(p)+'</span>'+
       '<h2>'+esc(p.nome)+'</h2><div class="area">'+esc(p.area)+(showReg?" · "+esc(REG[p.reg].nome):"")+' · '+esc(distTxt(p))+'</div></div></div>'+
       '<div class="qa" data-mid="52">'+qa+'</div>'+
