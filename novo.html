@@ -1085,6 +1085,7 @@ a{color:inherit;text-decoration:none}
 .qa .on{color:var(--coral)}
 .qa #dtFav.on svg{fill:currentColor}
 .more{display:flex;width:100%;margin:10px 0 0}
+.gph{display:flex;width:100%;height:42px;margin:12px 0 0;font-size:13.5px}
 .more .btn{width:100%;height:40px;font-size:13.5px}
 .dt p.desc{margin:20px 0 0;font-size:16px;line-height:1.6;color:#2C3A40}
 .tip{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:var(--sea2);font-size:14.5px;line-height:1.55;color:#2B4652}
@@ -2337,6 +2338,9 @@ function select(id,o){
 function deselect(){ var prev=selId; selId=null; focusId=null; if(prev) releaseSel(prev); markRows(); }
 function markRows(){ document.querySelectorAll("[data-focus]").forEach(function(e){ e.classList.toggle("sel", e.getAttribute("data-focus")===focusId); }); document.querySelectorAll(".card[data-open]").forEach(function(e){ e.classList.toggle("sel", e.getAttribute("data-open")===selId); }); }
 function factHtml(l,v,w){ if(!v) return ""; return '<div class="fact'+(w?" w":"")+'"><small>'+l+'</small><span>'+esc(v)+'</span></div>'; }
+/* busca de imagens do Google com o nome e o bairro do lugar, aberta fora do app */
+function photosUrl(p){ return "https://www.google.com/search?udm=2&q="+encodeURIComponent(p.nome.replace(/ · /g," ")+" "+p.area.split(" · ")[0]+" Rio de Janeiro"); }
+UI.photo='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 5 4"/></svg>';
 function openDetail(id){
   var p=P[id], st=status(p), d=dHotel(p), c=colOf(p), g=GROUPS[p.grp];
   var near=p.has?PLACES.filter(function(q){ return q.has && q.id!==p.id && q.id!=="hotel"; }).map(function(q){ return { q:q, d:hav(C(p),C(q)) }; }).sort(function(a,b){ return a.d-b.d; }).slice(0,5):[];
@@ -2363,6 +2367,7 @@ function openDetail(id){
       '<h2>'+esc(p.nome)+'</h2><div class="area">'+esc(p.area)+(showReg?" · "+esc(REG[p.reg].nome):"")+' · '+esc(distTxt(p))+'</div></div></div>'+
       '<div class="qa" data-mid="52">'+qa+'</div>'+
       '<div class="more mid-only"><button class="btn b-soft" id="dtMore">'+UI.expand+'Ver detalhes completos</button></div>'+
+      '<a class="btn b-soft gph" href="'+photosUrl(p)+'" target="_blank" rel="noopener">'+UI.photo+'Ver fotos no Google</a>'+
       '<p class="desc">'+esc(p.desc)+'</p>'+
       (p.dica?'<div class="tip"><b>Por que vale e como aproveitar</b>'+esc(p.dica)+'</div>':'')+
       '<div class="facts">'+factHtml(st==="rot"?"No seu roteiro":"Dia sugerido", whenTxt(p), true)+factHtml("Horário", p.horario, true)+factHtml("Preço", p.preco, false)+
