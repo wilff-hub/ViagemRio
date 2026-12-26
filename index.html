@@ -709,7 +709,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--sea);color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-input{-webkit-user-select:text;user-select:text}
+input,textarea{-webkit-user-select:text;user-select:text}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -1375,6 +1375,18 @@ a{color:inherit;text-decoration:none}
 /* selo das imagens que não são do próprio lugar */
 .card .ph.th.ilu.ok::after{content:"Ilustrativa";display:block;position:absolute;left:0;right:0;bottom:0;padding:3px 2px 4px;font-size:9.5px;line-height:1.1;font-weight:600;text-align:center;color:#fff;background:rgba(12,34,60,.72);z-index:2}
 .dhero .cap b{font-weight:700}
+/* anotações do dia */
+.nota{margin:14px 18px 0;padding:14px 16px 12px;border-radius:24px;background:var(--white)}
+.nota-h{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px}
+.nota label{font-weight:700;font-size:15.5px;color:var(--navy)}
+.nota-cp{height:32px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--navy);background:var(--sand)}
+.nota-cp[hidden]{display:none}
+.nota textarea{display:block;width:100%;box-sizing:border-box;min-height:76px;max-height:200px;margin:6px 0 0;padding:0;border:0;outline:0;background:none;resize:none;overflow-y:auto;font:400 16px/1.5 var(--sans);color:var(--ink);-webkit-appearance:none}
+.nota textarea::placeholder{color:var(--muted);opacity:1}
+.nota:focus-within{box-shadow:0 0 0 2px var(--sun)}
+.nota-st{margin:6px 0 0;font-size:12px;color:var(--muted)}
+.nota-st.erro{color:#B3261E;font-weight:600}
+[data-theme=night] .nota-st.erro{color:#FFB4A8}
 </style>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -2092,6 +2104,10 @@ try{
 }catch(e){}
 DAYS.forEach(function(d){ if(!state.plan[d.k]) state.plan[d.k]={}; PERIODS.forEach(function(per){ if(!state.plan[d.k][per.k]) state.plan[d.k][per.k]=[]; }); });
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+/* anotações de cada dia: chave própria, separada do roteiro salvo, para uma atualização do roteiro nunca apagar o que foi escrito */
+var NKEY=PREVIA?"riomapa_notas_previa":"riomapa_notas_v1";
+function lerNotas(){ try{ var o=JSON.parse(localStorage.getItem(NKEY)||"{}"); return o && typeof o==="object" ? o : {}; }catch(e){ return {}; } }
+function salvarNota(k, txt){ try{ var o=lerNotas(); if(txt.trim()) o[k]=txt; else delete o[k]; localStorage.setItem(NKEY, JSON.stringify(o)); return true; }catch(e){ return false; } }
 var photoCache={}; try{ photoCache=JSON.parse(localStorage.getItem(PKEY)||"{}")||{}; }catch(e){}
 function savePhotos(){ try{ localStorage.setItem(PKEY, JSON.stringify(photoCache)); }catch(e){} }
 
@@ -2360,7 +2376,7 @@ function liveH(h){ h=Math.max(0, Math.min(SH(), h)); sheet.style.setProperty("--
 /* arrastar pelo conteúdo: no meio do painel, gesto vertical move o painel; aberto, só puxa para baixo quando a lista está no topo */
 (function bodyDrag(){
   var body=$("#shBody"), x0=0,y0=0,t0=0,h0=0,mode=null,sc=null;
-  body.addEventListener("touchstart",function(e){ if(e.touches.length!==1){ mode="no"; return; } var t=e.touches[0]; x0=t.clientX; y0=t.clientY; t0=Date.now(); h0=snapPx(snap); mode=null; sc=e.target.closest(".view"); },{ passive:true });
+  body.addEventListener("touchstart",function(e){ if(e.touches.length!==1 || (e.target.id==="notaTx" && document.activeElement===e.target)){ mode="no"; return; } var t=e.touches[0]; x0=t.clientX; y0=t.clientY; t0=Date.now(); h0=snapPx(snap); mode=null; sc=e.target.closest(".view"); },{ passive:true });
   body.addEventListener("touchmove",function(e){
     if(mode==="no"||mode==="x"||mode==="scroll") return;
     var t=e.touches[0], dx=t.clientX-x0, dy=t.clientY-y0;
@@ -2743,8 +2759,8 @@ function loadWx(){
     .then(function(j){ if(!j || !j.hourly || !j.hourly.time) throw new Error("sem dados");
       WX={ t:Date.now(), time:j.hourly.time, temp:j.hourly.temperature_2m, pop:j.hourly.precipitation_probability||[], code:j.hourly.weather_code||[] };
       try{ localStorage.setItem(WKEY, JSON.stringify(WX)); }catch(e){}
-      wxState="ok"; if(tab==="plan" && vDt.classList.contains("off-r")) renderPlan(); })
-    .catch(function(){ wxState=WX?"ok":"err"; if(tab==="plan" && vDt.classList.contains("off-r")) renderPlan(); });
+      wxState="ok"; if(tab==="plan" && vDt.classList.contains("off-r")) renderPlanAuto(); })
+    .catch(function(){ wxState=WX?"ok":"err"; if(tab==="plan" && vDt.classList.contains("off-r")) renderPlanAuto(); });
 }
 var WX_PER=[["manha","Manhã",6,12],["tarde","Tarde",12,18],["noite","Noite",18,24]];
 function wxDay(k){
@@ -2797,13 +2813,35 @@ function wxHtml(k){
 var routeOn=false, routeLayer=null, legsData=null, routeSeq=0;
 function countTxt(){ var now=new Date(), s=new Date("2026-12-26T00:00:00-03:00"), e=new Date("2027-01-02T12:00:00-03:00");
   if(now<s){ var dd=Math.ceil((s-now)/86400000); return dd===1?"Falta 1 dia":"Faltam "+dd+" dias"; } if(now<e) return "Dia "+(Math.floor((now-s)/86400000)+1)+" de 8"; return "Viagem concluída"; }
+/* atualizações que chegam sozinhas (tempo, trajeto, roteiro) esperam a pessoa terminar de escrever */
+var planPend=false;
+function renderPlanAuto(){ var a=document.activeElement; if(a && a.id==="notaTx"){ planPend=true; return; } renderPlan(); }
+function notaHtml(){
+  var t=lerNotas()[dayK]||"";
+  return '<div class="nota"><div class="nota-h"><label for="notaTx">Anotações do dia</label><button class="nota-cp" id="notaCp"'+(t?"":" hidden")+'>Copiar</button></div>'+
+    '<textarea id="notaTx" rows="3" placeholder="Escreva aqui o que quiser lembrar deste dia" autocapitalize="sentences">'+esc(t)+'</textarea>'+
+    '<p class="nota-st" id="notaSt" aria-live="polite">'+(t?"Salvo neste aparelho":"Salva sozinho, só neste aparelho")+'</p></div>';
+}
+function ligarNota(){
+  var k=dayK, tx=$("#notaTx"), st=$("#notaSt"), cp=$("#notaCp");
+  function cresce(){ tx.style.height="auto"; tx.style.height=Math.min(200,tx.scrollHeight)+"px"; }
+  function aoTopo(){ if(document.activeElement!==tx) return; var topo=vPlan.querySelector(".ph-top"), box=tx.closest(".nota");
+    vPlan.scrollTop+=box.getBoundingClientRect().top-topo.getBoundingClientRect().bottom-12; }
+  cresce();
+  tx.addEventListener("input",function(){ cresce(); var ok=salvarNota(k,tx.value), tem=!!tx.value.trim();
+    st.textContent=!ok?"Não foi possível salvar. Copie o texto antes de sair.":tem?"Salvo neste aparelho":"Salva sozinho, só neste aparelho"; st.classList.toggle("erro",!ok); cp.hidden=!tem; });
+  /* abre o painel e sobe o campo, para o teclado do iPhone não cobrir */
+  tx.addEventListener("focus",function(){ if(snap!=="full") setSnap("full"); aoTopo(); setTimeout(aoTopo,480); });
+  tx.addEventListener("blur",function(){ if(planPend){ planPend=false; setTimeout(function(){ if(tab==="plan" && vDt.classList.contains("off-r")) renderPlanAuto(); },250); } });
+  cp.onclick=function(){ copyText(tx.value,"Anotação copiada"); };
+}
 function renderPlan(){
   var d=dayBy(dayK);
   var html='<div class="ph-top"><div class="vh"><div><h2>Seu roteiro</h2><p>'+esc(countTxt())+' · 26/12 a 2/1</p></div><div class="acts"><button class="act" id="planFit">'+UI.map+'Dia no mapa</button>'+HIDE_BTN+'</div></div>'+
     '<div class="days" id="dayChips">'+DAYS.map(function(x){ return '<button class="dy'+(x.k===dayK?" on":"")+(x.k==="2026-12-31"?" rv":"")+'" data-day="'+x.k+'"><small>'+x.w+'</small><b>'+x.d+'</b></button>'; }).join("")+'</div></div>';
   html+='<div class="dh"><small>'+esc(d.full)+'</small><h2>'+esc(d.tema)+'</h2><p>'+esc(d.nota)+'</p></div>';
   html+=wxHtml(dayK);
-  html+='<div class="dbtns"><button class="btn '+(routeOn?"b-coral":"b-soft")+'" id="dayRoute">'+UI.route+(routeOn?"Ocultar trajeto":"Mostrar trajeto")+'</button></div>';
+  html+='<div class="dbtns"><button class="btn '+(routeOn?"b-coral":"b-soft")+'" id="dayRoute">'+UI.route+(routeOn?"Ocultar trajeto":"Mostrar trajeto")+'</button></div>'+notaHtml();
   var n=0, prev=HOTEL;
   PERIODS.forEach(function(per){
     var list=state.plan[dayK][per.k];
@@ -2831,7 +2869,7 @@ function renderPlan(){
   if(routeOn && legsData) html+=legsHtml();
   html+='<div class="ul"><div class="sect" style="padding:0 0 6px"><h3>Links úteis</h3></div>'+LINKS.map(function(l){ return '<a href="'+esc(l.u)+'" target="_blank" rel="noopener"><b>'+esc(l.t)+'</b><span>'+esc(l.s)+'</span></a>'; }).join("")+'</div>';
   html+='<p class="foot">Toque numa atividade para vê-la no mapa e na seta para os detalhes. Distâncias em linha reta; para tempo de deslocamento, abra cada trecho no Google Maps.</p>';
-  var st=vPlan.scrollTop; vPlan.innerHTML=html; vPlan.scrollTop=st; hydrate(vPlan);
+  var st=vPlan.scrollTop; vPlan.innerHTML=html; vPlan.scrollTop=st; hydrate(vPlan); ligarNota();
   var on=vPlan.querySelector("#dayChips .dy.on"), dc=$("#dayChips"); if(on && dc) dc.scrollLeft=Math.max(0,on.offsetLeft-(dc.clientWidth-on.offsetWidth)/2);
   vPlan.querySelectorAll("[data-day]").forEach(function(b){ b.onclick=function(){ dayK=b.getAttribute("data-day"); legsData=null; deselect(); if(routeOn) drawRoute(); applyMap(); vPlan.scrollTop=0; renderPlan(); updQuick(); fitDay(); }; });
   $("#planFit").onclick=function(){ setSnap("low"); setTimeout(fitDay,90); };
@@ -2854,7 +2892,7 @@ function drawRoute(){
         if(seq!==routeSeq || !routeLayer || !j || !j.routes || !j.routes[0]) return;
         var r=j.routes[0]; routeLayer.removeLayer(line);
         L.polyline(r.geometry.coordinates.map(function(c){ return [c[1],c[0]]; }),{ color:foot?"#5F8E8A":"#18384A", weight:4.5, opacity:.85, dashArray:foot?"1 9":null, lineCap:"round", lineJoin:"round" }).addTo(routeLayer);
-        leg.road=r.distance; if(tab==="plan" && vDt.classList.contains("off-r")) renderPlan();
+        leg.road=r.distance; if(tab==="plan" && vDt.classList.contains("off-r")) renderPlanAuto();
       }).catch(function(){});
   })(i); }
 }
@@ -2998,7 +3036,7 @@ function applyRoteiro(j){
     DAYS.forEach(function(d){ if(!DEFAULT_PLAN[d.k]) return; state.plan[d.k]={}; PERIODS.forEach(function(per){ state.plan[d.k][per.k]=(DEFAULT_PLAN[d.k][per.k]||[]).map(function(x){ return { id:x[0], s:!!x[1] }; }); }); });
     state.rev=rev; save(); toast("Roteiro atualizado");
   }
-  if(routeOn) drawRoute(); applyMap(); renderChips(); if(vDt.classList.contains("off-r")) render();
+  if(routeOn) drawRoute(); applyMap(); renderChips(); if(vDt.classList.contains("off-r")){ if(tab==="plan") renderPlanAuto(); else render(); }
 }
 function loadRoteiro(){
   if(location.protocol==="file:") return;
