@@ -1981,6 +1981,38 @@ NEWS.forEach(function(n){ n.nova=true; PLACES.push(n); P[n.id]=n; });
 if(P.zaza){ P.zaza.rest=true; P.zaza.cozinha="Bistrô"; }
 if(P.emiliano){ P.emiliano.rest=true; P.emiliano.cozinha="Rooftop com menu do chef"; }
 
+/* ---------- Lugares do vídeo do Instagram (@riodejaneirotrip): só entram no guia, sem mexer no roteiro ---------- */
+var REEL="https://www.instagram.com/reel/DgKRFRwtWmn/";
+[
+  {"id": "mirante-prainha", "cat": "restaurante", "nome": "Mirante da Prainha", "cozinha": "Frutos do mar, com vista", "area": "Recreio · Prainha", "end": "Av. Estado da Guanabara, 689, Recreio dos Bandeirantes", "lat": -23.042992, "lng": -43.50769, "desc": "Restaurante de frutos do mar no alto da Prainha, com vista para a praia.", "dica": "Fica longe do hotel, na Zona Oeste. Combine com um dia de praia na Prainha ou em Grumari. Telefone: (21) 98014-9261.", "horario": "Diariamente, 11h30 às 17h (confirmar no fim de ano).", "preco": "A confirmar", "custo": null, "status": "confirmar", "wiki": [["pt", "Prainha (Rio de Janeiro)"], ["pt", "Grumari"]], "links": {"insta": "https://www.instagram.com/mirantedaprainha/"}, "noGeo": true, "rest": true, "tags": ["gastro"]},
+  {"id": "cana-cafe", "cat": "cafe", "nome": "@cafecanacafe", "cozinha": "Café · nome a confirmar", "area": "Urca · Praia Vermelha", "end": "Praia Vermelha, Urca (endereço exato a confirmar)", "lat": -22.9553, "lng": -43.165, "desc": "Café na Praia Vermelha indicado no vídeo. O nome oficial, o endereço e o horário não foram confirmados, por isso aqui aparece o nome do perfil.", "dica": "Veja o endereço e o horário no Instagram do café antes de ir.", "horario": "A confirmar", "preco": "A confirmar", "custo": null, "status": "confirmar", "wiki": [["pt", "Pista Cláudio Coutinho"]], "links": {"insta": "https://www.instagram.com/cafecanacafe/"}, "aprox": true, "noGeo": true, "aproxTxt": "O ponto marca a Praia Vermelha. O endereço exato do café ainda precisa ser confirmado.", "tags": ["doce"]},
+  {"id": "masi", "cat": "restaurante", "nome": "Masi", "cozinha": "Mediterrânea e japonesa, com vista", "area": "São Conrado · Hotel Nacional", "end": "Av. Niemeyer, 769, Hotel Nacional, 30º andar, São Conrado", "lat": -22.9985, "lng": -43.2585, "desc": "Restaurante no 30º andar do Hotel Nacional, com cozinha mediterrânea e japonesa do chef Nao Hara e vista para São Conrado.", "dica": "Reserve antes e chegue ainda com luz para ver a praia do alto.", "horario": "Diariamente, 13h à 0h (confirmar no fim de ano).", "preco": "A confirmar", "custo": null, "status": "confirmar", "wiki": [["pt", "Gran Meliá Nacional Rio de Janeiro"]], "links": {"insta": "https://www.instagram.com/masi.rio/"}, "aprox": true, "rest": true, "tags": ["gastro"]},
+  {"id": "ocya-ilha", "cat": "restaurante", "nome": "Ocyá · Ilha", "cozinha": "Peixes e frutos do mar", "area": "Barra da Tijuca · Ilha Primeira", "end": "Ilha Primeira, Barra da Tijuca", "lat": -23.0003361, "lng": -43.3109903, "desc": "Restaurante de peixes e frutos do mar na beira da lagoa, com acesso de barco. O vídeo cita a Ilha da Gigóia; o Guia Michelin e a Time Out indicam a Ilha Primeira, vizinha.", "dica": "Combine o barco ao reservar: (21) 97286-1250. Há outra unidade no Leblon.", "horario": "Terça a quinta, 12h às 18h; sexta e sábado, 12h às 22h; domingo, 12h às 20h. Fecha às segundas (confirmar no fim de ano).", "preco": "Cerca de R$ 250 por pessoa, segundo a Time Out", "custo": null, "status": "confirmar", "wiki": null, "links": {"insta": "https://www.instagram.com/ocya.rio/"}, "noGeo": true, "rest": true, "tags": ["gastro"]},
+  {"id": "terra-brasilis", "cat": "restaurante", "nome": "Terra Brasilis", "cozinha": "Brasileira, com vista", "area": "Urca · Praia Vermelha", "end": "Praça General Tibúrcio, s/n, Praia Vermelha, Urca", "lat": -22.9556, "lng": -43.1655, "desc": "Restaurante brasileiro de frente para a Praia Vermelha e o Pão de Açúcar.", "dica": "Fica perto da estação do bondinho e da Pista Cláudio Coutinho.", "horario": "Diariamente, 12h às 23h (confirmar no fim de ano).", "preco": "Cerca de R$ 100 por pessoa, segundo a Time Out", "custo": null, "status": "confirmar", "wiki": [["pt", "Pista Cláudio Coutinho"]], "links": {"insta": "https://www.instagram.com/restauranteterrabrasilis/"}, "aprox": true, "noGeo": true, "rest": true, "tags": ["gastro"]},
+  {"id": "classico-urca", "cat": "restaurante", "nome": "Clássico Beach Club · Urca", "cozinha": "Variada, com vista", "area": "Urca · Pão de Açúcar", "end": "Av. Pasteur, 520, Morro da Urca, Urca", "lat": -22.949659, "lng": -43.156335, "desc": "Unidade do Clássico no Morro da Urca, dentro do parque do bondinho, com vista para a Baía de Guanabara.", "dica": "Só dá para chegar com ingresso do bondinho, que é pago à parte.", "horario": "Diariamente, 8h30 às 20h (confirmar no fim de ano).", "preco": "Cerca de R$ 300 por pessoa, segundo a Time Out", "custo": null, "status": "confirmar", "wiki": [["pt", "Morro da Urca"], ["pt", "Urca"]], "links": {"insta": "https://www.instagram.com/classicobeachclub/", "site": "https://classicobeachclub.com.br/en/classico_beachclub_urca/"}, "aprox": true, "noGeo": true, "rest": true, "tags": ["gastro"]},
+  {"id": "classico-lagoa", "cat": "restaurante", "nome": "Clássico Beach Club · Lagoa", "cozinha": "Variada, com vista", "area": "Lagoa", "end": "Av. Epitácio Pessoa, em frente ao nº 3300, Lagoa", "lat": -22.9695, "lng": -43.203, "desc": "Unidade do Clássico na beira da Lagoa Rodrigo de Freitas.", "dica": "Bom para o fim de tarde na Lagoa.", "horario": "Quarta, quinta e domingo, 11h às 20h; sexta e sábado, 11h às 22h. Fecha às segundas e terças (confirmar no fim de ano).", "preco": "A confirmar", "custo": null, "status": "confirmar", "wiki": [["pt", "Lagoa Rodrigo de Freitas"]], "links": {"insta": "https://www.instagram.com/classicobeachclub/", "site": "https://classicobeachclub.com.br/pt/classico_beachclub_lagoa/"}, "aprox": true, "noGeo": true, "rest": true, "regiao": "lagoa", "tags": ["gastro"]},
+  {"id": "classico-grumari", "cat": "restaurante", "nome": "Clássico Beach Club · Grumari", "cozinha": "Variada, na praia", "area": "Grumari · Praia do Abricó", "end": "Av. Estado da Guanabara, 289, Praia do Abricó, Grumari", "lat": -23.048, "lng": -43.52, "desc": "Unidade do Clássico na Praia do Abricó, em Grumari.", "dica": "Fica longe do hotel, na Zona Oeste: reserve o dia para a região. Reservas pelo WhatsApp (21) 96547-4111.", "horario": "Diariamente, 10h às 18h (confirmar no fim de ano).", "preco": "A confirmar", "custo": null, "status": "confirmar", "wiki": [["pt", "Grumari"]], "links": {"insta": "https://www.instagram.com/classicobeachclub/", "site": "https://classicobeachclub.com.br/pt/classico_beachclub_grumari/"}, "aprox": true, "noGeo": true, "rest": true, "tags": ["gastro"]},
+  {"id": "bar-urca", "cat": "restaurante", "nome": "Bar Urca", "cozinha": "Portuguesa e frutos do mar", "area": "Urca", "end": "Rua Cândido Gaffrée, 205, Urca", "lat": -22.9432, "lng": -43.1602, "desc": "Casa de 1939 em frente à mureta da Urca, com petiscos portugueses e peixes.", "dica": "Peça no balcão e aproveite a mureta, com vista para a Baía de Guanabara, ou suba para o restaurante.", "horario": "Restaurante, das 11h30 às 22h; bar, das 9h às 23h (confirmar no fim de ano).", "preco": "Petiscos a partir de R$ 9 em 2024, segundo a Time Out", "custo": null, "status": "confirmar", "wiki": [["pt", "Urca"]], "links": {"insta": "https://www.instagram.com/barurca/"}, "aprox": true, "rest": true, "tags": ["gastro"]},
+  {"id": "aprazivel", "cat": "restaurante", "nome": "Aprazível", "cozinha": "Brasileira, com vista", "area": "Santa Teresa", "end": "Rua Aprazível, 62, Santa Teresa", "lat": -22.9247815, "lng": -43.1873557, "desc": "Restaurante brasileiro entre árvores em Santa Teresa, com vista para o Centro e a Baía de Guanabara.", "dica": "Reserve antes: (21) 99587-8175.", "horario": "Terça a sábado, 12h às 23h; domingo, 12h às 18h. Fecha às segundas (confirmar no fim de ano).", "preco": "A confirmar", "custo": null, "status": "confirmar", "wiki": [["pt", "Santa Teresa (Rio de Janeiro)"]], "links": {"insta": "https://www.instagram.com/aprazivel/"}, "noGeo": true, "rest": true, "regiao": "centro", "tags": ["gastro"]},
+  {"id": "skylab", "cat": "restaurante", "nome": "Skylab · Rio Othon Palace", "cozinha": "Contemporânea, com vista", "area": "Copacabana · Posto 5", "end": "Av. Atlântica, 3264, 30º andar, Copacabana", "lat": -22.9778, "lng": -43.189, "desc": "Restaurante no 30º andar do Rio Othon Palace, com vista para a praia de Copacabana.", "dica": "Quem não é hóspede entra só com reserva: (21) 97668-3272.", "horario": "Almoço, 12h às 16h; jantar, 19h às 23h30, todos os dias (confirmar no fim de ano).", "preco": "Feijoada aos sábados por R$ 160 mais 10%; outros valores a confirmar", "custo": null, "status": "confirmar", "wiki": null, "links": {"insta": "https://www.instagram.com/restauranteskylab/", "site": "https://www.othon.com.br/en/skylab"}, "aprox": true, "rest": true, "tags": ["gastro"]},
+  {"id": "quiqui", "cat": "restaurante", "nome": "Qui Qui", "cozinha": "Frutos do mar, pé na areia", "area": "São Conrado", "end": "Av. Prefeito Mendes de Morais, em frente ao nº 900, São Conrado", "lat": -22.9995, "lng": -43.264, "desc": "Quiosque de frutos do mar na praia de São Conrado.", "dica": "Combina com o fim de tarde na praia. Telefone: (21) 99501-0209.", "horario": "Quarta e quinta, 12h30 às 20h; sexta e sábado, 12h às 23h; domingo, 12h às 21h. Fecha às segundas e terças (confirmar no fim de ano).", "preco": "Cerca de R$ 150 por pessoa, segundo a Time Out", "custo": null, "status": "confirmar", "wiki": [["pt", "São Conrado (Rio de Janeiro)"]], "links": {"insta": "https://www.instagram.com/quiquirio/"}, "aprox": true, "noGeo": true, "rest": true, "tags": ["gastro"]},
+  {"id": "fairmont", "cat": "restaurante", "nome": "Marine Restô · Fairmont", "cozinha": "Brasileira, com vista", "area": "Copacabana · Posto 6", "end": "Av. Atlântica, 4240, Copacabana", "lat": -22.9855, "lng": -43.1893, "desc": "Restaurante do hotel Fairmont, no Posto 6, com vista para a orla de Copacabana. O vídeo cita o hotel, sem dizer qual restaurante.", "dica": "O hotel recomenda reservar o jantar e tem também o Spirit Copa Bar. Telefone: (21) 2525-1232.", "horario": "Almoço, 12h30 às 16h; jantar, 19h às 23h, todos os dias (confirmar no fim de ano).", "preco": "Cerca de R$ 300 por pessoa, segundo a Time Out", "custo": null, "status": "confirmar", "wiki": null, "links": {"insta": "https://www.instagram.com/fairmontrio/", "site": "https://www.fairmont.com/copacabana-rio/dining/marine-resto/"}, "aprox": true, "rest": true, "tags": ["gastro"]},
+  {"id": "mureta-leme", "cat": "bar", "nome": "Mureta do Leme", "cozinha": "Quiosque, petiscos", "area": "Leme · Caminho dos Pescadores", "end": "Caminho dos Pescadores, Leme", "lat": -22.9629, "lng": -43.1667, "desc": "Quiosque no fim do Leme, ao lado do Caminho dos Pescadores, com petiscos e vista de toda a orla.", "dica": "Combina com o Forte do Leme, que fica ao lado.", "horario": "Segunda a sexta, 9h à 1h; sábado e domingo, 8h à 1h (confirmar no fim de ano).", "preco": "De R$ 50 a R$ 150, segundo a Time Out", "custo": null, "status": "confirmar", "wiki": [["pt", "Leme (Rio de Janeiro)"]], "links": {"insta": "https://www.instagram.com/muretadoleme/", "site": "https://www.orlario.com.br/quiosque/mureta-do-leme/"}, "noGeo": true, "rest": true, "tags": ["noite", "gastro"]},
+  {"id": "caza-alimo", "cat": "restaurante", "nome": "Caza Alimo · Grand Mercure", "cozinha": "Restaurante de hotel", "area": "Copacabana · Posto 6", "end": "Av. Atlântica, 3716, Copacabana", "lat": -22.98127, "lng": -43.19026, "desc": "Restaurante do hotel Grand Mercure. O vídeo cita o hotel e também o Vizta, que fica na cobertura do mesmo prédio.", "dica": "Confirme com o hotel se recebe quem não é hóspede: (21) 3545-5400.", "horario": "Diariamente, 6h30 às 23h (confirmar no fim de ano).", "preco": "A confirmar", "custo": null, "status": "confirmar", "wiki": null, "links": {"insta": "https://www.instagram.com/grandmercurecopacabana/", "site": "https://all.accor.com/hotel/B292/index.pt-br.shtml"}, "noGeo": true, "rest": true, "tags": ["gastro"]},
+  {"id": "orla-21", "cat": "restaurante", "nome": "Orla 21 Rooftop", "cozinha": "Brasileira, com vista", "area": "Centro · Santos Dumont", "end": "Av. Almirante Silvio de Noronha, 365, hotel Prodigy Santos Dumont, Centro", "lat": -22.9144427, "lng": -43.1667703, "desc": "Restaurante na cobertura do hotel Prodigy, com vista para o Pão de Açúcar e a Baía de Guanabara.", "dica": "Fica no mesmo endereço do Xian. Telefone: (21) 3478-4152.", "horario": "Diariamente, café da manhã a partir das 7h; almoço e jantar, 12h às 22h (confirmar no fim de ano).", "preco": "A confirmar", "custo": null, "status": "confirmar", "wiki": [["pt", "Aeroporto Santos Dumont"]], "links": {"insta": "https://www.instagram.com/orla21rooftop/"}, "noGeo": true, "rest": true, "tags": ["gastro"]},
+  {"id": "rubaiyat", "cat": "restaurante", "nome": "Rubaiyat Rio", "cozinha": "Carnes, com vista", "area": "Jardim Botânico · Jockey", "end": "Rua Jardim Botânico, 971, Jardim Botânico", "lat": -22.97013, "lng": -43.22207, "desc": "Casa de carnes ao lado do Jockey, com varanda voltada para a pista e o Cristo Redentor.", "dica": "Fica perto do Jardim Botânico. Telefone: (21) 3204-9999.", "horario": "Segunda e terça, 12h às 22h; quarta a sexta, 12h às 23h; sábado, 12h às 23h30; domingo, 12h às 18h (confirmar no fim de ano).", "preco": "Cerca de R$ 150 por pessoa, segundo a Time Out", "custo": null, "status": "confirmar", "wiki": null, "links": {"insta": "https://www.instagram.com/rubaiyatbrasil/", "site": "https://gruporubaiyat.com/en/casa/rubaiyat-rio/"}, "noGeo": true, "rest": true, "tags": ["gastro"]},
+  {"id": "arvrao", "cat": "bar", "nome": "Mirante do Arvrão", "cozinha": "Bar e restaurante, com vista", "area": "Vidigal", "end": "Rua Armando Almeida Lima, 8, Vidigal", "lat": -22.99564, "lng": -43.242495, "desc": "Hotel, bar e restaurante no alto do Vidigal, com vista para Ipanema e Leblon.", "dica": "Vá de carro de aplicativo até a Praça do Vidigal e suba de mototáxi. Em 31/12 o local tem festa de Réveillon com ingresso. WhatsApp: (21) 99654-1969.", "horario": "A Riotur indica 15h às 18h, mas o horário muda conforme os eventos (confirmar).", "preco": "Dias de evento têm ingresso (valores a confirmar)", "custo": null, "status": "confirmar", "wiki": [["pt", "Vidigal"]], "links": {"insta": "https://www.instagram.com/mirantedoarvrao/"}, "noGeo": true, "rest": true, "tags": ["noite", "gastro"]},
+  {"id": "belmonte-ipanema", "cat": "bar", "nome": "Boteco Belmonte · Ipanema", "cozinha": "Boteco, com terraço", "area": "Ipanema", "end": "Av. Vieira Souto, 236, Ipanema", "lat": -22.986463, "lng": -43.200776, "desc": "Boteco de frente para a praia de Ipanema, com terraço.", "dica": "Fica bem perto da Praia da Farme. Telefone: (21) 2267-9909.", "horario": "Diariamente, 11h às 2h (confirmar no fim de ano).", "preco": "A confirmar", "custo": null, "status": "confirmar", "wiki": [["pt", "Praia de Ipanema"]], "links": {"insta": "https://www.instagram.com/botecobelmonte/"}, "noGeo": true, "rest": true, "tags": ["noite", "gastro"]},
+  {"id": "flor-do-ceu", "cat": "restaurante", "nome": "Flor do Céu", "cozinha": "Sazonal, com peixes e legumes", "area": "Leblon · Chácara do Céu", "end": "Rua Aperana, 230, Chácara do Céu, Leblon", "lat": -22.990203, "lng": -43.233268, "desc": "Restaurante pequeno na comunidade Chácara do Céu, com cardápio surpresa de peixes, frutos do mar e vegetais.", "dica": "Só funciona com reserva: (21) 98867-9243. Pergunte se segue aberto, porque não há confirmação recente. O trecho final é a pé.", "horario": "Dias e horários variam conforme a fonte: sexta, sábado e domingo aparecem em todas (confirmar ao reservar).", "preco": "Cerca de R$ 150 por pessoa, segundo a Time Out", "custo": null, "status": "confirmar", "wiki": null, "links": {"insta": "https://www.instagram.com/restauranteflordoceu/"}, "noGeo": true, "rest": true, "tags": ["gastro"]},
+  {"id": "corrientes", "cat": "restaurante", "nome": "Corrientes 348 · Marina da Glória", "cozinha": "Carnes argentinas, com vista", "area": "Glória · Marina da Glória", "end": "Av. Infante Dom Henrique, s/n, Marina da Glória, Glória", "lat": -22.9198977, "lng": -43.1696199, "desc": "Casa de carnes argentinas na Marina da Glória, com vista para o Pão de Açúcar.", "dica": "Fica no caminho do MAM. Telefone: (21) 2557-4027.", "horario": "Segunda a sábado, 12h às 23h; domingo, 12h às 21h (confirmar no fim de ano).", "preco": "Cerca de R$ 400 por pessoa, segundo a Time Out", "custo": null, "status": "confirmar", "wiki": [["pt", "Marina da Glória"]], "links": {"insta": "https://www.instagram.com/corrientes348/"}, "noGeo": true, "rest": true, "tags": ["gastro"]},
+  {"id": "arp-bar", "cat": "restaurante", "nome": "Arp Bar · Hotel Arpoador", "cozinha": "Contemporânea, em frente à praia", "area": "Arpoador", "end": "Av. Francisco Bhering, 50, Hotel Arpoador, Ipanema", "lat": -22.9882, "lng": -43.1937, "desc": "Restaurante e bar do Hotel Arpoador, com mesas no calçadão, em frente à praia.", "dica": "Chegue antes do pôr do sol, visto da Pedra do Arpoador.", "horario": "Segunda a sábado, 12h às 23h; domingo, 12h às 22h. Café da manhã, 7h às 11h (confirmar no fim de ano).", "preco": "Cerca de R$ 300 por pessoa, segundo a Time Out", "custo": null, "status": "confirmar", "wiki": [["pt", "Arpoador"]], "links": {"insta": "https://www.instagram.com/arpbar/"}, "aprox": true, "rest": true, "regiao": "ipanema", "tags": ["gastro"]},
+  {"id": "sky-leme", "cat": "bar", "nome": "Sky Leme · Novotel", "cozinha": "Rooftop", "area": "Leme", "end": "Rua Gustavo Sampaio, 320, 21º andar, Leme", "lat": -22.962105, "lng": -43.168537, "desc": "Rooftop no 21º andar do Novotel Leme, com vista para a praia.", "dica": "Confirme a entrada de quem não é hóspede: (21) 3545-5315.", "horario": "Por volta das 9h às 22h (confirmar com o hotel).", "preco": "A confirmar", "custo": null, "status": "confirmar", "wiki": [["pt", "Leme (Rio de Janeiro)"]], "links": {"insta": "https://www.instagram.com/skylemerj/"}, "noGeo": true, "rest": true, "tags": ["noite", "gastro"]},
+  {"id": "yoo2", "cat": "bar", "nome": "Rooftop do Yoo2", "cozinha": "Rooftop de hotel", "area": "Botafogo", "end": "Praia de Botafogo, 242, Botafogo", "lat": -22.9445, "lng": -43.1822, "desc": "Bar e restaurante na cobertura do hotel Yoo2, com vista para o Pão de Açúcar.", "dica": "A piscina é só para hóspedes. Confirme a entrada no bar: (21) 3445-2000.", "horario": "9h às 23h30, segundo um guia de 2023 (confirmar com o hotel).", "preco": "A confirmar", "custo": null, "status": "confirmar", "wiki": [["pt", "Enseada de Botafogo"]], "links": {"insta": "https://www.instagram.com/yoo2rio/", "site": "https://www.hilton.com/en/hotels/riotaup-yoo2-rio-de-janeiro/dining"}, "aprox": true, "rest": true, "tags": ["noite", "gastro"]},
+  {"id": "brewteco", "cat": "bar", "nome": "Brewteco Botafogo", "cozinha": "Cervejas artesanais, com vista", "area": "Botafogo · Praia Shopping", "end": "Praia de Botafogo, 400, loja 900, Botafogo", "lat": -22.947481, "lng": -43.182812, "desc": "Bar de cervejas artesanais no terraço do Botafogo Praia Shopping, com vista para o Pão de Açúcar.", "dica": "Suba até o 9º piso do shopping. Telefone: (21) 3489-2024.", "horario": "O shopping indica 12h às 22h, e domingos e feriados até as 21h. Um guia diz que fecha às segundas (confirmar).", "preco": "A confirmar", "custo": null, "status": "confirmar", "wiki": [["pt", "Enseada de Botafogo"]], "links": {"insta": "https://www.instagram.com/brewteco/"}, "noGeo": true, "rest": true, "tags": ["noite", "gastro"]},
+  {"id": "vizta", "cat": "bar", "nome": "Vizta Rooftop · Grand Mercure", "cozinha": "Rooftop", "area": "Copacabana · Posto 6", "end": "Av. Atlântica, 3716, 12º andar, Copacabana", "lat": -22.981353, "lng": -43.190168, "desc": "Bar e restaurante na cobertura do hotel Grand Mercure, com vista para a praia de Copacabana.", "dica": "Fica perto do hotel. Telefone: (21) 3545-5400.", "horario": "Diariamente, 12h às 23h (confirmar no fim de ano).", "preco": "A confirmar", "custo": null, "status": "confirmar", "wiki": null, "links": {"insta": "https://www.instagram.com/viztarooftop/"}, "noGeo": true, "rest": true, "tags": ["noite", "gastro"]}
+].forEach(function(r){ r.insta=true; PLACES.push(r); P[r.id]=r; });
+[["cafe-18-forte","cafe18doforte"],["isabel-lounge","hiltoncopacabana"]].forEach(function(x){ var p=P[x[0]]; if(!p) return; p.insta=true; p.links=p.links||{}; if(!p.links.insta) p.links.insta="https://www.instagram.com/"+x[1]+"/"; });
+
 /* ---------- Categorias para filtros e ícones ---------- */
 var GROUPS = {
   doce:{ nome:"Cafés e sorvetes", cor:"#18384A" },
@@ -2006,6 +2038,7 @@ PLACES.forEach(function(p){
 });
 
 var IC = {
+  insta:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2v.01"/>',
   aviao:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
   palco:'<path d="M3 20h18M5 20v-4h14v4M4 4h16M5 4v12M19 4v12M9 4l-1.5 4M15 4l1.5 4M12 9.5v3"/>',
   cultura:'<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2.5 10L12 4l9.5 6z"/>',
@@ -2053,13 +2086,16 @@ var REG = {
   centro:{ nome:"Centro, Lapa e Glória", b:["Centro","Lapa","Glória","Santa Teresa","Catete"] },
   porto:{ nome:"Zona Portuária", b:["Gamboa","Saúde","Santo Cristo"] },
   norte:{ nome:"Zona Norte", b:["Andaraí","Tijuca","São Cristóvão"] },
-  niteroi:{ nome:"Niterói", b:["Niterói"] }
+  niteroi:{ nome:"Niterói", b:["Niterói"] },
+  oeste:{ nome:"São Conrado, Vidigal e Barra", b:["Vidigal","São Conrado","Barra da Tijuca","Recreio dos Bandeirantes","Grumari"] }
 };
-var REG_ORDER = ["copa","ipanema","lagoa","botafogo","centro","porto","norte","niteroi"];
+var REG_ORDER = ["copa","ipanema","lagoa","botafogo","centro","porto","norte","niteroi","oeste"];
 function regionOf(p){
   if(!p.has) return null;
+  if(p.regiao) return p.regiao;
   var la=p.lat, ln=p.lng;
   if(ln>-43.14) return "niteroi";
+  if(la<-22.98 && ln<-43.24) return "oeste";
   if(la>-22.9 && ln<-43.175) return "porto";
   if(la>-22.94 && ln<-43.21) return "norte";
   if(la>-22.925 && ln>-43.21) return "centro";
@@ -2135,7 +2171,7 @@ function whenTxt(p){
    Mapa
    ========================================================= */
 var map = L.map("map", { zoomControl:false, attributionControl:true, zoomSnap:.25, zoomDelta:.75, wheelPxPerZoomLevel:90, minZoom:11, maxZoom:19, tap:false,
-  maxBounds:L.latLngBounds([-23.08,-43.42],[-22.80,-43.02]), maxBoundsViscosity:.8 }).setView([-22.955,-43.19], 13);
+  maxBounds:L.latLngBounds([-23.12,-43.60],[-22.80,-43.02]), maxBoundsViscosity:.8 }).setView([-22.955,-43.19], 13);
 map.attributionControl.setPrefix(false);
 map.createPane("landPane"); map.getPane("landPane").style.zIndex=150;
 map.createPane("hlPane"); map.getPane("hlPane").style.zIndex=390;
@@ -2308,7 +2344,7 @@ function refreshIcon(id){ var m=markers[id]; if(!m) return; m.setIcon(iconFor(P[
 
 /* ---------- Filtro, busca ---------- */
 var CHIPS=[
-  { k:"all", t:"Tudo", ic:"grid" }, { k:"rot", t:"Meu roteiro", ic:"cal", c:"#0B2545" }, { k:"new", t:"Novas sugestões", ic:"festa", c:"#E2574A" },
+  { k:"all", t:"Tudo", ic:"grid" }, { k:"rot", t:"Meu roteiro", ic:"cal", c:"#0B2545" }, { k:"new", t:"Novas sugestões", ic:"festa", c:"#E2574A" }, { k:"insta", t:"Instagram", ic:"insta", c:"#E2574A" },
   { k:"cultura", t:GROUPS.cultura.nome, ic:"cultura", c:GROUPS.cultura.cor }, { k:"gastro", t:GROUPS.gastro.nome, ic:"gastro", c:GROUPS.gastro.cor }, { k:"doce", t:GROUPS.doce.nome, ic:"sorvete", c:GROUPS.doce.cor },
   { k:"natureza", t:GROUPS.natureza.nome, ic:"praia", c:GROUPS.natureza.cor }, { k:"noite", t:GROUPS.noite.nome, ic:"bar", c:GROUPS.noite.cor },
   { k:"lgbt", t:GROUPS.lgbt.nome, ic:"lgbt", rb:true }, { k:"perto", t:"Perto do hotel", ic:"hotel", c:"#B08D4C" }
@@ -2320,13 +2356,14 @@ function matchFilter(p,f){
     case "all": return true;
     case "rot": return p.id==="hotel" || inPlan(p.id);
     case "new": return !!p.nova;
+    case "insta": return !!p.insta;
     case "perto": var d=dHotel(p); return d!=null && d<=NEAR_M && p.id!=="hotel";
     default: return p.tags.indexOf(f)>=0;
   }
 }
 function matchQuery(p){
   if(!query) return true;
-  var hay=norm([p.nome,p.cozinha||"",p.area,p.end,(GROUPS[p.grp]||{}).nome,p.tags.map(function(t){ return (GROUPS[t]||{}).nome; }).join(" "),p.reg?REG[p.reg].nome:"",p.desc].join(" "));
+  var hay=norm([p.nome,p.cozinha||"",p.area,p.end,(GROUPS[p.grp]||{}).nome,p.tags.map(function(t){ return (GROUPS[t]||{}).nome; }).join(" "),p.reg?REG[p.reg].nome:"",p.insta?"instagram":"",p.desc].join(" "));
   return norm(query).split(/\s+/).every(function(w){ return hay.indexOf(w)>=0; });
 }
 function visible(){ return PLACES.filter(function(p){ return matchFilter(p,filter) && matchQuery(p) && (!region || p.reg===region); }); }
@@ -2482,12 +2519,20 @@ var FOTOS={
   "calebito":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Ice_cream_in_cones.jpg/960px-Ice_cream_in_cones.jpg","autor":"AlphaLemur","lic":"CC BY-SA 4.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Ice_cream_in_cones.jpg"},
   "piemonte-leblon":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Rua_no_Leblon_em_2021.jpg/960px-Rua_no_Leblon_em_2021.jpg","autor":"Boaventuravinicius","lic":"CC BY-SA 4.0","leg":"Rua no Leblon","page":"https://commons.wikimedia.org/wiki/File:Rua_no_Leblon_em_2021.jpg"},
   "canton":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Copacabana_Palace_in_2025.jpg/960px-Copacabana_Palace_in_2025.jpg","autor":"Vitorperrut555","lic":"CC0","leg":"Copacabana Palace","page":"https://commons.wikimedia.org/wiki/File:Copacabana_Palace_in_2025.jpg"},
+  "skylab":{"k":"L","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Othon_Palace%2C_Copacabana%21_%2815686854106%29.jpg/960px-Othon_Palace%2C_Copacabana%21_%2815686854106%29.jpg","autor":"Anne Lotte","lic":"CC BY-SA 2.0","leg":"Rio Othon Palace, onde fica o restaurante","page":"https://commons.wikimedia.org/wiki/File:Othon_Palace%2C_Copacabana%21_%2815686854106%29.jpg"},
+  "rubaiyat":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Hip%C3%B3dromo_da_G%C3%A1vea_01.jpg/960px-Hip%C3%B3dromo_da_G%C3%A1vea_01.jpg","autor":"Halley Pacheco de Oliveira","lic":"CC BY-SA 3.0","leg":"Hipódromo da Gávea, ao lado do restaurante","page":"https://commons.wikimedia.org/wiki/File:Hip%C3%B3dromo_da_G%C3%A1vea_01.jpg"},
+  "fairmont":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Copacabana_06_2016_2216.jpg/960px-Copacabana_06_2016_2216.jpg","autor":"Mario Roberto Durán Ortiz","lic":"CC BY-SA 4.0","leg":"Orla de Copacabana","page":"https://commons.wikimedia.org/wiki/File:Copacabana_06_2016_2216.jpg"},
+  "caza-alimo":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Copacabana_06_2016_2216.jpg/960px-Copacabana_06_2016_2216.jpg","autor":"Mario Roberto Durán Ortiz","lic":"CC BY-SA 4.0","leg":"Orla de Copacabana","page":"https://commons.wikimedia.org/wiki/File:Copacabana_06_2016_2216.jpg"},
+  "vizta":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Copacabana_06_2016_2216.jpg/960px-Copacabana_06_2016_2216.jpg","autor":"Mario Roberto Durán Ortiz","lic":"CC BY-SA 4.0","leg":"Orla de Copacabana","page":"https://commons.wikimedia.org/wiki/File:Copacabana_06_2016_2216.jpg"},
+  "flor-do-ceu":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Rua_no_Leblon_em_2021.jpg/960px-Rua_no_Leblon_em_2021.jpg","autor":"Boaventuravinicius","lic":"CC BY-SA 4.0","leg":"Rua no Leblon","page":"https://commons.wikimedia.org/wiki/File:Rua_no_Leblon_em_2021.jpg"},
+  "ocya-ilha":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Seafood_platter_in_Paris.jpg/960px-Seafood_platter_in_Paris.jpg","autor":"林高志","lic":"CC BY-SA 4.0","leg":"Frutos do mar","page":"https://commons.wikimedia.org/wiki/File:Seafood_platter_in_Paris.jpg"},
   "momo-copa":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Copacabana_Palace_in_2025.jpg/960px-Copacabana_Palace_in_2025.jpg","autor":"Vitorperrut555","lic":"CC0","leg":"Copacabana Palace","page":"https://commons.wikimedia.org/wiki/File:Copacabana_Palace_in_2025.jpg"},
   "palco-rio":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Rio_New_Year_Fireworks.jpg/960px-Rio_New_Year_Fireworks.jpg","autor":"Porto Bay Hotels & Resorts","lic":"CC BY 2.0","leg":"Virada em Copacabana, em outro ano","page":"https://commons.wikimedia.org/wiki/File:Rio_New_Year_Fireworks.jpg"},
   "restaurante*":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Moqueca_de_camar%C3%A3o.jpeg/960px-Moqueca_de_camar%C3%A3o.jpeg","autor":"Valugi","lic":"CC BY-SA 3.0","leg":"Moqueca de camarão","page":"https://commons.wikimedia.org/wiki/File:Moqueca_de_camar%C3%A3o.jpeg"}
 };
 var FOTO_CAT={ restaurante:"restaurante*", cafe:"cafe-ao-leu", lgbt:"rainbow", festa:"black-pre" };
-function fotoDe(p){ if(FOTOS[p.id]) return FOTOS[p.id]; if(p.wiki) return null; var f=FOTOS[FOTO_CAT[p.cat]||"maxims"]; return { k:"I", src:f.src, autor:f.autor, lic:f.lic, leg:FOTO_CAT[p.cat]?f.leg:"", page:f.page }; }
+function fotoDe(p){ if(FOTOS[p.id]) return FOTOS[p.id]; return p.wiki?null:fotoCat(p); }
+function fotoCat(p){ var f=FOTOS[FOTO_CAT[p.cat]||"maxims"]; return { k:"I", src:f.src, autor:f.autor, lic:f.lic, leg:FOTO_CAT[p.cat]?f.leg:"", page:f.page }; }
 function colOf(p){ return PH_COL[p.ic]||PH_COL.natureza; }
 function kFoto(p){ var f=fotoDe(p); return f?f.k:""; }
 function phHtml(p, cls, inner){ var c=colOf(p); return '<div class="ph '+(cls||"")+" ld"+(kFoto(p)==="I"?" ilu":"")+'" data-ph="'+p.id+'" style="--c1:'+c[0]+';--c2:'+c[1]+'">'+svg(p.ic,1.6)+(inner||"")+'</div>'; }
@@ -2499,7 +2544,7 @@ function hydrate(root){
     var f=fotoDe(p); if(f){ if(fotoVista[f.src]) applyPhoto(el,f); else if(io) io.observe(el); else loadPh(el); return; }
     var c=photoCache[p.id];
     if(c && c.src){ applyPhoto(el,c); return; }
-    if(c && c.none && Date.now()-(c.t||0)<86400000){ el.classList.remove("ld"); return; }
+    if(c && c.none && Date.now()-(c.t||0)<86400000){ if(p.insta) applyPhoto(el,fotoCat(p)); else el.classList.remove("ld"); return; }
     if(io) io.observe(el); else loadPh(el);
   });
 }
@@ -2508,7 +2553,7 @@ function loadPh(el){
   var f=fotoDe(p); if(f){ applyPhoto(el,f); return; }
   var c=photoCache[p.id]; if(c && c.src){ applyPhoto(el,c); return; }
   if(pend[p.id]) return; pend[p.id]=1;
-  wikiPhoto(p.wiki,0,function(res){ delete pend[p.id]; photoCache[p.id]=res||{ none:true, t:Date.now() }; savePhotos();
+  wikiPhoto(p.wiki,0,function(res){ delete pend[p.id]; photoCache[p.id]=res||{ none:true, t:Date.now() }; savePhotos(); if(!res && p.insta) res=fotoCat(p);
     document.querySelectorAll('[data-ph="'+p.id+'"]').forEach(function(e){ if(res) applyPhoto(e,res); else e.classList.remove("ld"); }); });
 }
 function wikiPhoto(list,i,cb){
@@ -2588,7 +2633,7 @@ function resetFilters(){ query=""; $("#q").value=""; $("#searchBox").classList.r
 
 /* explorar */
 /* regiões em blocos chapados da paleta: [fundo, texto] */
-var REG_COL={ copa:["#0067B0","#FFFFFF"], ipanema:["#FFC42E","#0B3355"], lagoa:["#0B7A4B","#FFFFFF"], botafogo:["#0B3355","#FFFFFF"], centro:["#D6EAF6","#0B3355"], porto:["#0067B0","#FFFFFF"], norte:["#D8F0E3","#0B3355"], niteroi:["#FFC42E","#0B3355"] };
+var REG_COL={ copa:["#0067B0","#FFFFFF"], ipanema:["#FFC42E","#0B3355"], lagoa:["#0B7A4B","#FFFFFF"], botafogo:["#0B3355","#FFFFFF"], centro:["#D6EAF6","#0B3355"], porto:["#0067B0","#FFFFFF"], norte:["#D8F0E3","#0B3355"], niteroi:["#FFC42E","#0B3355"], oeste:["#D6EAF6","#0B3355"] };
 function renderExplore(){
   var html='';
   if(query){
@@ -2600,7 +2645,7 @@ function renderExplore(){
   html+='<div class="vh"><div><h2>Explorar</h2><p>Ideias para 26/12 a 2/1, a partir do Posto 5</p></div><div class="acts">'+HIDE_BTN+'</div></div>';
   var news=PLACES.filter(function(p){ return p.nova; });
   html+='<div class="sect"><h3>Novas para esta semana</h3><span>'+news.length+' ideias</span></div><div class="car">'+news.map(function(p){ return cardHtml(p); }).join("")+'</div>';
-  html+='<div class="sect"><h3>Categorias</h3></div><div class="tiles">'+CHIPS.filter(function(c){ return ["cultura","gastro","doce","natureza","noite","lgbt","perto"].indexOf(c.k)>=0; }).map(function(c){
+  html+='<div class="sect"><h3>Categorias</h3></div><div class="tiles">'+CHIPS.filter(function(c){ return ["cultura","gastro","doce","natureza","noite","lgbt","perto","insta"].indexOf(c.k)>=0; }).map(function(c){
     var n=PLACES.filter(function(p){ return p.has && matchFilter(p,c.k); }).length;
     return '<button class="ct'+(c.rb?" rb":"")+'" data-cat="'+c.k+'" style="--c:'+(c.c||"#D63C7A")+'"><span>'+svg(c.ic,2)+'</span><b>'+esc(c.t)+'<small>'+n+' no mapa</small></b></button>'; }).join("")+'</div>';
   var near=sortList(PLACES.filter(function(p){ return matchFilter(p,"perto"); })).slice(0,10);
@@ -2611,7 +2656,7 @@ function renderExplore(){
   html+='<div class="sect"><h3>Noite e experiências LGBT</h3><span>'+lg.length+'</span></div><div class="car">'+lg.map(function(p){ return cardHtml(p); }).join("")+'</div>';
   var all=sortList(PLACES.filter(function(p){ return p.id!=="aeroporto"; }));
   html+='<div class="sect"><h3>Todos os lugares</h3><span>'+all.length+'</span></div><div class="lst">'+all.map(function(p){ return cardHtml(p); }).join("")+'</div>';
-  html+='<p class="foot">Informações conferidas até 23/12/2026. Horários de feriado podem mudar: confirme antes de sair.</p>';
+  html+='<p class="foot">Informações conferidas até 26/12/2026. Horários de feriado podem mudar: confirme antes de sair.</p>';
   vEx.innerHTML=html; hydrate(vEx);
 }
 /* salvos */
@@ -2689,6 +2734,7 @@ function openDetail(id){
       '<div class="facts">'+factHtml(st==="rot"?"No seu roteiro":"Dia sugerido", whenTxt(p), true)+factHtml("Horário", p.horario, true)+factHtml("Preço", p.preco, false)+
         factHtml("Distância do hotel", p.id==="hotel"?"":(d!=null?"≈ "+km(d)+" em linha reta":"Local a confirmar"), false)+factHtml("Endereço", p.end, true)+'</div>'+
       ((p.aprox||state.geo[p.id])?'<div class="note">'+UI.info+'<span>'+esc(state.geo[p.id]?"Posição ajustada pelo endereço (OpenStreetMap).":(p.aproxTxt||"Posição aproximada no mapa. O Google Maps usa o endereço completo."))+'</span></div>':'')+
+      (p.insta?'<div class="note">'+UI.info+'<span>Indicado no <a href="'+REEL+'" target="_blank" rel="noopener">vídeo de @riodejaneirotrip</a> no Instagram.</span></div>':'')+
       (p.rep?'<div class="note">'+UI.info+'<span>'+esc(p.rep)+'</span></div>':'')+
       '<div class="links">'+lk+'</div>'+
       (near.length?'<h3 class="h3">Perto daqui</h3><div class="near">'+near.map(function(n){ return '<button class="nr" data-nav="'+n.q.id+'">'+phHtml(n.q)+'<div class="t"><b>'+esc(n.q.nome)+'</b><span>'+km(n.d)+' em linha reta</span></div></button>'; }).join("")+'</div>':'')+
@@ -2969,7 +3015,7 @@ document.querySelectorAll(".tab").forEach(function(b){ b.addEventListener("click
 function updQuick(){ var d=dayBy(dayK); $("#qPlanW").textContent=d.w; $("#qPlanD").textContent=d.d; }
 $("#qPlan").onclick=function(){ setTab("plan"); };
 function render(){ if(tab==="plan") renderPlan(); else if(tab==="explore") renderExplore(); else if(tab==="saved") renderSaved(); else renderMapView(); markRows(); }
-function update(fit){ applyMap(); render(); if(fit){ var pts=visible().filter(function(p){ return p.has; }).map(C); if(pts.length) fitPts(pts,15.5); } }
+function update(fit){ applyMap(); render(); if(fit){ var vs=visible().filter(function(p){ return p.has; }), pr=vs.filter(function(p){ return p.reg!=="oeste"; }), pts=(pr.length?pr:vs).map(C); if(pts.length) fitPts(pts,15.5); } }
 
 /* cliques dentro do painel */
 $("#shBody").addEventListener("click",function(e){
@@ -3104,7 +3150,7 @@ map.on("zoomend",metroCls); metroCls(); setMetro(metroOn);
 
 /* ---------- Início ---------- */
 renderChips(); updQuick(); updBadge(); update(false); setSnap("mid");
-setTimeout(function(){ var pts=PLACES.filter(function(p){ return p.has && p.reg && p.reg!=="norte"; }).map(C); fitPts(pts,14); updCtrls(); },150);
+setTimeout(function(){ var pts=PLACES.filter(function(p){ return p.has && p.reg && p.reg!=="norte" && p.reg!=="oeste"; }).map(C); fitPts(pts,14); updCtrls(); },150);
 setTimeout(refineGeocodes,2500); loadWx(); loadRoteiro();
 window.__app={ applyRoteiro:applyRoteiro, select:select, setTab:setTab, setSnap:setSnap, state:state, markers:markers, P:P, visible:visible, cluster:cluster, plain:plain, toggleFav:toggleFav, snap:function(){ return snap; } };
 })();
