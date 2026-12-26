@@ -779,6 +779,10 @@ a{color:inherit;text-decoration:none}
 [data-theme=night] .cl div{background:var(--deep)}
 [data-theme=night] .lbl span{color:var(--deep)}
 
+/* restaurantes com destaque dourado */
+.pin.au:not(.sel) .hd,[data-theme=night] .pin.au:not(.sel) .hd{background:linear-gradient(145deg,#FFD968,#E3A916 55%,#C98A06);color:#0B3355;border-color:#FFF6D6;box-shadow:0 0 0 2px #C98A06,0 5px 12px rgba(24,56,74,.22)}
+.pin.au:not(.sel) .tp{background:#C98A06}
+[data-theme=night] .ph[data-ph="flutuante-rio"],[data-theme=night] .ph[data-ph="scotton"]{background:#E3A916;color:#0B3355}
 </style>
 </head>
 <body>
@@ -1920,6 +1924,12 @@ NEWS.forEach(function(n){ n.nova=true; PLACES.push(n); P[n.id]=n; });
   { id:"dumare", nome:"Dumare", cozinha:"Frutos do mar", area:"Copacabana", end:"Av. Atlântica, altura do nº 2204, Copacabana", lat:-22.9704, lng:-43.1805, aprox:true,
     desc:"Quiosque de frutos do mar com cardápio de Dudu Mesquita, na orla, com lounges externos em formato de barco.",
     dica:"Bom para um jantar leve olhando o mar.", horario:"A confirmar", preco:"Cerca de R$ 150 por pessoa, segundo a Time Out", status:"confirmar" },
+  { id:"flutuante-rio", ouro:true, ic:"cloche", nome:"Flutuante Rio", cozinha:"Brasileira, sobre a água", area:"Urca", end:"Av. João Luiz Alves, 370, Urca", lat:-22.9440, lng:-43.1630, aprox:true,
+    desc:"Restaurante flutuante na Urca, sobre a Baía de Guanabara, com acesso por barco.",
+    dica:"O café da manhã é só aos sábados e domingos, em dois horários. Confirme o translado e a reserva: (21) 99966-8978.", horario:"Terça a sexta, 12h às 22h; sábado e domingo, café da manhã das 8h às 11h30 e depois das 13h às 22h. Fecha às segundas (confirmar no fim de ano).", preco:"A confirmar", status:"confirmar", wiki:[["pt","Urca"]] },
+  { id:"scotton", ouro:true, ic:"cloche", nome:"Scotton", cozinha:"Brasileira, com vista", area:"Botafogo", end:"Praia de Botafogo, 228, 2º andar, Botafogo", lat:-22.9426583, lng:-43.1813208,
+    desc:"Restaurante no 2º andar do Centro Empresarial Rio, de frente para a Enseada de Botafogo.",
+    dica:"Melhor para o almoço em dia útil. Reserve ou confirme antes: (21) 2554-8734.", horario:"Segunda a sexta, a partir das 12h; fecha aos sábados e domingos. O site indica almoço até 15h30, e guias citam também jantar (confirmar, também para o fim de ano).", preco:"A confirmar", status:"confirmar", wiki:[["pt","Enseada de Botafogo"]], links:{ site:"http://www.scottonrestaurante.com.br/" } },
   { id:"canton", nome:"Canton", cozinha:"Peruana e chinesa (chifa)", area:"Copacabana · Posto 2", end:"Rua Rodolfo Dantas, 26, loja B, Copacabana", lat:-22.9664, lng:-43.1795, aprox:true,
     desc:"Restaurante de cozinha chifa, a mistura de receitas peruanas e chinesas, ao lado do Copacabana Palace.",
     dica:"No cardápio há chaufa (arroz frito), wontons e lomo saltado. Reserve antes: (21) 3594-0002.", horario:"Segunda a quinta, 12h às 16h e 18h às 23h; sexta, 12h às 17h e 18h à 0h; sábado, 12h às 18h e 19h à 0h; domingo, 12h às 22h (confirmar no fim de ano).", preco:"Pratos entre R$ 114 e R$ 190 no cardápio do Réveillon (confirmar o regular)", status:"confirmar", wiki:[["pt","Copacabana Palace"]] },
@@ -2038,6 +2048,7 @@ PLACES.forEach(function(p){
 });
 
 var IC = {
+  cloche:'<path d="M3 18h18M4.5 15a7.5 7.5 0 0 1 15 0zM12 7.5V5M10.5 5h3"/>',
   insta:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2v.01"/>',
   aviao:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
   palco:'<path d="M3 20h18M5 20v-4h14v4M4 4h16M5 4v12M19 4v12M9 4l-1.5 4M15 4l1.5 4M12 9.5v3"/>',
@@ -2234,7 +2245,7 @@ UI.expand='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 UI.list='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>';
 
 /* miniaturas sem foto: tons suaves da paleta, [fundo, ícone] */
-PH_COL = { cultura:["#D8F0E3","#0A6640"], gastro:["#FFF0C2","#6B4A00"], cafe:["#FFF0C2","#6B4A00"], sorvete:["#D6EAF6","#00528C"], aviao:["#D6EAF6","#00528C"], palco:["#0B3355","#FFFFFF"], praia:["#D6EAF6","#00528C"], natureza:["#D8F0E3","#0A6640"],
+PH_COL = { cultura:["#D8F0E3","#0A6640"], gastro:["#FFF0C2","#6B4A00"], cloche:["#E3A916","#0B3355"], cafe:["#FFF0C2","#6B4A00"], sorvete:["#D6EAF6","#00528C"], aviao:["#D6EAF6","#00528C"], palco:["#0B3355","#FFFFFF"], praia:["#D6EAF6","#00528C"], natureza:["#D8F0E3","#0A6640"],
   bar:["#0B3355","#FFFFFF"], musica:["#0B3355","#FFFFFF"], lgbt:["#0B3355","#FFFFFF"], festa:["#0B3355","#FFFFFF"], hotel:["#FFF0C2","#6B4A00"] };
 /* favoritos (Salvos) */
 try{ var o3=JSON.parse(localStorage.getItem(KEY)||"null"); if(o3 && o3.fav) state.fav=o3.fav; }catch(e){}
@@ -2318,7 +2329,7 @@ var markers={}, selId=null, tab="map", filter="all", query="", region=null, dayK
 (function(){ var now=new Date(); DAYS.forEach(function(d){ var dd=new Date(d.k+"T12:00:00-03:00"); if(Math.abs(dd-now)<43200000) dayK=d.k; }); })();
 function pinHtml(p){
   var st=status(p), ord=ordMap[p.id];
-  return '<div class="pin s-'+st+(p.tags.indexOf("lgbt")>=0?" lg":"")+(p.id===selId?" sel":"")+(p.id===hintId?" hint":"")+(ord?" has-ord":"")+(isFav(p.id)?" fav":"")+'"><i class="gd"></i><i class="tp"></i><div class="hd">'+svg(p.ic, p.id==="hotel"?2.1:2.2)+'</div><b class="ord">'+(ord||"")+'</b><span class="fv">'+UI.heart+'</span></div>';
+  return '<div class="pin s-'+st+(p.tags.indexOf("lgbt")>=0?" lg":"")+(p.ouro?" au":"")+(p.id===selId?" sel":"")+(p.id===hintId?" hint":"")+(ord?" has-ord":"")+(isFav(p.id)?" fav":"")+'"><i class="gd"></i><i class="tp"></i><div class="hd">'+svg(p.ic, p.id==="hotel"?2.1:2.2)+'</div><b class="ord">'+(ord||"")+'</b><span class="fv">'+UI.heart+'</span></div>';
 }
 function iconFor(p){ var h=p.id==="hotel"; return L.divIcon({ className:"pinw", html:pinHtml(p), iconSize:h?[42,52]:[32,42], iconAnchor:h?[21,49]:[16,40] }); }
 function zOf(id){ if(id===selId) return 2000; if(id==="hotel") return 600; var s=status(P[id]); return s==="rot"?300:s==="new"?200:0; }
@@ -2387,7 +2398,7 @@ function applyMap(){
   Object.keys(markers).forEach(function(id){
     if(!show[id]) return; var m=markers[id];
     m.setIcon(iconFor(P[id])); m.setZIndexOffset(zOf(id));
-    if(useCl && id!=="hotel" && id!==selId) cl.push(m); else plain.addLayer(m);
+    if(useCl && id!=="hotel" && id!==selId && !P[id].ouro) cl.push(m); else plain.addLayer(m);
   });
   cluster.addLayers(cl);
 }
@@ -2397,7 +2408,7 @@ function releaseSel(id){
   refreshIcon(id);
   if(id==="hotel") return;
   if(!lastShow[id]){ plain.removeLayer(m); cluster.removeLayer(m); return; }
-  if(tab!=="plan" && plain.hasLayer(m)){ plain.removeLayer(m); cluster.addLayer(m); }
+  if(tab!=="plan" && !P[id].ouro && plain.hasLayer(m)){ plain.removeLayer(m); cluster.addLayer(m); }
 }
 
 /* ---------- Painel e gestos ---------- */
@@ -2544,7 +2555,7 @@ function hydrate(root){
     var f=fotoDe(p); if(f){ if(fotoVista[f.src]) applyPhoto(el,f); else if(io) io.observe(el); else loadPh(el); return; }
     var c=photoCache[p.id];
     if(c && c.src){ applyPhoto(el,c); return; }
-    if(c && c.none && Date.now()-(c.t||0)<86400000){ if(p.insta) applyPhoto(el,fotoCat(p)); else el.classList.remove("ld"); return; }
+    if(c && c.none && Date.now()-(c.t||0)<86400000){ if(p.insta||p.rest) applyPhoto(el,fotoCat(p)); else el.classList.remove("ld"); return; }
     if(io) io.observe(el); else loadPh(el);
   });
 }
@@ -2553,7 +2564,7 @@ function loadPh(el){
   var f=fotoDe(p); if(f){ applyPhoto(el,f); return; }
   var c=photoCache[p.id]; if(c && c.src){ applyPhoto(el,c); return; }
   if(pend[p.id]) return; pend[p.id]=1;
-  wikiPhoto(p.wiki,0,function(res){ delete pend[p.id]; photoCache[p.id]=res||{ none:true, t:Date.now() }; savePhotos(); if(!res && p.insta) res=fotoCat(p);
+  wikiPhoto(p.wiki,0,function(res){ delete pend[p.id]; photoCache[p.id]=res||{ none:true, t:Date.now() }; savePhotos(); if(!res && (p.insta||p.rest)) res=fotoCat(p);
     document.querySelectorAll('[data-ph="'+p.id+'"]').forEach(function(e){ if(res) applyPhoto(e,res); else e.classList.remove("ld"); }); });
 }
 function wikiPhoto(list,i,cb){
