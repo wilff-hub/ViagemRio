@@ -1920,6 +1920,12 @@ NEWS.forEach(function(n){ n.nova=true; PLACES.push(n); P[n.id]=n; });
   { id:"dumare", nome:"Dumare", cozinha:"Frutos do mar", area:"Copacabana", end:"Av. Atlântica, altura do nº 2204, Copacabana", lat:-22.9704, lng:-43.1805, aprox:true,
     desc:"Quiosque de frutos do mar com cardápio de Dudu Mesquita, na orla, com lounges externos em formato de barco.",
     dica:"Bom para um jantar leve olhando o mar.", horario:"A confirmar", preco:"Cerca de R$ 150 por pessoa, segundo a Time Out", status:"confirmar" },
+  { id:"flutuante-rio", nome:"Flutuante Rio", cozinha:"Brasileira, sobre a água", area:"Urca", end:"Av. João Luiz Alves, 370, Urca", lat:-22.9440, lng:-43.1630, aprox:true,
+    desc:"Restaurante flutuante na Urca, sobre a Baía de Guanabara, com acesso por barco.",
+    dica:"O café da manhã é só aos sábados e domingos, em dois horários. Confirme o translado e a reserva: (21) 99966-8978.", horario:"Terça a sexta, 12h às 22h; sábado e domingo, café da manhã das 8h às 11h30 e depois das 13h às 22h. Fecha às segundas (confirmar no fim de ano).", preco:"A confirmar", status:"confirmar", wiki:[["pt","Urca"]] },
+  { id:"scotton", nome:"Scotton", cozinha:"Brasileira, com vista", area:"Botafogo", end:"Praia de Botafogo, 228, 2º andar, Botafogo", lat:-22.9426583, lng:-43.1813208,
+    desc:"Restaurante no 2º andar do Centro Empresarial Rio, de frente para a Enseada de Botafogo.",
+    dica:"Melhor para o almoço em dia útil. Reserve ou confirme antes: (21) 2554-8734.", horario:"Segunda a sexta, a partir das 12h; fecha aos sábados e domingos. O site indica almoço até 15h30, e guias citam também jantar (confirmar, também para o fim de ano).", preco:"A confirmar", status:"confirmar", wiki:[["pt","Enseada de Botafogo"]], links:{ site:"http://www.scottonrestaurante.com.br/" } },
   { id:"canton", nome:"Canton", cozinha:"Peruana e chinesa (chifa)", area:"Copacabana · Posto 2", end:"Rua Rodolfo Dantas, 26, loja B, Copacabana", lat:-22.9664, lng:-43.1795, aprox:true,
     desc:"Restaurante de cozinha chifa, a mistura de receitas peruanas e chinesas, ao lado do Copacabana Palace.",
     dica:"No cardápio há chaufa (arroz frito), wontons e lomo saltado. Reserve antes: (21) 3594-0002.", horario:"Segunda a quinta, 12h às 16h e 18h às 23h; sexta, 12h às 17h e 18h à 0h; sábado, 12h às 18h e 19h à 0h; domingo, 12h às 22h (confirmar no fim de ano).", preco:"Pratos entre R$ 114 e R$ 190 no cardápio do Réveillon (confirmar o regular)", status:"confirmar", wiki:[["pt","Copacabana Palace"]] },
@@ -2544,7 +2550,7 @@ function hydrate(root){
     var f=fotoDe(p); if(f){ if(fotoVista[f.src]) applyPhoto(el,f); else if(io) io.observe(el); else loadPh(el); return; }
     var c=photoCache[p.id];
     if(c && c.src){ applyPhoto(el,c); return; }
-    if(c && c.none && Date.now()-(c.t||0)<86400000){ if(p.insta) applyPhoto(el,fotoCat(p)); else el.classList.remove("ld"); return; }
+    if(c && c.none && Date.now()-(c.t||0)<86400000){ if(p.insta||p.rest) applyPhoto(el,fotoCat(p)); else el.classList.remove("ld"); return; }
     if(io) io.observe(el); else loadPh(el);
   });
 }
@@ -2553,7 +2559,7 @@ function loadPh(el){
   var f=fotoDe(p); if(f){ applyPhoto(el,f); return; }
   var c=photoCache[p.id]; if(c && c.src){ applyPhoto(el,c); return; }
   if(pend[p.id]) return; pend[p.id]=1;
-  wikiPhoto(p.wiki,0,function(res){ delete pend[p.id]; photoCache[p.id]=res||{ none:true, t:Date.now() }; savePhotos(); if(!res && p.insta) res=fotoCat(p);
+  wikiPhoto(p.wiki,0,function(res){ delete pend[p.id]; photoCache[p.id]=res||{ none:true, t:Date.now() }; savePhotos(); if(!res && (p.insta||p.rest)) res=fotoCat(p);
     document.querySelectorAll('[data-ph="'+p.id+'"]').forEach(function(e){ if(res) applyPhoto(e,res); else e.classList.remove("ld"); }); });
 }
 function wikiPhoto(list,i,cb){
