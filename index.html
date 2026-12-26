@@ -2023,6 +2023,32 @@ var REEL="https://www.instagram.com/reel/DgKRFRwtWmn/";
 ].forEach(function(r){ r.insta=true; PLACES.push(r); P[r.id]=r; });
 [["cafe-18-forte","cafe18doforte"],["isabel-lounge","hiltoncopacabana"]].forEach(function(x){ var p=P[x[0]]; if(!p) return; p.insta=true; p.links=p.links||{}; if(!p.links.insta) p.links.insta="https://www.instagram.com/"+x[1]+"/"; });
 
+/* restaurantes a até 700 m do hotel (linha reta), com nota do Tripadvisor */
+[
+  {"id": "umai", "cat": "restaurante", "nome": "Umai Rio", "cozinha": "Japonesa, omakase", "area": "Copacabana", "end": "Rua Raimundo Corrêa, 10, Copacabana", "lat": -22.9722576, "lng": -43.1880595, "nota": 5.0, "notaN": 471, "desc": "Balcão de omakase, com sequência de pratos servida pelo chef, dentro do Haru.", "dica": "Reserve antes: (21) 96883-5146.", "horario": "Das 19h às 21h30; fecha às segundas e às sextas (confirmar no fim de ano).", "preco": "Alto, segundo o Tripadvisor", "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d28178795"}, "wiki": [["pt", "Sashimi"], ["pt", "Sushi"]]},
+  {"id": "del-turista", "cat": "restaurante", "nome": "Pizzaria Del Turista", "cozinha": "Pizza italiana", "area": "Copacabana", "end": "Rua Almirante Gonçalves, 50, loja A, Copacabana", "lat": -22.98145, "lng": -43.1898, "nota": 4.9, "notaN": 119, "desc": "Pizzaria de estilo italiano, com massa de fermentação lenta, ao lado do Bip Bip.", "dica": "Dá para emendar com a roda de samba do Bip Bip. Telefone: (21) 97462-1749.", "horario": "Terça a domingo, 18h às 23h; fecha às segundas (confirmar no fim de ano).", "preco": "Econômico, segundo o Tripadvisor", "aprox": true, "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d23610638"}, "wiki": [["pt", "Pizza napolitana"], ["pt", "Pizza"]]},
+  {"id": "marlin-sushi", "cat": "restaurante", "nome": "Marlin Sushi", "cozinha": "Japonesa", "area": "Copacabana", "end": "Rua Djalma Ulrich, 91, loja B, Copacabana", "lat": -22.97903, "lng": -43.1905, "nota": 4.8, "notaN": 81, "desc": "Restaurante japonês a poucas quadras do hotel.", "dica": "Telefone: (21) 3178-4620.", "horario": "Terça a domingo, 16h às 23h; fecha às segundas (confirmar no fim de ano).", "preco": "A confirmar", "aprox": true, "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d28239495"}, "wiki": [["pt", "Sushi"]]},
+  {"id": "primitivo", "cat": "restaurante", "nome": "Bistrô Primitivo", "cozinha": "Italiana e brasileira", "area": "Copacabana", "end": "Rua Constante Ramos, 93, Copacabana", "lat": -22.973325, "lng": -43.190403, "nota": 4.7, "notaN": 99, "desc": "Bistrô de massas e risotos, com pratos como fettuccine, spaghetti à carbonara e picadinho.", "dica": "Ligue antes de ir, porque o horário não foi encontrado: (21) 3497-6754.", "horario": "A confirmar. Serve almoço e jantar, segundo o Tripadvisor.", "preco": "Intermediário, segundo o Tripadvisor", "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d13485916"}, "fotoDe": "da-marino"},
+  {"id": "la-em-copa", "cat": "restaurante", "nome": "Lá em Copa Gastrobar", "cozinha": "Carnes e vinhos, estilo portenho", "area": "Copacabana", "end": "Rua Domingos Ferreira, 122, loja B, Copacabana", "lat": -22.972379, "lng": -43.186862, "nota": 4.7, "notaN": 98, "desc": "Gastrobar com cortes de carne, empanadas e provoleta, inspirado em Buenos Aires.", "dica": "Telefone: (21) 99484-5991.", "horario": "Os guias divergem: segunda a sexta, a partir das 12h ou das 17h; sábado e domingo, a partir das 12h. Fecha perto da meia-noite (confirmar).", "preco": "Intermediário, segundo o Tripadvisor", "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d17250373"}, "wiki": [["pt", "Churrasco"]]},
+  {"id": "zero-zero", "cat": "restaurante", "nome": "Pizzaria Zero Zero", "cozinha": "Pizza", "area": "Copacabana", "end": "Rua Pompeu Loureiro, 5, loja A, Copacabana", "lat": -22.9727, "lng": -43.1926, "nota": 4.7, "notaN": 46, "desc": "Pizzaria de bairro, na parte interna de Copacabana.", "dica": "Confirme antes de ir: (21) 3547-1749. A avaliação mais recente encontrada é de dezembro de 2025.", "horario": "Os guias divergem: todos os dias, 17h às 23h, ou a partir das 11h de segunda a sexta (confirmar).", "preco": "A confirmar", "aprox": true, "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d12962083"}, "wiki": [["pt", "Pizza"]]},
+  {"id": "meiuca", "cat": "restaurante", "nome": "Meiuca", "cozinha": "Brasileira, em frente à praia", "area": "Copacabana", "end": "Av. Atlântica, 3530, Copacabana", "lat": -22.9796, "lng": -43.1893, "nota": 4.7, "notaN": 26, "desc": "Bar e restaurante de frente para a praia, com música ao vivo, petiscos e frutos do mar.", "dica": "No dia 31, a casa tem festa de Réveillon com ingresso, então o funcionamento normal pode mudar.", "horario": "Domingo a quinta, 12h à 0h; sexta e sábado, 12h à 1h (confirmar no fim de ano).", "preco": "Intermediário, segundo o Tripadvisor", "aprox": true, "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d32829711"}, "fotoDe": "maxims"},
+  {"id": "haru", "cat": "restaurante", "nome": "Haru Sushi Bar", "cozinha": "Japonesa", "area": "Copacabana", "end": "Rua Raimundo Corrêa, 10, Copacabana", "lat": -22.9722576, "lng": -43.1880595, "nota": 4.6, "notaN": 1189, "desc": "Restaurante japonês que aparece no Guia Michelin, com balcão de sushi.", "dica": "Reserve antes: (21) 2547-6867.", "horario": "Terça a domingo, 12h às 16h e 18h às 23h30; fecha às segundas (confirmar no fim de ano).", "preco": "A confirmar", "wiki": [["pt", "Sushi"]]},
+  {"id": "alloro", "cat": "restaurante", "nome": "Alloro al Miramar", "cozinha": "Italiana, em frente à praia", "area": "Copacabana", "end": "Av. Atlântica, 3668, Hotel Miramar, Copacabana", "lat": -22.980939, "lng": -43.190273, "nota": 4.6, "notaN": 766, "desc": "Restaurante italiano do Hotel Miramar, de frente para a praia de Copacabana.", "dica": "Reserve antes: (21) 2195-6213.", "horario": "Segunda a sexta, 12h às 23h; sábado e domingo, 12h30 às 23h (segunda e domingo a confirmar, também para o fim de ano).", "preco": "Alto, segundo o Tripadvisor", "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d4335154"}, "fotoDe": "da-marino"},
+  {"id": "emile", "cat": "restaurante", "nome": "Emile", "cozinha": "Contemporânea, em frente à praia", "area": "Copacabana", "end": "Av. Atlântica, 3804, Hotel Emiliano, Copacabana", "lat": -22.98115, "lng": -43.18825, "nota": 4.6, "notaN": 313, "desc": "Restaurante do Hotel Emiliano, no mesmo prédio do rooftop que já está no guia.", "dica": "Reserve antes: (21) 3503-6600.", "horario": "Segunda a sexta, 12h15 às 15h e 19h às 22h30; sábado, 12h15 às 16h e 19h às 22h30; domingo, 12h15 às 16h (confirmar no fim de ano).", "preco": "Alto, segundo o Tripadvisor", "aprox": true, "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d12170604"}, "fotoDe": "maxims"},
+  {"id": "djalma-burger", "cat": "restaurante", "nome": "Djalma Burger Bistrô", "cozinha": "Hambúrguer", "area": "Copacabana", "end": "Rua Djalma Ulrich, 163, loja A, Copacabana", "lat": -22.978882, "lng": -43.191238, "nota": 4.6, "notaN": 229, "desc": "Hamburgueria pequena, boa para um jantar rápido e barato perto do hotel.", "dica": "Telefone: (21) 3268-6157.", "horario": "Segunda a quinta, 17h30 às 22h30; sexta e sábado, 18h às 23h; domingo, 18h às 22h30 (confirmar no fim de ano).", "preco": "Econômico, segundo o Tripadvisor", "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d10328349"}, "wiki": [["pt", "Hambúrguer"]]},
+  {"id": "la-pizzateca", "cat": "restaurante", "nome": "La Pizzateca", "cozinha": "Pizza", "area": "Copacabana", "end": "Rua Cinco de Julho, 395, loja C, Copacabana", "lat": -22.97239, "lng": -43.19129, "nota": 4.5, "notaN": 142, "desc": "Pizzaria de bairro, com preços mais baixos que os da orla.", "dica": "Confirme antes de ir: (21) 3518-3444. A avaliação mais recente encontrada é de junho de 2025.", "horario": "Terça a domingo, a partir das 17h30 (domingo pode abrir às 18h), até meia-noite; fecha às segundas (confirmar).", "preco": "Econômico, segundo o Tripadvisor", "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d12179522"}, "wiki": [["pt", "Pizza"]]},
+  {"id": "mamma-bette", "cat": "restaurante", "nome": "Mamma Bette", "cozinha": "Italiana e pizza", "area": "Copacabana", "end": "Rua Raimundo Corrêa, 11, Copacabana", "lat": -22.97228, "lng": -43.18798, "nota": 4.5, "notaN": 66, "desc": "Cantina com pizzas, massas, parmegianas e opções vegetarianas.", "dica": "Telefone: (21) 3030-7777.", "horario": "Domingo a quinta, 11h30 às 23h; sexta e sábado, 11h30 à 0h (terça a confirmar, também para o fim de ano).", "preco": "Intermediário, segundo o Tripadvisor", "aprox": true, "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d25090391"}, "fotoDe": "da-marino"},
+  {"id": "mane-copa", "cat": "restaurante", "nome": "Mané Copacabana", "cozinha": "Boteco brasileiro", "area": "Copacabana", "end": "Rua Djalma Ulrich, 49, loja A, Copacabana", "lat": -22.9791107, "lng": -43.1900581, "nota": 4.5, "notaN": 39, "desc": "Boteco com petiscos e chope, a uma quadra da praia.", "dica": "Telefone: (21) 3738-8280.", "horario": "Domingo a quinta, 12h à 0h; sexta e sábado, 12h à 1h (confirmar no fim de ano).", "preco": "A confirmar", "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d23401711"}, "fotoDe": "maxims"},
+  {"id": "ble-noir", "cat": "restaurante", "nome": "Le Blé Noir", "cozinha": "Francesa, crepes", "area": "Copacabana", "end": "Rua Xavier da Silveira, 19, loja A, Copacabana", "lat": -22.97715, "lng": -43.189899, "nota": 4.4, "notaN": 1096, "desc": "Creperia francesa na mesma rua do hotel, com crepes salgados e doces.", "dica": "Reserve ou chegue cedo: (21) 2267-6969.", "horario": "Segunda a sábado, 19h30 até perto da meia-noite; fecha aos domingos (confirmar no fim de ano).", "preco": "A confirmar", "wiki": [["pt", "Crepe"]]},
+  {"id": "braseiro", "cat": "restaurante", "nome": "Braseiro", "cozinha": "Brasileira, carnes na brasa", "area": "Copacabana", "end": "Rua Domingos Ferreira, 214, Copacabana", "lat": -22.974872, "lng": -43.188314, "nota": 4.4, "notaN": 875, "desc": "Casa simples de carnes e frango na brasa, aberta do almoço ao jantar.", "dica": "Telefone: (21) 2547-9866.", "horario": "Todos os dias, 11h às 23h (confirmar no fim de ano).", "preco": "Econômico, segundo o Tripadvisor", "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d4183085"}, "wiki": [["pt", "Churrasco"]]},
+  {"id": "parla", "cat": "restaurante", "nome": "Parla! Trattoria", "cozinha": "Italiana", "area": "Copacabana", "end": "Rua Aires Saldanha, 98, loja B, Copacabana", "lat": -22.9787, "lng": -43.1896, "nota": 4.4, "notaN": 353, "desc": "Trattoria a uma quadra da praia.", "dica": "Telefone: (21) 3439-9188.", "horario": "Segunda a quinta, 11h30 às 23h; sexta e sábado, 11h30 à 0h; fecha aos domingos (confirmar no fim de ano).", "preco": "A confirmar", "aprox": true, "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d23550319"}, "fotoDe": "da-marino"},
+  {"id": "sova-copa", "cat": "cafe", "nome": "Sova Natural", "cozinha": "Padaria, café e pizza", "area": "Copacabana", "end": "Rua Xavier da Silveira, 34, Copacabana", "lat": -22.976896, "lng": -43.189791, "nota": 4.4, "notaN": 84, "desc": "Padaria de fermentação natural na mesma rua do hotel, boa para o café da manhã.", "dica": "A página do Tripadvisor não abriu na conferência; endereço e horário vieram do Wanderlog.", "horario": "Todos os dias, 8h às 20h (confirmar).", "preco": "A confirmar", "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d21383112"}, "fotoDe": "cafe-ao-leu"},
+  {"id": "naturaleve", "cat": "restaurante", "nome": "Naturaleve", "cozinha": "Natural e saudável", "area": "Copacabana", "end": "Rua Miguel Lemos, 53, loja B, Copacabana", "lat": -22.97757, "lng": -43.1912, "nota": 4.4, "notaN": 39, "desc": "Restaurante de comida natural, opção leve para o almoço.", "dica": "Só almoço. Telefone: (21) 2247-2900.", "horario": "Segunda a sábado, 11h às 16h; fecha aos domingos (confirmar no fim de ano).", "preco": "Intermediário, segundo o Tripadvisor", "aprox": true, "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d5358075"}, "wiki": [["pt", "Salada"]]},
+  {"id": "guacamole-copa", "cat": "restaurante", "nome": "Guacamole Taqueria", "cozinha": "Mexicana", "area": "Copacabana", "end": "Rua Bolívar, 45, loja B, Copacabana", "lat": -22.97602, "lng": -43.189634, "nota": 4.4, "notaN": 36, "desc": "Taqueria aberta do almoço até a meia-noite.", "dica": "As avaliações recentes no Tripadvisor se dividem entre notas máximas e mínimas. Telefone: (21) 97282-9628.", "horario": "Todos os dias, 12h à 0h (confirmar no fim de ano).", "preco": "Intermediário, segundo o Tripadvisor", "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d33332722"}, "wiki": [["pt", "Taco"]]},
+].forEach(function(r){ r.r7=2; r.rest=true; r.ilu=!!r.wiki; PLACES.push(r); P[r.id]=r; });
+["nooma","copa-colonial","skylab","piemonte-atlantica","caza-alimo","vizta","cafe-ao-leu","bip-bip","arataca","wave","emiliano"].forEach(function(id){ if(P[id]) P[id].r7=1; });
+P["mane-copa"].casual=true;
+
 /* ---------- Categorias para filtros e ícones ---------- */
 var GROUPS = {
   doce:{ nome:"Cafés e sorvetes", cor:"#18384A" },
@@ -2355,7 +2381,7 @@ function refreshIcon(id){ var m=markers[id]; if(!m) return; m.setIcon(iconFor(P[
 
 /* ---------- Filtro, busca ---------- */
 var CHIPS=[
-  { k:"all", t:"Tudo", ic:"grid" }, { k:"rot", t:"Meu roteiro", ic:"cal", c:"#0B2545" }, { k:"new", t:"Novas sugestões", ic:"festa", c:"#E2574A" }, { k:"insta", t:"Instagram", ic:"insta", c:"#E2574A" },
+  { k:"all", t:"Tudo", ic:"grid" }, { k:"rot", t:"Meu roteiro", ic:"cal", c:"#0B2545" }, { k:"new", t:"Novas sugestões", ic:"festa", c:"#E2574A" }, { k:"insta", t:"Instagram", ic:"insta", c:"#E2574A" }, { k:"r7", t:"Comer a até 700 m", ic:"cloche", c:"#B4532A" },
   { k:"cultura", t:GROUPS.cultura.nome, ic:"cultura", c:GROUPS.cultura.cor }, { k:"gastro", t:GROUPS.gastro.nome, ic:"gastro", c:GROUPS.gastro.cor }, { k:"doce", t:GROUPS.doce.nome, ic:"sorvete", c:GROUPS.doce.cor },
   { k:"natureza", t:GROUPS.natureza.nome, ic:"praia", c:GROUPS.natureza.cor }, { k:"noite", t:GROUPS.noite.nome, ic:"bar", c:GROUPS.noite.cor },
   { k:"lgbt", t:GROUPS.lgbt.nome, ic:"lgbt", rb:true }, { k:"perto", t:"Perto do hotel", ic:"hotel", c:"#B08D4C" }
@@ -2368,6 +2394,7 @@ function matchFilter(p,f){
     case "rot": return p.id==="hotel" || inPlan(p.id);
     case "new": return !!p.nova;
     case "insta": return !!p.insta;
+    case "r7": return !!p.r7;
     case "perto": var d=dHotel(p); return d!=null && d<=NEAR_M && p.id!=="hotel";
     default: return p.tags.indexOf(f)>=0;
   }
@@ -2378,6 +2405,8 @@ function matchQuery(p){
   return norm(query).split(/\s+/).every(function(w){ return hay.indexOf(w)>=0; });
 }
 function visible(){ return PLACES.filter(function(p){ return matchFilter(p,filter) && matchQuery(p) && (!region || p.reg===region); }); }
+function sortR7(a){ return a.slice().sort(function(x,y){ return (y.r7-x.r7) || ((y.nota||0)-(x.nota||0)) || ((y.notaN||0)-(x.notaN||0)) || (dHotel(x)-dHotel(y)); }); }
+function notaTxt(p){ return p.nota?"★ "+p.nota.toFixed(1).replace(".",",")+" · ":""; }
 function sortList(a){ var rank={ hotel:0, rot:1, new:2, opt:3 }; return a.slice().sort(function(x,y){ var dx=dHotel(x), dy=dHotel(y); return (rank[status(x)]-rank[status(y)]) || ((dx==null?1e9:dx)-(dy==null?1e9:dy)); }); }
 function dayStops(k){ var out=[]; PERIODS.forEach(function(per){ state.plan[k][per.k].forEach(function(x){ if(x.s && P[x.id]) out.push({ p:P[x.id], per:per.k }); }); }); return out; }
 function favList(){ return sortList(PLACES.filter(function(p){ return isFav(p.id); })); }
@@ -2542,10 +2571,10 @@ var FOTOS={
   "restaurante*":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Moqueca_de_camar%C3%A3o.jpeg/960px-Moqueca_de_camar%C3%A3o.jpeg","autor":"Valugi","lic":"CC BY-SA 3.0","leg":"Moqueca de camarão","page":"https://commons.wikimedia.org/wiki/File:Moqueca_de_camar%C3%A3o.jpeg"}
 };
 var FOTO_CAT={ restaurante:"restaurante*", cafe:"cafe-ao-leu", lgbt:"rainbow", festa:"black-pre" };
-function fotoDe(p){ if(FOTOS[p.id]) return FOTOS[p.id]; return p.wiki?null:fotoCat(p); }
+function fotoDe(p){ if(p.fotoDe) return FOTOS[p.fotoDe]; if(FOTOS[p.id]) return FOTOS[p.id]; return p.wiki?null:fotoCat(p); }
 function fotoCat(p){ var f=FOTOS[FOTO_CAT[p.cat]||"maxims"]; return { k:"I", src:f.src, autor:f.autor, lic:f.lic, leg:FOTO_CAT[p.cat]?f.leg:"", page:f.page }; }
 function colOf(p){ return PH_COL[p.ic]||PH_COL.natureza; }
-function kFoto(p){ var f=fotoDe(p); return f?f.k:""; }
+function kFoto(p){ var f=fotoDe(p); return f?f.k:(p.ilu?"I":""); }
 function phHtml(p, cls, inner){ var c=colOf(p); return '<div class="ph '+(cls||"")+" ld"+(kFoto(p)==="I"?" ilu":"")+'" data-ph="'+p.id+'" style="--c1:'+c[0]+';--c2:'+c[1]+'">'+svg(p.ic,1.6)+(inner||"")+'</div>'; }
 var pend={}, fotoVista={};
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); loadPh(e.target); } }); },{ rootMargin:"200px" }):null;
@@ -2588,7 +2617,7 @@ function applyPhoto(el,res){
   img.onerror=function(){ el.classList.remove("ld"); img.remove(); };
   img.src=res.src; el.insertBefore(img, el.firstChild.nextSibling);
   var cap=el.querySelector(".cap"); if(cap && res.k) cap.innerHTML=(res.k==="I"?"<b>Imagem ilustrativa</b> · ":"")+(res.leg?esc(res.leg)+" · ":"")+'Foto: <a href="'+esc(res.page)+'" target="_blank" rel="noopener">'+esc(res.autor)+'</a>, '+esc(res.lic);
-  else if(cap) cap.innerHTML='Foto: Wikipédia · <a href="'+esc(res.page)+'" target="_blank" rel="noopener">'+esc(res.t)+'</a>';
+  else if(cap) cap.innerHTML=((P[el.getAttribute("data-ph")]||{}).ilu?"<b>Imagem ilustrativa</b> · ":"")+'Foto: Wikipédia · <a href="'+esc(res.page)+'" target="_blank" rel="noopener">'+esc(res.t)+'</a>';
 }
 
 /* ---------- Cards ---------- */
@@ -2602,7 +2631,7 @@ function stHtml(p){ var s=status(p); return s==="rot"?'<em class="st st-rot">No 
 function cardHtml(p, cls){
   var g=GROUPS[p.grp];
   return '<div class="card '+(cls||"")+(p.id===selId?" sel":"")+'" data-open="'+p.id+'" role="button" tabindex="0">'+phHtml(p,"th")+
-    '<div class="bx"><span class="kind" style="--k:'+(g?g.cor:"#9a7a3a")+'"><i></i>'+esc(catName(p))+stHtml(p)+'</span><h3>'+esc(p.nome)+'</h3><div class="meta">'+esc(p.area)+' · '+esc(distTxt(p))+'</div>'+(cls==="mini"?"":'<p>'+esc(p.desc)+'</p>')+'</div>'+favBtn(p)+'</div>';
+    '<div class="bx"><span class="kind" style="--k:'+(g?g.cor:"#9a7a3a")+'"><i></i>'+esc(catName(p))+stHtml(p)+'</span><h3>'+esc(p.nome)+'</h3><div class="meta">'+(p.nota?notaTxt(p):esc(p.area)+' · ')+esc(distTxt(p))+'</div>'+(cls==="mini"?"":'<p>'+esc(p.desc)+'</p>')+'</div>'+favBtn(p)+'</div>';
 }
 var HIDE_BTN='<button class="hb" data-hide aria-label="Ocultar painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>';
 function emptyHtml(t, s, btn){ return '<div class="empty">'+UI.search+'<h4>'+t+'</h4><p>'+s+'</p>'+(btn||"")+'</div>'; }
@@ -2616,9 +2645,9 @@ function showView(v){
 function chipTitle(){ for(var i=0;i<CHIPS.length;i++) if(CHIPS[i].k===filter) return CHIPS[i].t; return "Tudo"; }
 var hintId=null;
 function renderMapView(){
-  var list=sortList(visible());
+  var r7=filter==="r7" && !query && !region, list=r7?sortR7(visible()):sortList(visible());
   var title = query ? 'Resultados para "'+esc(query)+'"' : region ? esc(REG[region].nome) : filter==="all" ? "Descubra o Rio" : esc(chipTitle());
-  var html='<div class="vh" data-mid="104"><div><h2>'+title+'</h2><p>'+list.length+(list.length===1?" lugar":" lugares")+(query||filter!=="all"||region?"":" para a sua semana")+'</p></div><div class="acts"><button class="act" id="mvToggle">'+(snap==="full"?UI.map+"Mapa":UI.list+"Lista")+'</button>'+HIDE_BTN+'</div></div>';
+  var html='<div class="vh" data-mid="104"><div><h2>'+title+'</h2><p>'+list.length+(list.length===1?" lugar":" lugares")+(r7?": "+list.filter(function(p){ return p.r7===2; }).length+" novos, por nota, e os que já estavam no guia":query||filter!=="all"||region?"":" para a sua semana")+'</p></div><div class="acts"><button class="act" id="mvToggle">'+(snap==="full"?UI.map+"Mapa":UI.list+"Lista")+'</button>'+HIDE_BTN+'</div></div>';
   if(!list.length){ html+=emptyHtml("Nada por aqui", query?'Nenhum lugar combina com "'+esc(query)+'".':"Nenhum lugar neste filtro.", '<button class="btn b-navy" id="resetF">Limpar busca e filtros</button>'); vMap.innerHTML=html; $("#resetF").onclick=resetFilters; $("#mvToggle").onclick=toggleList; return; }
   html+='<div class="car mapcar" id="car">'+list.map(function(p){ return cardHtml(p); }).join("")+'</div>';
   html+='<div class="lst maplist">'+list.map(function(p){ return cardHtml(p); }).join("")+'</div>';
@@ -2656,7 +2685,7 @@ function renderExplore(){
   html+='<div class="vh"><div><h2>Explorar</h2><p>Ideias para 26/12 a 2/1, a partir do Posto 5</p></div><div class="acts">'+HIDE_BTN+'</div></div>';
   var news=PLACES.filter(function(p){ return p.nova; });
   html+='<div class="sect"><h3>Novas para esta semana</h3><span>'+news.length+' ideias</span></div><div class="car">'+news.map(function(p){ return cardHtml(p); }).join("")+'</div>';
-  html+='<div class="sect"><h3>Categorias</h3></div><div class="tiles">'+CHIPS.filter(function(c){ return ["cultura","gastro","doce","natureza","noite","lgbt","perto","insta"].indexOf(c.k)>=0; }).map(function(c){
+  html+='<div class="sect"><h3>Categorias</h3></div><div class="tiles">'+CHIPS.filter(function(c){ return ["cultura","gastro","doce","natureza","noite","lgbt","perto","r7","insta"].indexOf(c.k)>=0; }).map(function(c){
     var n=PLACES.filter(function(p){ return p.has && matchFilter(p,c.k); }).length;
     return '<button class="ct'+(c.rb?" rb":"")+'" data-cat="'+c.k+'" style="--c:'+(c.c||"#D63C7A")+'"><span>'+svg(c.ic,2)+'</span><b>'+esc(c.t)+'<small>'+n+' no mapa</small></b></button>'; }).join("")+'</div>';
   var near=sortList(PLACES.filter(function(p){ return matchFilter(p,"perto"); })).slice(0,10);
@@ -2720,6 +2749,7 @@ function openDetail(id){
   var links=p.links||{}, lk="";
   if(links.tickets) lk+='<a class="lk" href="'+esc(links.tickets)+'" target="_blank" rel="noopener">'+UI.link+'Ingressos</a>';
   if(links.site && links.site!==links.tickets) lk+='<a class="lk" href="'+esc(links.site)+'" target="_blank" rel="noopener">'+UI.link+'Site oficial</a>';
+  if(links.ta) lk+='<a class="lk" href="'+esc(links.ta)+'" target="_blank" rel="noopener">'+UI.link+'Tripadvisor</a>';
   if(links.insta) lk+='<a class="lk" href="'+esc(links.insta)+'" target="_blank" rel="noopener">'+UI.link+'Instagram</a>';
   lk+='<button class="lk" id="dtCopy">'+UI.copy+'Copiar endereço</button>';
   if(p.has) lk+='<button class="lk" id="dtCenter">'+UI.map+'Centralizar no mapa</button>';
@@ -2743,7 +2773,7 @@ function openDetail(id){
       '<p class="desc">'+esc(p.desc)+'</p>'+
       (p.dica?'<div class="tip"><b>Por que vale e como aproveitar</b>'+esc(p.dica)+'</div>':'')+
       '<div class="facts">'+factHtml(st==="rot"?"No seu roteiro":"Dia sugerido", whenTxt(p), true)+factHtml("Horário", p.horario, true)+factHtml("Preço", p.preco, false)+
-        factHtml("Distância do hotel", p.id==="hotel"?"":(d!=null?"≈ "+km(d)+" em linha reta":"Local a confirmar"), false)+factHtml("Endereço", p.end, true)+'</div>'+
+        factHtml("Nota no Tripadvisor", p.nota?p.nota.toFixed(1).replace(".",",")+" de 5, com "+p.notaN.toLocaleString("pt-BR")+" avaliações (consultada em dez/2026)":"", true)+factHtml("Distância do hotel", p.id==="hotel"?"":(d!=null?"≈ "+km(d)+" em linha reta":"Local a confirmar"), false)+factHtml("Endereço", p.end, true)+'</div>'+
       ((p.aprox||state.geo[p.id])?'<div class="note">'+UI.info+'<span>'+esc(state.geo[p.id]?"Posição ajustada pelo endereço (OpenStreetMap).":(p.aproxTxt||"Posição aproximada no mapa. O Google Maps usa o endereço completo."))+'</span></div>':'')+
       (p.insta?'<div class="note">'+UI.info+'<span>Indicado no <a href="'+REEL+'" target="_blank" rel="noopener">vídeo de @riodejaneirotrip</a> no Instagram.</span></div>':'')+
       (p.rep?'<div class="note">'+UI.info+'<span>'+esc(p.rep)+'</span></div>':'')+
