@@ -1920,6 +1920,9 @@ NEWS.forEach(function(n){ n.nova=true; PLACES.push(n); P[n.id]=n; });
   { id:"dumare", nome:"Dumare", cozinha:"Frutos do mar", area:"Copacabana", end:"Av. Atlântica, altura do nº 2204, Copacabana", lat:-22.9704, lng:-43.1805, aprox:true,
     desc:"Quiosque de frutos do mar com cardápio de Dudu Mesquita, na orla, com lounges externos em formato de barco.",
     dica:"Bom para um jantar leve olhando o mar.", horario:"A confirmar", preco:"Cerca de R$ 150 por pessoa, segundo a Time Out", status:"confirmar" },
+  { id:"canton", nome:"Canton", cozinha:"Peruana e chinesa (chifa)", area:"Copacabana · Posto 2", end:"Rua Rodolfo Dantas, 26, loja B, Copacabana", lat:-22.9664, lng:-43.1795, aprox:true,
+    desc:"Restaurante de cozinha chifa, a mistura de receitas peruanas e chinesas, ao lado do Copacabana Palace.",
+    dica:"No cardápio há chaufa (arroz frito), wontons e lomo saltado. Reserve antes: (21) 3594-0002.", horario:"Segunda a quinta, 12h às 16h e 18h às 23h; sexta, 12h às 17h e 18h à 0h; sábado, 12h às 18h e 19h à 0h; domingo, 12h às 22h (confirmar no fim de ano).", preco:"Pratos entre R$ 114 e R$ 190 no cardápio do Réveillon (confirmar o regular)", status:"confirmar", wiki:[["pt","Copacabana Palace"]] },
   { id:"xian", nome:"Xian Rio", cozinha:"Asiática, com vista", area:"Centro · Santos Dumont", end:"Av. Almirante Silvio de Noronha, 365, Bossa Nova Mall, cobertura, Centro", lat:-22.9125, lng:-43.1660, aprox:true,
     desc:"Restaurante asiático contemporâneo na cobertura do Bossa Nova Mall, ao lado do Aeroporto Santos Dumont, com vista para a Baía de Guanabara e o Pão de Açúcar.",
     dica:"Chegue no fim da tarde, ainda com luz, para aproveitar a vista. Reserve antes: (21) 2303-7080.", horario:"Segunda a quinta, 12h às 23h; sexta e sábado, 12h à 0h; domingo, 12h às 22h. Um guia indica fechamento às 21h (confirmar, também para o fim de ano).", preco:"A confirmar", status:"confirmar", wiki:[["pt","Aeroporto Santos Dumont"]], links:{ site:"https://www.xianrio.com.br/en/" } },
@@ -2258,6 +2261,20 @@ if((state.pv||0)<9){
     if(j<0) l[i]=Object.assign({}, l[i], { id:"xian" }); else { l[j].s=l[j].s||l[i].s; l.splice(i,1); } }); });
   state.pv=9; save();
 }
+/* v10: jantar no Canton na segunda, 28, antes do Quiosque Rainbow; nada sai do roteiro */
+(function(){
+  var K="2026-12-28", n=DEFAULT_PLAN[K].noite, i=n.findIndex(function(x){ return x[0]==="rainbow"; });
+  if(!n.some(function(x){ return x[0]==="canton"; })) n.splice(i<0?n.length:i, 0, ["canton",1]);
+  DAYS.forEach(function(d){ if(d.k===K) d.nota=d.nota.replace("À noite, volta para o hotel e programa leve em Copacabana, perto de casa.","À noite, volta para o hotel, jantar no Canton e Quiosque Rainbow, que ficam perto um do outro em Copacabana. Reserve o Canton antes."); });
+  if((state.pv||0)<10){
+    var l=state.plan[K] && state.plan[K].noite;
+    if(l){
+      var c=l.find(function(x){ return x.id==="canton"; }), j=l.findIndex(function(x){ return x.id==="rainbow"; });
+      if(c) c.s=true; else l.splice(j<0?l.length:j, 0, { id:"canton", s:true });
+    }
+    state.pv=10; save();
+  }
+})();
 if(!state.rev) state.rev=1; /* versão 1 do roteiro.json é igual ao roteiro embutido acima */
 
 /* ---------- Marcadores ---------- */
@@ -2464,6 +2481,7 @@ var FOTOS={
   "bacio-di-latte":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Bacio_di_Latte_gelato_kiosk_on_a_Piaggio_Ape_in_a_shopping_mall%2C_S%C3%A3o_Paulo.jpg/960px-Bacio_di_Latte_gelato_kiosk_on_a_Piaggio_Ape_in_a_shopping_mall%2C_S%C3%A3o_Paulo.jpg","autor":"Wilfredo Rodríguez","lic":"CC0","leg":"Outra unidade da rede, em São Paulo","page":"https://commons.wikimedia.org/wiki/File:Bacio_di_Latte_gelato_kiosk_on_a_Piaggio_Ape_in_a_shopping_mall%2C_S%C3%A3o_Paulo.jpg"},
   "calebito":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Ice_cream_in_cones.jpg/960px-Ice_cream_in_cones.jpg","autor":"AlphaLemur","lic":"CC BY-SA 4.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Ice_cream_in_cones.jpg"},
   "piemonte-leblon":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Rua_no_Leblon_em_2021.jpg/960px-Rua_no_Leblon_em_2021.jpg","autor":"Boaventuravinicius","lic":"CC BY-SA 4.0","leg":"Rua no Leblon","page":"https://commons.wikimedia.org/wiki/File:Rua_no_Leblon_em_2021.jpg"},
+  "canton":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Copacabana_Palace_in_2025.jpg/960px-Copacabana_Palace_in_2025.jpg","autor":"Vitorperrut555","lic":"CC0","leg":"Copacabana Palace","page":"https://commons.wikimedia.org/wiki/File:Copacabana_Palace_in_2025.jpg"},
   "momo-copa":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Copacabana_Palace_in_2025.jpg/960px-Copacabana_Palace_in_2025.jpg","autor":"Vitorperrut555","lic":"CC0","leg":"Copacabana Palace","page":"https://commons.wikimedia.org/wiki/File:Copacabana_Palace_in_2025.jpg"},
   "palco-rio":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Rio_New_Year_Fireworks.jpg/960px-Rio_New_Year_Fireworks.jpg","autor":"Porto Bay Hotels & Resorts","lic":"CC BY 2.0","leg":"Virada em Copacabana, em outro ano","page":"https://commons.wikimedia.org/wiki/File:Rio_New_Year_Fireworks.jpg"},
   "restaurante*":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Moqueca_de_camar%C3%A3o.jpeg/960px-Moqueca_de_camar%C3%A3o.jpeg","autor":"Valugi","lic":"CC BY-SA 3.0","leg":"Moqueca de camarão","page":"https://commons.wikimedia.org/wiki/File:Moqueca_de_camar%C3%A3o.jpeg"}

@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-26T16:35:00-03:00",
+  "atualizado": "2026-12-26T16:40:00-03:00",
   "sobre": "Roteiro publicado de Rio sem perrengue. O site e o widget leem este arquivo. Em cada período, os itens com escolhido=true formam o roteiro; os demais são alternativas.",
   "viagem": {
     "titulo": "Rio sem perrengue · Réveillon 2026/27",
@@ -161,7 +161,7 @@
       "dia": "28",
       "titulo": "Segunda, 28 de dezembro",
       "tema": "Zona Portuária e noite em Copacabana",
-      "nota": "Segunda é o melhor dia para o Museu do Amanhã (pago e mais vazio). O AquaRio fica a cerca de 15 minutos a pé, pela Orla Conde. O Forte de Copacabana fecha às segundas. À noite, volta para o hotel e programa leve em Copacabana, perto de casa.",
+      "nota": "Segunda é o melhor dia para o Museu do Amanhã (pago e mais vazio). O AquaRio fica a cerca de 15 minutos a pé, pela Orla Conde. O Forte de Copacabana fecha às segundas. À noite, volta para o hotel, jantar no Canton e Quiosque Rainbow, que ficam perto um do outro em Copacabana. Reserve o Canton antes.",
       "periodos": {
         "manha": [
           {
@@ -202,6 +202,12 @@
             "id": "hotel",
             "nome": "ibis Copacabana Posto 5",
             "area": "Copacabana · Posto 5",
+            "escolhido": true
+          },
+          {
+            "id": "canton",
+            "nome": "Canton",
+            "area": "Copacabana · Posto 2",
             "escolhido": true
           },
           {
@@ -854,6 +860,21 @@
       "preco": "Já reservado",
       "descricao": "Sua base. A estação de metrô Cantagalo fica ao lado e a praia a poucos minutos a pé.",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=ibis%20Copacabana%20Posto%205%2C%20Rua%20Xavier%20da%20Silveira%2C%2082%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "canton": {
+      "nome": "Canton",
+      "categoria": "restaurante",
+      "categoria_nome": "Gastronomia",
+      "area": "Copacabana · Posto 2",
+      "endereco": "Rua Rodolfo Dantas, 26, loja B, Copacabana",
+      "lat": -22.9664,
+      "lng": -43.1795,
+      "aproximado": true,
+      "cozinha": "Peruana e chinesa (chifa)",
+      "horario": "Segunda a quinta, 12h às 16h e 18h às 23h; sexta, 12h às 17h e 18h à 0h; sábado, 12h às 18h e 19h à 0h; domingo, 12h às 22h (confirmar no fim de ano).",
+      "preco": "Pratos entre R$ 114 e R$ 190 no cardápio do Réveillon (confirmar o regular)",
+      "descricao": "Restaurante de cozinha chifa, a mistura de receitas peruanas e chinesas, ao lado do Copacabana Palace.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Canton%20Peruvian%20%26%20Chinese%20Food%2C%20Rua%20Rodolfo%20Dantas%2C%2026%2C%20loja%20B%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
     },
     "rainbow": {
       "nome": "Quiosque Rainbow",
