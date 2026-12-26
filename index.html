@@ -1585,11 +1585,6 @@ var PLACES = [
     desc:"Clube de festas pop e drag no começo de Copacabana.",
     horario:"Todos os dias, 23h às 5h, segundo guia LGBT (confirmar).",
     preco:"A confirmar", custo:null, status:"confirmar" },
-  { id:"galeria-cafe", cat:"lgbt", nome:"Galeria Café", area:"Ipanema",
-    end:"Rua Teixeira de Melo, 31, Ipanema", lat:-22.98500, lng:-43.19890, aprox:true,
-    desc:"Clube LGBT tradicional de Ipanema, com cerca de 20 anos de história: pop, house e drag, público bem diverso.",
-    horario:"Quinta a sábado, 23h às 4h (confirmar abertura em 1º/01).",
-    preco:"A confirmar", custo:null, status:"confirmar" },
   { id:"turma-ok", cat:"lgbt", nome:"Turma OK", area:"Centro · Lapa",
     end:"Rua dos Inválidos, 39, Centro", lat:-22.91150, lng:-43.18560, aprox:true,
     desc:"Cabaré LGBT+ histórico do Rio, com shows de drag. Um programa bem carioca e fora do circuito turístico.",
@@ -1786,7 +1781,7 @@ var DEFAULT_PLAN = {
   "2026-12-29": { manha:[["jardim-botanico",1],["forte-leme",0],["mar",0]], tarde:[["mam",1],["mar",0]], noite:[["isabel-lounge",1],["bip-bip",0],["oculto",0]] },
   "2026-12-30": { manha:[["cafe-ao-leu",1],["praia-posto5",0]], tarde:[["real-gabinete",1],["colombo-centro",1],["ccbb",0],["casa-cave",0],["paco-imperial",0],["museu-nacional",0]], noite:[["deck-pestana",1],["zaza",0],["guapo",0],["ravetheworld",0]] },
   "2026-12-31": { manha:[["praia-posto5",1],["cafe-ao-leu",0]], tarde:[["baalbeck",1],["hotel",1]], noite:[["reveillon-pink",1],["reveillon-posto5",0],["reveillon-cheers",0],["reveillon-blk",0],["white-rooftop",0]] },
-  "2027-01-01": { manha:[["hotel",1],["cafe-ao-leu",0]], tarde:[["praia-farme",1],["praia-posto5",0]], noite:[["galeria-cafe",1],["festa-raro",0],["welcome-rio",0],["tau-bar",0]] },
+  "2027-01-01": { manha:[["hotel",1],["cafe-ao-leu",0]], tarde:[["praia-farme",1],["praia-posto5",0]], noite:[["festa-raro",0],["welcome-rio",0],["tau-bar",0]] },
   "2027-01-02": { manha:[["hotel",1],["aeroporto",1]], tarde:[], noite:[] }
 };
 
@@ -2231,6 +2226,11 @@ if((state.pv||0)<6){ state.pv=6; try{ localStorage.setItem(KEY, JSON.stringify(s
     state.pv=7; save();
   }
 })();
+/* v8: a Galeria Café encerrou as atividades em 2026 e sai do app; o resto do roteiro salvo no celular não muda */
+if((state.pv||0)<8){
+  DAYS.forEach(function(d){ var p=state.plan[d.k]; if(p) PERIODS.forEach(function(per){ if(p[per.k]) p[per.k]=p[per.k].filter(function(x){ return x.id!=="galeria-cafe"; }); }); });
+  state.pv=8; save();
+}
 if(!state.rev) state.rev=1; /* versão 1 do roteiro.json é igual ao roteiro embutido acima */
 
 /* ---------- Marcadores ---------- */
@@ -2400,7 +2400,6 @@ var FOTOS={
   "maxims":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Copacabana_06_2016_2216.jpg/960px-Copacabana_06_2016_2216.jpg","autor":"Mario Roberto Durán Ortiz","lic":"CC BY-SA 4.0","leg":"Orla de Copacabana","page":"https://commons.wikimedia.org/wiki/File:Copacabana_06_2016_2216.jpg"},
   "rainbow":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Rainbow_flag_breeze.jpg/960px-Rainbow_flag_breeze.jpg","autor":"Benson Kua","lic":"CC BY-SA 2.0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Rainbow_flag_breeze.jpg"},
   "black-cat":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Avenida_Princesa_Isabel.jpg/960px-Avenida_Princesa_Isabel.jpg","autor":"LD17","lic":"CC BY-SA 3.0","leg":"Avenida Princesa Isabel, em Copacabana","page":"https://commons.wikimedia.org/wiki/File:Avenida_Princesa_Isabel.jpg"},
-  "galeria-cafe":{"k":"R","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Pra%C3%A7a_General_Os%C3%B3rio_%282023-08-19%29.jpg/960px-Pra%C3%A7a_General_Os%C3%B3rio_%282023-08-19%29.jpg","autor":"Avelludo","lic":"CC BY-SA 4.0","leg":"Praça General Osório, em Ipanema","page":"https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_General_Os%C3%B3rio_%282023-08-19%29.jpg"},
   "turma-ok":{"k":"L","src":"https://upload.wikimedia.org/wikipedia/commons/2/2d/Fl%C3%A2mula_do_clube_Turma_OK.jpg","autor":"Guilherme Altmayer","lic":"CC BY-SA 4.0","leg":"Flâmula do clube","page":"https://commons.wikimedia.org/wiki/File:Fl%C3%A2mula_do_clube_Turma_OK.jpg"},
   "angu-do-gomes":{"k":"L","src":"https://upload.wikimedia.org/wikipedia/commons/f/f7/Angu_do_Gomes.jpg","autor":"Alexandre Macieira","lic":"CC BY 3.0 BR","leg":"","page":"https://commons.wikimedia.org/wiki/File:Angu_do_Gomes.jpg"},
   "coffee-five":{"k":"I","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Close-up_of_espresso_machine_with_two_brown_coffee_cups.jpg/960px-Close-up_of_espresso_machine_with_two_brown_coffee_cups.jpg","autor":"Chevanon Photography","lic":"CC0","leg":"","page":"https://commons.wikimedia.org/wiki/File:Close-up_of_espresso_machine_with_two_brown_coffee_cups.jpg"},

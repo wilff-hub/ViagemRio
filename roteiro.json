@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-24T21:45:00-03:00",
+  "atualizado": "2026-12-26T01:40:00-03:00",
   "sobre": "Roteiro publicado de Rio sem perrengue. O site e o widget leem este arquivo. Em cada período, os itens com escolhido=true formam o roteiro; os demais são alternativas.",
   "viagem": {
     "titulo": "Rio sem perrengue · Réveillon 2026/27",
@@ -502,12 +502,6 @@
           }
         ],
         "noite": [
-          {
-            "id": "galeria-cafe",
-            "nome": "Galeria Café",
-            "area": "Ipanema",
-            "escolhido": true
-          },
           {
             "id": "festa-raro",
             "nome": "Festa Raro",
@@ -1138,21 +1132,6 @@
       "preco": "Pré-venda de R$ 690 (esgotável); valor cheio divulgado de R$ 1.090",
       "descricao": "Festa intimista e all inclusive numa casa em Santa Teresa, com endereço revelado só para quem compra.",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=White%20Rooftop%20R%C3%A9veillon%20%C2%B7%20Santa%20Teresa%2C%20Local%20secreto%20em%20Santa%20Teresa%20(revelado%20aos%20compradores)%2C%20Rio%20de%20Janeiro"
-    },
-    "galeria-cafe": {
-      "nome": "Galeria Café",
-      "categoria": "lgbt",
-      "categoria_nome": "Experiência LGBT",
-      "area": "Ipanema",
-      "endereco": "Rua Teixeira de Melo, 31, Ipanema",
-      "lat": -22.985,
-      "lng": -43.1989,
-      "aproximado": true,
-      "horario": "Quinta a sábado, 23h às 4h (confirmar abertura em 1º/01).",
-      "preco": "A confirmar",
-      "descricao": "Clube LGBT tradicional de Ipanema, com cerca de 20 anos de história: pop, house e drag, público bem diverso.",
-      "lgbt": true,
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=Galeria%20Caf%C3%A9%2C%20Rua%20Teixeira%20de%20Melo%2C%2031%2C%20Ipanema%2C%20Rio%20de%20Janeiro"
     },
     "festa-raro": {
       "nome": "Festa Raro",
