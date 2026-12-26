@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-26T01:40:00-03:00",
+  "atualizado": "2026-12-26T16:35:00-03:00",
   "sobre": "Roteiro publicado de Rio sem perrengue. O site e o widget leem este arquivo. Em cada período, os itens com escolhido=true formam o roteiro; os demais são alternativas.",
   "viagem": {
     "titulo": "Rio sem perrengue · Réveillon 2026/27",
@@ -91,7 +91,7 @@
       "dia": "27",
       "titulo": "Domingo, 27 de dezembro",
       "tema": "Baía de Guanabara e jantar com vista",
-      "nota": "À tarde, só a Ilha Fiscal (passeios de quinta a domingo, confirmar horário). Saia do Centro a tempo de chegar ao Páreo por volta das 17h30, para o pôr do sol. O Paço Imperial fica como opção, e o Museu do Amanhã, que é gratuito e costuma lotar aos domingos, ficou para segunda.",
+      "nota": "À tarde, só a Ilha Fiscal (passeios de quinta a domingo, confirmar horário). Depois, jantar no Xian, na cobertura do Bossa Nova Mall, também no Centro, com vista para a Baía de Guanabara. Reserve antes. O Paço Imperial fica como opção, e o Museu do Amanhã, que é gratuito e costuma lotar aos domingos, ficou para segunda.",
       "periodos": {
         "manha": [
           {
@@ -135,9 +135,9 @@
         ],
         "noite": [
           {
-            "id": "pareo",
-            "nome": "Páreo Restaurante",
-            "area": "Gávea · Jockey Club",
+            "id": "xian",
+            "nome": "Xian Rio",
+            "area": "Centro · Santos Dumont",
             "escolhido": true
           },
           {
@@ -746,19 +746,20 @@
       "descricao": "Calçadão à beira da baía entre a Praça Mauá e a Praça XV, com grandes murais de arte urbana, como o Etnias, de Eduardo Kobra. Excelente para fotografar.",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Orla%20Conde%20e%20Boulevard%20Ol%C3%ADmpico%2C%20Orla%20Prefeito%20Luiz%20Paulo%20Conde%2C%20Sa%C3%BAde%2C%20Rio%20de%20Janeiro"
     },
-    "pareo": {
-      "nome": "Páreo Restaurante",
+    "xian": {
+      "nome": "Xian Rio",
       "categoria": "restaurante",
       "categoria_nome": "Gastronomia",
-      "area": "Gávea · Jockey Club",
-      "endereco": "Rua Mário Ribeiro, 410, Jockey Club Brasileiro, Gávea",
-      "lat": -22.975275,
-      "lng": -43.2198104,
-      "cozinha": "Brasileira, com vista",
-      "horario": "Terça a sexta, 18h à 0h; sábado, 12h à 1h; domingo, 12h às 23h. Fecha às segundas (confirmar no fim de ano).",
+      "area": "Centro · Santos Dumont",
+      "endereco": "Av. Almirante Silvio de Noronha, 365, Bossa Nova Mall, cobertura, Centro",
+      "lat": -22.9125,
+      "lng": -43.166,
+      "aproximado": true,
+      "cozinha": "Asiática, com vista",
+      "horario": "Segunda a quinta, 12h às 23h; sexta e sábado, 12h à 0h; domingo, 12h às 22h. Um guia indica fechamento às 21h (confirmar, também para o fim de ano).",
       "preco": "A confirmar",
-      "descricao": "Restaurante dentro do Jockey Club, aberto a não sócios, com varanda e vista para a pista e a Pedra da Gávea. A varanda de trás olha para o Cristo Redentor.",
-      "google_maps": "https://www.google.com/maps/search/?api=1&query=P%C3%A1reo%20Restaurante%2C%20Rua%20M%C3%A1rio%20Ribeiro%2C%20410%2C%20Jockey%20Club%20Brasileiro%2C%20G%C3%A1vea%2C%20Rio%20de%20Janeiro"
+      "descricao": "Restaurante asiático contemporâneo na cobertura do Bossa Nova Mall, ao lado do Aeroporto Santos Dumont, com vista para a Baía de Guanabara e o Pão de Açúcar.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Xian%20Rio%2C%20Av.%20Almirante%20Silvio%20de%20Noronha%2C%20365%2C%20Bossa%20Nova%20Mall%2C%20cobertura%2C%20Centro%2C%20Rio%20de%20Janeiro"
     },
     "black-pre": {
       "nome": "Festa Black Pré-NYE (open air)",
