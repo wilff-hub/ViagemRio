@@ -1844,7 +1844,7 @@ var NEWS = [
     desc:"Zeca Pagodinho, Alcione e Jorge Aragão em show gratuito no Palco Rio, justamente no dia da sua chegada.",
     dica:"Vai encher. Curta de longe, pela beira da praia, e volte a pé pela orla até o Posto 5.",
     horario:"Sábado, 26/12, à noite (horário a confirmar).", preco:"Gratuito", custo:0, status:"confirmar",
-    wiki:[["pt","Copacabana Palace"]], sug:{ d:"2026-12-26", p:"noite" }, tags:["noite","cultura"] },
+    wiki:[["pt","Copacabana Palace"]], tags:["noite","cultura"] },
   { id:"arvore", cat:"festa", ic:"festa", nome:"Árvore do Rio, 30 anos", area:"Lagoa",
     end:"Lagoa Rodrigo de Freitas (programação no Espaço Lagoon)", lat:-22.971117, lng:-43.211718, aprox:true, noGeo:true,
     aproxTxt:"O ponto marca o centro da Lagoa. A árvore fica na água e pode ser vista de vários pontos da orla; a posição exata não foi confirmada.",
@@ -2049,6 +2049,12 @@ var REEL="https://www.instagram.com/reel/DgKRFRwtWmn/";
 ].forEach(function(r){ r.r7=2; r.rest=true; r.ilu=!!r.wiki; PLACES.push(r); P[r.id]=r; });
 ["nooma","copa-colonial","skylab","piemonte-atlantica","caza-alimo","vizta","cafe-ao-leu","bip-bip","arataca","wave","emiliano"].forEach(function(id){ if(P[id]) P[id].r7=1; });
 P["mane-copa"].casual=true;
+
+/* passos da viagem de ida: aparecem só no roteiro, sem mapa nem detalhes */
+[
+  { id:"congonhas", passo:true, cat:"hotel", ic:"aviao", nome:"Aeroporto de Congonhas", area:"São Paulo", end:"São Paulo", lat:null, lng:null, desc:"Chegada ao aeroporto e almoço na sala VIP.", wiki:[["pt","Aeroporto de São Paulo/Congonhas"],["pt","Aeroporto de Congonhas"]] },
+  { id:"voo-ida", passo:true, cat:"hotel", ic:"aviao", nome:"Voo para o Rio", area:"Saída de Congonhas", end:"São Paulo", lat:null, lng:null, desc:"Voo de São Paulo para o Rio de Janeiro.", fotoDe:"maxims" }
+].forEach(function(r){ PLACES.push(r); P[r.id]=r; });
 
 /* ---------- Categorias para filtros e ícones ---------- */
 var GROUPS = {
@@ -2349,6 +2355,18 @@ if((state.pv||0)<9){
     state.pv=10; save();
   }
 })();
+/* v11: sábado, 26, passa a ser o registro do que aconteceu, com horários; os outros dias não mudam */
+var HORAS={ "2026-12-26":{
+  tarde:{ congonhas:["12h30","Chegada e almoço na sala VIP"], "voo-ida":["15h",""], hotel:["17h","Chegada ao hotel, por volta das 17h"] },
+  noite:{ "guacamole-copa":["20h","Jantar"], "piemonte-atlantica":["21h","Sorvete"], "praia-posto5":["","Depois do sorvete","Caminhada na orla"], hotel:["22h","Retorno ao hotel"] } } };
+(function(){
+  var K="2026-12-26", D=DEFAULT_PLAN[K]={ manha:[], tarde:[["congonhas",1],["voo-ida",1],["hotel",1]], noite:[["guacamole-copa",1],["piemonte-atlantica",1],["praia-posto5",1],["hotel",1]] };
+  DAYS.forEach(function(d){ if(d.k===K){ d.tema="Chegada ao Rio"; d.nota="Almoço na sala VIP de Congonhas, voo às 15h e primeira noite perto do hotel, com jantar, sorvete e caminhada na orla."; } });
+  if((state.pv||0)<11){
+    PERIODS.forEach(function(per){ state.plan[K][per.k]=D[per.k].map(function(x){ return { id:x[0], s:!!x[1] }; }); });
+    state.pv=11; save();
+  }
+})();
 if(!state.rev) state.rev=1; /* versão 1 do roteiro.json é igual ao roteiro embutido acima */
 
 /* ---------- Marcadores ---------- */
@@ -2389,7 +2407,7 @@ var CHIPS=[
 ];
 var NEAR_M=1500;
 function matchFilter(p,f){
-  if(p.id==="aeroporto") return false;
+  if(p.id==="aeroporto" || p.passo) return false;
   switch(f){
     case "all": return true;
     case "rot": return p.id==="hotel" || inPlan(p.id);
@@ -2695,7 +2713,7 @@ function renderExplore(){
   html+='<div class="sect"><h3>Por região</h3></div><div class="regs">'+REG_ORDER.filter(function(r){ return counts[r]; }).map(function(r){ var c=REG_COL[r]; return '<button class="rg" data-reg="'+r+'" style="--c1:'+c[0]+';--c2:'+c[1]+'"><small>'+counts[r]+(counts[r]===1?" lugar":" lugares")+'</small><b>'+esc(REG[r].nome)+'</b></button>'; }).join("")+'</div>';
   var lg=sortList(PLACES.filter(function(p){ return matchFilter(p,"lgbt"); }));
   html+='<div class="sect"><h3>Noite e experiências LGBT</h3><span>'+lg.length+'</span></div><div class="car">'+lg.map(function(p){ return cardHtml(p); }).join("")+'</div>';
-  var all=sortList(PLACES.filter(function(p){ return p.id!=="aeroporto"; }));
+  var all=sortList(PLACES.filter(function(p){ return p.id!=="aeroporto" && !p.passo; }));
   html+='<div class="sect"><h3>Todos os lugares</h3><span>'+all.length+'</span></div><div class="lst">'+all.map(function(p){ return cardHtml(p); }).join("")+'</div>';
   html+='<p class="foot">Informações conferidas até 26/12/2026. Horários de feriado podem mudar: confirme antes de sair.</p>';
   vEx.innerHTML=html; hydrate(vEx);
@@ -2970,14 +2988,16 @@ function renderPlan(){
       html+='<div class="tl">';
       sel.forEach(function(x){ var p=P[x.id], c=C(p), leg;
         if(p.id==="hotel") leg=(n>0?"Retorno ao hotel":(dayK==="2027-01-02"?"No hotel":"Descanso no hotel")); else if(c){ n++; leg="≈ "+km(hav(C(prev),c))+(prev.id==="hotel"?" do hotel":" do anterior"); } else leg="Local a confirmar";
-        var pin=c && p.id!=="hotel";
-        html+='<div class="it'+(pin?"":" nopin")+(focusId===p.id?" sel":"")+'" data-n="'+(pin?n:"")+'" data-focus="'+p.id+'" role="button" tabindex="0">'+phHtml(p)+'<span class="tx"><h4>'+esc(p.nome)+'</h4><span class="meta">'+esc(p.area)+'</span><span class="leg">'+esc(leg)+'</span></span><button class="go" data-open="'+p.id+'" aria-label="Detalhes">'+UI.chev+'</button></div>';
+        var pin=c && p.id!=="hotel", hr=((HORAS[dayK]||{})[per.k]||{})[p.id];
+        if(hr && (p.passo || p.id==="hotel")) leg=hr[1];
+        var tit=hr?(hr[0]?hr[0]+" · ":"")+(hr[2]||p.nome):p.nome, sub=(hr && hr[1] && leg!==hr[1]?hr[1]+" · ":"")+p.area;
+        html+='<div class="it'+(pin?"":" nopin")+(focusId===p.id?" sel":"")+'" data-n="'+(pin?n:"")+'"'+(p.passo?'':' data-focus="'+p.id+'" role="button" tabindex="0"')+'>'+phHtml(p)+'<span class="tx"><h4>'+esc(tit)+'</h4><span class="meta">'+esc(sub)+'</span>'+(leg?'<span class="leg">'+esc(leg)+'</span>':'')+'</span>'+(p.passo?'':'<button class="go" data-open="'+p.id+'" aria-label="Detalhes">'+UI.chev+'</button>')+'</div>';
         if(c) prev=p;
       });
       html+='</div>';
     }
     if(opt.length) html+='<details class="alt"><summary>'+opt.length+(opt.length===1?" alternativa":" alternativas")+' para a '+perName(per.k)+'</summary>'+opt.map(function(x){ var p=P[x.id]; return '<div class="arow" data-open="'+p.id+'" role="button">'+phHtml(p)+'<span class="tx"><h4>'+esc(p.nome)+'</h4><span class="meta">'+esc(p.area)+' · '+esc(distTxt(p))+'</span></span><span class="pick" data-choose="'+per.k+'|'+p.id+'">Escolher</span></div>'; }).join("")+'</details>';
-    if(dayK!=="2027-01-02" && per.k!=="manha"){ var ch=sel.filter(function(x){ return P[x.id].rest; })[0];
+    if(dayK!=="2027-01-02" && !HORAS[dayK] && per.k!=="manha"){ var ch=sel.filter(function(x){ return P[x.id].rest; })[0];
       html+='<button class="rpick" data-rpick="'+per.k+'">'+svg("gastro",1.9)+'<span>'+(ch?"Trocar restaurante do "+(per.k==="tarde"?"almoço":"jantar"):"Escolher restaurante para o "+(per.k==="tarde"?"almoço":"jantar"))+'</span>'+UI.chev+'</button>'; }
     html+='</div>';
   });

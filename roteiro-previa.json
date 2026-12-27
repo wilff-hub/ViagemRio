@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-26T16:40:00-03:00",
+  "atualizado": "2026-12-26T23:55:00-03:00",
   "sobre": "Roteiro publicado de Rio sem perrengue. O site e o widget leem este arquivo. Em cada período, os itens com escolhido=true formam o roteiro; os demais são alternativas.",
   "viagem": {
     "titulo": "Rio sem perrengue · Réveillon 2026/27",
@@ -27,60 +27,66 @@
       "semana": "Sáb",
       "dia": "26",
       "titulo": "Sábado, 26 de dezembro",
-      "tema": "Chegada sem pressa",
-      "nota": "Dia de chegada: só tarde e noite, tudo a pé ou a poucos minutos do Posto 5.",
+      "tema": "Chegada ao Rio",
+      "nota": "Almoço na sala VIP de Congonhas, voo às 15h e primeira noite perto do hotel, com jantar, sorvete e caminhada na orla.",
       "periodos": {
         "manha": [],
         "tarde": [
           {
-            "id": "forte-copacabana",
-            "nome": "Forte de Copacabana",
-            "area": "Copacabana · Posto 6",
-            "escolhido": true
+            "id": "congonhas",
+            "nome": "Aeroporto de Congonhas",
+            "area": "São Paulo",
+            "escolhido": true,
+            "hora": "12h30",
+            "descricao": "Chegada e almoço na sala VIP"
           },
           {
-            "id": "colombo-forte",
-            "nome": "Confeitaria Colombo do Forte",
-            "area": "Copacabana · Posto 6",
-            "escolhido": false
+            "id": "voo-ida",
+            "nome": "Voo para o Rio",
+            "area": "Saída de Congonhas",
+            "escolhido": true,
+            "hora": "15h"
+          },
+          {
+            "id": "hotel",
+            "nome": "ibis Copacabana Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": true,
+            "hora": "17h",
+            "descricao": "Chegada ao hotel, por volta das 17h"
+          }
+        ],
+        "noite": [
+          {
+            "id": "guacamole-copa",
+            "nome": "Guacamole Taqueria",
+            "area": "Copacabana",
+            "escolhido": true,
+            "hora": "20h",
+            "descricao": "Jantar"
+          },
+          {
+            "id": "piemonte-atlantica",
+            "nome": "Gelateria Piemonte · Av. Atlântica",
+            "area": "Copacabana · orla",
+            "escolhido": true,
+            "hora": "21h",
+            "descricao": "Sorvete"
           },
           {
             "id": "praia-posto5",
             "nome": "Areia do Posto 5",
             "area": "Copacabana · Posto 5",
-            "escolhido": false
-          }
-        ],
-        "noite": [
-          {
-            "id": "basha",
-            "nome": "Basha",
-            "area": "Copacabana · Lido",
-            "escolhido": true
+            "escolhido": true,
+            "descricao": "Caminhada na orla, depois do sorvete"
           },
           {
-            "id": "la-cueva",
-            "nome": "Boate La Cueva",
+            "id": "hotel",
+            "nome": "ibis Copacabana Posto 5",
             "area": "Copacabana · Posto 5",
-            "escolhido": true
-          },
-          {
-            "id": "arataca",
-            "nome": "Arataca",
-            "area": "Copacabana",
-            "escolhido": false
-          },
-          {
-            "id": "pink-flamingo",
-            "nome": "Pink Flamingo",
-            "area": "Copacabana · Posto 6",
-            "escolhido": false
-          },
-          {
-            "id": "xlsior",
-            "nome": "Festa Black apresenta XLSIOR Mykonos",
-            "area": "Centro · Praça Mauá",
-            "escolhido": false
+            "escolhido": true,
+            "hora": "22h",
+            "descricao": "Retorno ao hotel"
           }
         ]
       }
@@ -1206,6 +1212,50 @@
       "preco": "Táxi ou aplicativo (valor a confirmar)",
       "descricao": "O Galeão fica a cerca de 24 km do hotel e o Santos Dumont a cerca de 8 km. Em dia de volta de feriado, saia com bastante folga.",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Sa%C3%ADda%20para%20o%20aeroporto%2C%20Aeroporto%20a%20confirmar%2C%20Rio%20de%20Janeiro"
+    },
+    "congonhas": {
+      "nome": "Aeroporto de Congonhas",
+      "categoria": "hotel",
+      "categoria_nome": "Viagem",
+      "area": "São Paulo",
+      "endereco": "São Paulo",
+      "descricao": "Chegada ao aeroporto e almoço na sala VIP.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Aeroporto%20de%20Congonhas%2C%20S%C3%A3o%20Paulo"
+    },
+    "voo-ida": {
+      "nome": "Voo para o Rio",
+      "categoria": "hotel",
+      "categoria_nome": "Viagem",
+      "area": "Saída de Congonhas",
+      "endereco": "São Paulo",
+      "descricao": "Voo de São Paulo para o Rio de Janeiro."
+    },
+    "guacamole-copa": {
+      "nome": "Guacamole Taqueria",
+      "categoria": "restaurante",
+      "categoria_nome": "Gastronomia",
+      "area": "Copacabana",
+      "endereco": "Rua Bolívar, 45, loja B, Copacabana",
+      "lat": -22.97602,
+      "lng": -43.189634,
+      "cozinha": "Mexicana",
+      "horario": "Todos os dias, 12h à 0h (confirmar no fim de ano).",
+      "preco": "Intermediário, segundo o Tripadvisor",
+      "descricao": "Taqueria aberta do almoço até a meia-noite.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Guacamole%20Taqueria%2C%20Rua%20Bol%C3%ADvar%2C%2045%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "piemonte-atlantica": {
+      "nome": "Gelateria Piemonte · Av. Atlântica",
+      "categoria": "cafe",
+      "categoria_nome": "Cafés e sorvetes",
+      "area": "Copacabana · orla",
+      "endereco": "Av. Atlântica, 3056, loja B, Copacabana",
+      "lat": -22.9758,
+      "lng": -43.1883,
+      "cozinha": "Sorvete e gelato",
+      "horario": "Diariamente, 8h à 0h (confirmar no fim de ano).",
+      "descricao": "Gelateria de frente para a praia, a mais perto do hotel nesta seleção. Também serve café.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Gelateria%20Piemonte%2C%20Av.%20Atl%C3%A2ntica%2C%203056%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
     }
   }
 }
