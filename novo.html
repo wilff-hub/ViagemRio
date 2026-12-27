@@ -849,7 +849,7 @@ a{color:inherit;text-decoration:none}
     <button id="zOut" aria-label="Afastar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
   </div>
   <div class="grp glass">
-    <button id="locBtn" aria-label="Minha localização"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5 3.8 10.4c-.8.3-.7 1.5.1 1.7l6.8 1.3 1.3 6.8c.2.8 1.4.9 1.7.1L20.5 3.5z"/></svg></button>
+    <button id="locBtn" aria-label="Minha localização e direção"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5 3.8 10.4c-.8.3-.7 1.5.1 1.7l6.8 1.3 1.3 6.8c.2.8 1.4.9 1.7.1L20.5 3.5z"/></svg></button>
     <button id="layerBtn" aria-label="Alternar mapa e satélite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></button>
     <button id="fitBtn" aria-label="Ver tudo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
     <button id="hotelBtn" aria-label="Ir para o hotel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V8M3 14h18v6M21 14v-2a3 3 0 0 0-3-3h-7v5M7 12.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z"/></svg></button>
@@ -1267,6 +1267,12 @@ a{color:inherit;text-decoration:none}
 .ctrls .grp{border-radius:999px}
 .ctrls button{color:var(--ocean)}
 .ctrls .grp button+button{border-top:0}
+.ctrls button.lig{color:#2E7CF6}
+.euw{pointer-events:none!important}
+.eu{position:relative;width:120px;height:120px}
+.eu i{position:absolute;z-index:1;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#2E7CF6;border:3px solid #fff;box-shadow:0 1px 6px rgba(11,37,69,.45);box-sizing:border-box}
+.eu-cone{position:absolute;inset:0;width:120px;height:120px;opacity:0;transition:opacity .3s,transform .12s linear}
+.eu-cone.on{opacity:1}
 .ctrls button.on,[data-theme=night] .ctrls button.on{background:var(--fill);color:var(--onfill);border-radius:999px}
 .mbtn{height:44px;border-radius:999px;padding:0 16px 0 9px}
 .mbtn b{width:26px;height:26px;border-radius:50%}
@@ -3144,16 +3150,71 @@ $("#fitBtn").onclick=function(){ if(tab==="plan") fitDay(); else if(tab==="saved
 $("#hotelBtn").onclick=function(){ select("hotel",{ from:"ctrl" }); };
 $("#layerBtn").onclick=toggleSat;
 $("#offline").onclick=function(){ this.classList.remove("on"); };
-var locLayer=null;
+/* minha posição: ponto que acompanha a pessoa e cone que gira conforme a direção do iPhone.
+   A bússola do iOS informa o norte magnético; no Rio ele fica 23° a oeste do norte do mapa (modelo WMM2025). */
+var DECL=-23, loc={ on:false, segue:false, watch:null, pos:null, mk:null, circ:null, rumo:null, ang:0, busTem:false };
+var LOC_HTML='<div class="eu"><svg class="eu-cone" fill="none" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="euG" gradientUnits="userSpaceOnUse" cx="60" cy="60" r="56"><stop offset="0" stop-color="#2E7CF6" stop-opacity=".75"/><stop offset="1" stop-color="#2E7CF6" stop-opacity="0"/></radialGradient></defs><path d="M60 60 32 11.5A56 56 0 0 1 88 11.5Z" fill="url(#euG)"/><path d="M60 33 68.5 49.5a14 14 0 0 0-17 0Z" fill="#2E7CF6" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><i></i></div>';
+function locBotao(){ var b=$("#locBtn"); b.classList.toggle("on",loc.on && loc.segue); b.classList.toggle("lig",loc.on && !loc.segue); b.setAttribute("aria-label",!loc.on?"Minha localização e direção":loc.segue?"Desligar minha localização":"Voltar para a minha posição"); }
+function giraCone(){
+  var e=loc.mk && loc.mk.getElement(), c=e && e.querySelector(".eu-cone"); if(!c) return;
+  c.classList.toggle("on",loc.rumo!=null); if(loc.rumo==null) return;
+  loc.ang+=((loc.rumo-loc.ang)%360+540)%360-180; /* gira sempre pelo lado mais curto */
+  c.style.transform="rotate("+loc.ang.toFixed(1)+"deg)";
+}
+function bussola(e){
+  var h=null;
+  if(typeof e.webkitCompassHeading==="number"){ if(e.webkitCompassAccuracy>=0) h=e.webkitCompassHeading; }
+  else if(e.absolute && e.alpha!=null) h=360-e.alpha;
+  if(h==null || isNaN(h)) return;
+  var t=(screen.orientation && typeof screen.orientation.angle==="number")?screen.orientation.angle:(window.orientation||0);
+  loc.busTem=true; h=(h+DECL+t+720)%360;
+  if(loc.rumo!=null){ var d=((h-loc.rumo)%360+540)%360-180; if(Math.abs(d)<1) return; h=(loc.rumo+d*.35+360)%360; } /* suaviza o tremor */
+  loc.rumo=h; giraCone();
+}
+function pedeBussola(){
+  var D=window.DeviceOrientationEvent; if(!D) return Promise.resolve(false);
+  function liga(){ window.addEventListener("ondeviceorientationabsolute" in window?"deviceorientationabsolute":"deviceorientation",bussola); return true; }
+  if(typeof D.requestPermission!=="function") return Promise.resolve(liga());
+  return D.requestPermission().then(function(r){ return r==="granted"?liga():false; }).catch(function(){ return false; });
+}
+function locPosicao(pos){
+  if(!loc.on) return;
+  var ll=L.latLng(pos.coords.latitude,pos.coords.longitude), ant=loc.pos; loc.pos=ll;
+  if(!loc.mk){
+    loc.circ=L.circle(ll,{ radius:Math.min(pos.coords.accuracy,300), color:"#2E7CF6", weight:1, fillOpacity:.1, interactive:false }).addTo(map);
+    loc.mk=L.marker(ll,{ icon:L.divIcon({ className:"euw", html:LOC_HTML, iconSize:[120,120], iconAnchor:[60,60] }), interactive:false, keyboard:false, zIndexOffset:1500 }).addTo(map);
+  } else { loc.mk.setLatLng(ll); loc.circ.setLatLng(ll).setRadius(Math.min(pos.coords.accuracy,300)); }
+  /* sem bússola, usa a direção do deslocamento, quando a pessoa está andando */
+  if(!loc.busTem && typeof pos.coords.heading==="number" && !isNaN(pos.coords.heading) && pos.coords.speed>.7) loc.rumo=pos.coords.heading;
+  giraCone();
+  if(!map.options.maxBounds.contains(ll)){ if(!ant){ loc.segue=false; locBotao(); toast("Você está fora da área do mapa"); } return; }
+  if(loc.segue){ if(!ant) flyToPoint(ll,Math.max(map.getZoom(),17)); else if(hav([ant.lat,ant.lng],[ll.lat,ll.lng])>2) panInto(ll); }
+}
+function locDesliga(){
+  if(loc.watch!=null) navigator.geolocation.clearWatch(loc.watch);
+  window.removeEventListener("deviceorientation",bussola); window.removeEventListener("deviceorientationabsolute",bussola);
+  if(loc.mk) map.removeLayer(loc.mk); if(loc.circ) map.removeLayer(loc.circ);
+  loc.on=loc.segue=loc.busTem=false; loc.watch=loc.pos=loc.mk=loc.circ=loc.rumo=null; loc.ang=0; locBotao();
+}
 $("#locBtn").onclick=function(){
   if(!navigator.geolocation){ toast("Localização indisponível neste navegador"); return; }
-  toast("Buscando sua localização…");
-  navigator.geolocation.getCurrentPosition(function(pos){
-    var ll=[pos.coords.latitude,pos.coords.longitude]; if(locLayer) map.removeLayer(locLayer);
-    locLayer=L.layerGroup([L.circle(ll,{ radius:Math.min(pos.coords.accuracy,300), color:"#2E7CF6", weight:1, fillOpacity:.12, interactive:false }), L.circleMarker(ll,{ radius:7, color:"#fff", weight:3, fillColor:"#2E7CF6", fillOpacity:1, interactive:false })]).addTo(map);
-    if(map.options.maxBounds.contains(ll)) flyToPoint(L.latLng(ll),16); else toast("Você está fora da área do mapa");
-  },function(){ toast("Não foi possível obter sua localização"); },{ enableHighAccuracy:true, timeout:10000, maximumAge:60000 });
+  if(loc.on){
+    if(loc.segue || !loc.pos){ locDesliga(); toast("Localização desligada"); }
+    else { loc.segue=true; locBotao(); flyToPoint(loc.pos,Math.max(map.getZoom(),17)); }
+    return;
+  }
+  loc.on=loc.segue=true; locBotao(); toast("Buscando sua localização…");
+  /* o iOS só mostra o pedido da bússola se ele vier direto do toque, por isso ele vem primeiro */
+  pedeBussola().then(function(ok){
+    if(!loc.on){ window.removeEventListener("deviceorientation",bussola); window.removeEventListener("deviceorientationabsolute",bussola); return; }
+    if(!ok) toast("Sem acesso à bússola: mostro só a sua posição");
+    loc.watch=navigator.geolocation.watchPosition(locPosicao,function(e){
+      if(loc.pos && e.code!==1) return; /* falha passageira do GPS: mantém a última posição */
+      locDesliga(); toast(e.code===1?"Localização não permitida neste app":"Não foi possível obter sua localização");
+    },{ enableHighAccuracy:true, timeout:20000, maximumAge:5000 });
+  });
 };
+map.on("dragstart",function(){ if(loc.on && loc.segue){ loc.segue=false; locBotao(); } });
 map.on("click",function(){ if(selId && !vDt.classList.contains("off-r")) closeDetail(); else if(selId){ deselect(); } else setSnap(snap==="full"?"mid":snap==="mid"?"low":"hide"); });
 $("#showSheet").onclick=function(){ setSnap("mid"); };
 map.on("zoomend",function(){ if(hintId) setHint(hintId); });
@@ -3211,7 +3272,7 @@ function applyRoteiro(j){
 }
 /* atualização automática: compara a versão desta página com versao.json, ao abrir e ao voltar para o app.
    Só recarrega a página; roteiro, anotações e salvos ficam no aparelho e não são tocados. */
-var APPV="2026-12-27.2", verT=0;
+var APPV="2026-12-27.3", verT=0;
 function checarVersao(){
   if(location.protocol==="file:" || Date.now()-verT<30000) return; verT=Date.now();
   fetch("versao.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(function(j){
