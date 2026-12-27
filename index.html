@@ -3209,6 +3209,24 @@ function applyRoteiro(j){
   }
   if(routeOn) drawRoute(); applyMap(); renderChips(); if(vDt.classList.contains("off-r")){ if(tab==="plan") renderPlanAuto(); else render(); }
 }
+/* atualização automática: compara a versão desta página com versao.json, ao abrir e ao voltar para o app.
+   Só recarrega a página; roteiro, anotações e salvos ficam no aparelho e não são tocados. */
+var APPV="2026-12-27.2", verT=0;
+function checarVersao(){
+  if(location.protocol==="file:" || Date.now()-verT<30000) return; verT=Date.now();
+  fetch("versao.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+    var v=j && j[PREVIA?"previa":"app"], a=document.activeElement;
+    if(!v || v===APPV || (a && /^(TEXTAREA|INPUT)$/.test(a.tagName))) return;
+    try{ if(sessionStorage.getItem("riomapa_atualizou")===v) return; sessionStorage.setItem("riomapa_atualizou",v); }catch(e){ return; }
+    /* renova a cópia guardada pelo navegador antes de recarregar */
+    return fetch(location.pathname,{ cache:"reload" }).then(function(r){ if(r.ok) return r.text().then(function(){ location.reload(); }); });
+  }).catch(function(){});
+}
+document.addEventListener("visibilitychange",function(){ if(!document.hidden) checarVersao(); });
+window.addEventListener("pageshow",function(e){ if(e.persisted) checarVersao(); });
+(function(){ try{ if(sessionStorage.getItem("riomapa_atualizou")===APPV){ sessionStorage.removeItem("riomapa_atualizou"); setTimeout(function(){ toast("App atualizado"); },600); } }catch(e){} })();
+setTimeout(checarVersao,300);
+
 function loadRoteiro(){
   if(location.protocol==="file:") return;
   fetch((PREVIA?"roteiro-previa.json":"roteiro.json")+"?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(applyRoteiro).catch(function(){});
