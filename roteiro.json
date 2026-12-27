@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-26T23:55:00-03:00",
+  "atualizado": "2026-12-27T13:40:00-03:00",
   "sobre": "Roteiro publicado de Rio sem perrengue. O site e o widget leem este arquivo. Em cada período, os itens com escolhido=true formam o roteiro; os demais são alternativas.",
   "viagem": {
     "titulo": "Rio sem perrengue · Réveillon 2026/27",
@@ -38,14 +38,16 @@
             "area": "São Paulo",
             "escolhido": true,
             "hora": "12h30",
-            "descricao": "Chegada e almoço na sala VIP"
+            "descricao": "Chegada e almoço na sala VIP",
+            "feito": true
           },
           {
             "id": "voo-ida",
             "nome": "Voo para o Rio",
             "area": "Saída de Congonhas",
             "escolhido": true,
-            "hora": "15h"
+            "hora": "15h",
+            "feito": true
           },
           {
             "id": "hotel",
@@ -53,7 +55,8 @@
             "area": "Copacabana · Posto 5",
             "escolhido": true,
             "hora": "17h",
-            "descricao": "Chegada ao hotel, por volta das 17h"
+            "descricao": "Chegada ao hotel, por volta das 17h",
+            "feito": true
           }
         ],
         "noite": [
@@ -63,7 +66,8 @@
             "area": "Copacabana",
             "escolhido": true,
             "hora": "20h",
-            "descricao": "Jantar"
+            "descricao": "Jantar",
+            "feito": true
           },
           {
             "id": "piemonte-atlantica",
@@ -71,14 +75,16 @@
             "area": "Copacabana · orla",
             "escolhido": true,
             "hora": "21h",
-            "descricao": "Sorvete"
+            "descricao": "Sorvete",
+            "feito": true
           },
           {
             "id": "praia-posto5",
             "nome": "Areia do Posto 5",
             "area": "Copacabana · Posto 5",
             "escolhido": true,
-            "descricao": "Caminhada na orla, depois do sorvete"
+            "descricao": "Caminhada na orla, depois do sorvete",
+            "feito": true
           },
           {
             "id": "hotel",
@@ -86,7 +92,8 @@
             "area": "Copacabana · Posto 5",
             "escolhido": true,
             "hora": "22h",
-            "descricao": "Retorno ao hotel"
+            "descricao": "Retorno ao hotel",
+            "feito": true
           }
         ]
       }
@@ -96,30 +103,36 @@
       "semana": "Dom",
       "dia": "27",
       "titulo": "Domingo, 27 de dezembro",
-      "tema": "Baía de Guanabara e jantar com vista",
-      "nota": "À tarde, só a Ilha Fiscal (passeios de quinta a domingo, confirmar horário). Depois, jantar no Xian, na cobertura do Bossa Nova Mall, também no Centro, com vista para a Baía de Guanabara. Reserve antes. O Paço Imperial fica como opção, e o Museu do Amanhã, que é gratuito e costuma lotar aos domingos, ficou para segunda.",
+      "tema": "Praia em Ipanema e jantar com vista",
+      "nota": "Manhã de praia no Posto 9, almoço no Zaza Bistrô e açaí no Porto do Sabor, tudo em Ipanema. À tarde, Ilha Fiscal: a última saída prevista é às 15h30 (confirmar). Depois, jantar no Xian, na cobertura do Bossa Nova Mall, também no Centro, com vista para a Baía de Guanabara. Reserve antes.",
       "periodos": {
         "manha": [
           {
-            "id": "forte-leme",
-            "nome": "Forte do Leme (Duque de Caxias)",
-            "area": "Leme",
-            "escolhido": true
-          },
-          {
-            "id": "cafe-ao-leu",
-            "nome": "Café ao Léu",
-            "area": "Copacabana · Posto 5",
-            "escolhido": false
-          },
-          {
-            "id": "praia-farme",
-            "nome": "Praia da Farme (Ipanema)",
+            "id": "praia-posto9",
+            "nome": "Praia de Ipanema · Posto 9",
             "area": "Ipanema",
-            "escolhido": false
+            "escolhido": true,
+            "descricao": "Praia até as 12h",
+            "feito": true
           }
         ],
         "tarde": [
+          {
+            "id": "zaza",
+            "nome": "Zaza Bistrô",
+            "area": "Ipanema",
+            "escolhido": true,
+            "descricao": "Almoço",
+            "feito": true
+          },
+          {
+            "id": "porto-sabor",
+            "nome": "Porto do Sabor",
+            "area": "Ipanema",
+            "escolhido": true,
+            "descricao": "Açaí",
+            "feito": true
+          },
           {
             "id": "ilha-fiscal",
             "nome": "Ilha Fiscal",
@@ -150,12 +163,6 @@
             "id": "black-pre",
             "nome": "Festa Black Pré-NYE (open air)",
             "area": "Local a confirmar",
-            "escolhido": false
-          },
-          {
-            "id": "zaza",
-            "nome": "Zaza Bistrô",
-            "area": "Ipanema",
             "escolhido": false
           }
         ]
@@ -1256,6 +1263,34 @@
       "horario": "Diariamente, 8h à 0h (confirmar no fim de ano).",
       "descricao": "Gelateria de frente para a praia, a mais perto do hotel nesta seleção. Também serve café.",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Gelateria%20Piemonte%2C%20Av.%20Atl%C3%A2ntica%2C%203056%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "praia-posto9": {
+      "nome": "Praia de Ipanema · Posto 9",
+      "categoria": "arlivre",
+      "categoria_nome": "Praias e natureza",
+      "area": "Ipanema",
+      "endereco": "Av. Vieira Souto, Posto 9, Ipanema",
+      "lat": -22.9869,
+      "lng": -43.204,
+      "aproximado": true,
+      "horario": "Livre",
+      "preco": "Gratuito",
+      "descricao": "Trecho movimentado da praia de Ipanema, conhecido pelos aplausos ao pôr do sol.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Posto%209%2C%20Av.%20Vieira%20Souto%2C%20Ipanema%2C%20Rio%20de%20Janeiro"
+    },
+    "porto-sabor": {
+      "nome": "Porto do Sabor",
+      "categoria": "cafe",
+      "categoria_nome": "Cafés e sorvetes",
+      "area": "Ipanema",
+      "endereco": "Rua Visconde de Pirajá, 303, loja B, Ipanema",
+      "lat": -22.9842,
+      "lng": -43.2035,
+      "aproximado": true,
+      "cozinha": "Açaí",
+      "horario": "Segunda a sábado, 9h às 20h; domingos e feriados, 10h às 18h (confirmar no fim de ano).",
+      "descricao": "Casa de açaí ao lado da Praça Nossa Senhora da Paz.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Porto%20do%20Sabor%2C%20Rua%20Visconde%20de%20Piraj%C3%A1%2C%20303%2C%20Ipanema%2C%20Rio%20de%20Janeiro"
     }
   }
 }

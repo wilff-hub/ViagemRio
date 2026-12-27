@@ -2050,6 +2050,14 @@ var REEL="https://www.instagram.com/reel/DgKRFRwtWmn/";
 ["nooma","copa-colonial","skylab","piemonte-atlantica","caza-alimo","vizta","cafe-ao-leu","bip-bip","arataca","wave","emiliano"].forEach(function(id){ if(P[id]) P[id].r7=1; });
 P["mane-copa"].casual=true;
 
+/* lugares de Ipanema visitados em 27/12 */
+[
+  { id:"praia-posto9", cat:"arlivre", ic:"praia", nome:"Praia de Ipanema · Posto 9", area:"Ipanema", end:"Av. Vieira Souto, Posto 9, Ipanema", lat:-22.9869, lng:-43.2040, aprox:true, noGeo:true,
+    desc:"Trecho movimentado da praia de Ipanema, conhecido pelos aplausos ao pôr do sol.", horario:"Livre", preco:"Gratuito", custo:0, wiki:[["pt","Praia de Ipanema"]] },
+  { id:"porto-sabor", cat:"cafe", ic:"sorvete", tags:["gastro","doce"], nome:"Porto do Sabor", cozinha:"Açaí", area:"Ipanema", end:"Rua Visconde de Pirajá, 303, loja B, Ipanema", lat:-22.9842, lng:-43.2035, aprox:true,
+    desc:"Casa de açaí ao lado da Praça Nossa Senhora da Paz.", dica:"Telefone e WhatsApp: (21) 99968-6875.", horario:"Segunda a sábado, 9h às 20h; domingos e feriados, 10h às 18h (confirmar no fim de ano).", preco:"A confirmar", links:{ site:"https://portodosabor.com.br/lojas/" }, ilu:true, wiki:[["pt","Açaí"],["pt","Açaí na tigela"]] }
+].forEach(function(r){ PLACES.push(r); P[r.id]=r; });
+
 /* passos da viagem de ida: aparecem só no roteiro, sem mapa nem detalhes */
 [
   { id:"congonhas", passo:true, cat:"hotel", ic:"aviao", nome:"Aeroporto de Congonhas", area:"São Paulo", end:"São Paulo", lat:null, lng:null, desc:"Chegada ao aeroporto e almoço na sala VIP.", wiki:[["pt","Aeroporto de São Paulo/Congonhas"],["pt","Aeroporto de Congonhas"]] },
@@ -2358,13 +2366,26 @@ if((state.pv||0)<9){
 /* v11: sábado, 26, passa a ser o registro do que aconteceu, com horários; os outros dias não mudam */
 var HORAS={ "2026-12-26":{
   tarde:{ congonhas:["12h30","Chegada e almoço na sala VIP"], "voo-ida":["15h",""], hotel:["17h","Chegada ao hotel, por volta das 17h"] },
-  noite:{ "guacamole-copa":["20h","Jantar"], "piemonte-atlantica":["21h","Sorvete"], "praia-posto5":["","Depois do sorvete","Caminhada na orla"], hotel:["22h","Retorno ao hotel"] } } };
+  noite:{ "guacamole-copa":["20h","Jantar"], "piemonte-atlantica":["21h","Sorvete"], "praia-posto5":["","Depois do sorvete","Caminhada na orla"], hotel:["22h","Retorno ao hotel"] } },
+  "2026-12-27":{ manha:{ "praia-posto9":["Até 12h",""] }, tarde:{ zaza:["","Almoço"], "porto-sabor":["","Açaí"] } } };
 (function(){
   var K="2026-12-26", D=DEFAULT_PLAN[K]={ manha:[], tarde:[["congonhas",1],["voo-ida",1],["hotel",1]], noite:[["guacamole-copa",1],["piemonte-atlantica",1],["praia-posto5",1],["hotel",1]] };
   DAYS.forEach(function(d){ if(d.k===K){ d.tema="Chegada ao Rio"; d.nota="Almoço na sala VIP de Congonhas, voo às 15h e primeira noite perto do hotel, com jantar, sorvete e caminhada na orla."; } });
   if((state.pv||0)<11){
     PERIODS.forEach(function(per){ state.plan[K][per.k]=D[per.k].map(function(x){ return { id:x[0], s:!!x[1] }; }); });
     state.pv=11; save();
+  }
+})();
+/* v12: domingo, 27, com a manhã e o almoço como aconteceram; o que foi escolhido no celular para o resto do dia não muda */
+(function(){
+  var K="2026-12-27", D=DEFAULT_PLAN[K], fora=function(x){ return ["zaza","porto-sabor"].indexOf(x[0]||x.id)<0; };
+  D.manha=[["praia-posto9",1]]; D.tarde=[["zaza",1],["porto-sabor",1]].concat(D.tarde.filter(fora)); D.noite=D.noite.filter(fora);
+  DAYS.forEach(function(d){ if(d.k===K){ d.tema="Praia em Ipanema e jantar com vista"; d.nota="Manhã de praia no Posto 9, almoço no Zaza Bistrô e açaí no Porto do Sabor, tudo em Ipanema. À tarde, Ilha Fiscal: a última saída prevista é às 15h30 (confirmar). Depois, jantar no Xian, na cobertura do Bossa Nova Mall, também no Centro, com vista para a Baía de Guanabara. Reserve antes."; } });
+  if((state.pv||0)<12){
+    var p=state.plan[K];
+    p.manha=[{ id:"praia-posto9", s:true }];
+    p.tarde=[{ id:"zaza", s:true },{ id:"porto-sabor", s:true }].concat(p.tarde.filter(fora)); p.noite=p.noite.filter(fora);
+    state.pv=12; save();
   }
 })();
 if(!state.rev) state.rev=1; /* versão 1 do roteiro.json é igual ao roteiro embutido acima */
@@ -2997,7 +3018,7 @@ function renderPlan(){
       html+='</div>';
     }
     if(opt.length) html+='<details class="alt"><summary>'+opt.length+(opt.length===1?" alternativa":" alternativas")+' para a '+perName(per.k)+'</summary>'+opt.map(function(x){ var p=P[x.id]; return '<div class="arow" data-open="'+p.id+'" role="button">'+phHtml(p)+'<span class="tx"><h4>'+esc(p.nome)+'</h4><span class="meta">'+esc(p.area)+' · '+esc(distTxt(p))+'</span></span><span class="pick" data-choose="'+per.k+'|'+p.id+'">Escolher</span></div>'; }).join("")+'</details>';
-    if(dayK!=="2027-01-02" && !HORAS[dayK] && per.k!=="manha"){ var ch=sel.filter(function(x){ return P[x.id].rest; })[0];
+    if(dayK!=="2027-01-02" && !(HORAS[dayK]||{})[per.k] && per.k!=="manha"){ var ch=sel.filter(function(x){ return P[x.id].rest; })[0];
       html+='<button class="rpick" data-rpick="'+per.k+'">'+svg("gastro",1.9)+'<span>'+(ch?"Trocar restaurante do "+(per.k==="tarde"?"almoço":"jantar"):"Escolher restaurante para o "+(per.k==="tarde"?"almoço":"jantar"))+'</span>'+UI.chev+'</button>'; }
     html+='</div>';
   });
