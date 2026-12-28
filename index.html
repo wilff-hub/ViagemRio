@@ -2075,6 +2075,17 @@ P["mane-copa"].casual=true;
   {"id": "cafe-cardin", "cat": "cafe", "tags": ["gastro", "doce"], "nome": "Café Cardin", "cozinha": "Padaria artesanal e confeitaria", "area": "Copacabana", "end": "Rua Constante Ramos, 44, Copacabana", "lat": -22.9740226, "lng": -43.1886817, "nota": 3.9, "notaN": 412, "notaF": "Tripadvisor", "desc": "Padaria de fermentação natural, com pães, tortas, waffles e café da manhã.", "dica": "As avaliações são mais divididas que as dos outros. Telefone: (21) 96703-5262.", "horario": "Todos os dias, 7h30 às 21h (confirmar no fim de ano).", "preco": "A confirmar", "fotoDe": "cafe-ao-leu", "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d4534100"}},
 ].forEach(function(r){ r.r7=1; PLACES.push(r); P[r.id]=r; });
 
+/* farmácias a até 400 m do hotel, em linha reta */
+[
+  {"id": "farm-prontofarma", "cat": "farmacia", "tags": ["farmacia"], "ic": "farmacia", "nome": "Pronto Farma", "cozinha": "Farmácia", "area": "Copacabana", "end": "Rua Barata Ribeiro, 739, loja E, Copacabana", "lat": -22.9757, "lng": -43.1921, "desc": "Farmácia de bairro, a mais próxima do hotel.", "dica": "Os guias trazem telefones diferentes, por isso nenhum foi incluído.", "horario": "Um guia informa que fecha às 23h (confirmar).", "preco": "", "wiki": [], "aprox": true, "noGeo": true, "links": {}},
+  {"id": "farm-venancio-980", "cat": "farmacia", "tags": ["farmacia"], "ic": "farmacia", "nome": "Drogaria Venancio · nº 980", "cozinha": "Farmácia", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 980, Copacabana", "lat": -22.97663, "lng": -43.19046, "desc": "Unidade da rede Venancio na avenida principal de Copacabana.", "dica": "Telefone: (21) 3095-1000.", "horario": "Segunda a sábado, 7h às 23h. Domingo, 7h às 22h (confirmar no fim de ano).", "preco": "", "wiki": [], "aprox": true, "noGeo": true, "links": {}},
+  {"id": "farm-pacheco-1004", "cat": "farmacia", "tags": ["farmacia"], "ic": "farmacia", "nome": "Drogarias Pacheco · nº 1004", "cozinha": "Farmácia", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 1004, loja A, Copacabana", "lat": -22.97715, "lng": -43.19063, "desc": "Unidade da rede Pacheco, perto da Venancio do nº 980.", "dica": "Telefone: (21) 2287-3009.", "horario": "Todos os dias, 7h às 23h (confirmar no fim de ano).", "preco": "", "wiki": [], "aprox": true, "noGeo": true, "links": {}},
+  {"id": "farm-venancio-bolivar", "cat": "farmacia", "tags": ["farmacia"], "ic": "farmacia", "nome": "Drogaria Venancio · Rua Bolívar", "cozinha": "Farmácia 24 horas", "area": "Copacabana", "end": "Rua Bolívar, 54, loja A, Copacabana", "lat": -22.976, "lng": -43.1899, "desc": "Loja na esquina com a Av. Nossa Senhora de Copacabana, com atendimento em português e inglês.", "dica": "Boa opção para a madrugada. Telefone: (21) 2566-3300.", "horario": "Aberta 24 horas (confirmar no fim de ano).", "preco": "", "wiki": [], "aprox": true, "noGeo": true, "links": {}},
+  {"id": "farm-raia-919", "cat": "farmacia", "tags": ["farmacia"], "ic": "farmacia", "nome": "Droga Raia · nº 919", "cozinha": "Farmácia 24 horas", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 919, loja A, Copacabana", "lat": -22.97571, "lng": -43.189728, "desc": "Unidade da rede Raia, perto da esquina com a Rua Bolívar.", "dica": "Telefone: (21) 2548-0524. Dois guias dizem que abre todos os dias e um diz que fecha no fim de semana, então ligue antes de ir de madrugada.", "horario": "Aberta 24 horas (confirmar no fim de semana e no fim de ano).", "preco": "", "wiki": [], "aprox": true, "noGeo": true, "links": {}},
+  {"id": "farm-drogasmil-1058", "cat": "farmacia", "tags": ["farmacia"], "ic": "farmacia", "nome": "Drogasmil · nº 1058", "cozinha": "Farmácia", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 1058, loja B, Copacabana", "lat": -22.97787, "lng": -43.19089, "desc": "Unidade da rede Drogasmil, no sentido do Posto 6.", "dica": "Confira o horário antes de ir.", "horario": "A confirmar", "preco": "", "wiki": [], "aprox": true, "noGeo": true, "links": {}},
+  {"id": "farm-venancio-872", "cat": "farmacia", "tags": ["farmacia"], "ic": "farmacia", "nome": "Drogaria Venancio · nº 872", "cozinha": "Farmácia", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 872, Copacabana", "lat": -22.97465, "lng": -43.18922, "desc": "Outra unidade da rede Venancio, no sentido do Posto 4.", "dica": "Telefone: (21) 3095-1000.", "horario": "Segunda a sexta, 7h às 23h. Sábado, 8h às 23h. Domingo a confirmar.", "preco": "", "wiki": [], "aprox": true, "noGeo": true, "links": {}}
+].forEach(function(r){ PLACES.push(r); P[r.id]=r; });
+
 /* passos da viagem de ida: aparecem só no roteiro, sem mapa nem detalhes */
 [
   { id:"congonhas", passo:true, cat:"hotel", ic:"aviao", nome:"Aeroporto de Congonhas", area:"São Paulo", end:"São Paulo", lat:null, lng:null, desc:"Chegada ao aeroporto e almoço na sala VIP.", wiki:[["pt","Aeroporto de São Paulo/Congonhas"],["pt","Aeroporto de Congonhas"]] },
@@ -2088,7 +2099,8 @@ var GROUPS = {
   gastro:{ nome:"Gastronomia", cor:"#D9822B" },
   natureza:{ nome:"Praias e natureza", cor:"#5E9A6E" },
   noite:{ nome:"Bares e vida noturna", cor:"#7B4BA6" },
-  lgbt:{ nome:"Experiências LGBT", cor:"#D63C7A" }
+  lgbt:{ nome:"Experiências LGBT", cor:"#D63C7A" },
+  farmacia:{ nome:"Farmácias", cor:"#0A6640" }
 };
 var LGBT_EXTRA = { "reveillon-pink":1, "reveillon-cheers":1, "reveillon-blk":1, xlsior:1, "black-pre":1, tchiboom:1, oculto:1, guapo:1, "festa-raro":1, "welcome-rio":1, zaza:1 };
 var TAGS_OVR = { "forte-copacabana":["cultura","natureza"], "forte-leme":["natureza","cultura"], "orla-conde":["cultura","natureza"], "pedra-do-sal":["noite","cultura"], "praia-farme":["lgbt","natureza"] };
@@ -2106,6 +2118,7 @@ PLACES.forEach(function(p){
 });
 
 var IC = {
+  farmacia:'<path d="M9 3.5h6V9h5.5v6H15v5.5H9V15H3.5V9H9z"/>',
   cloche:'<path d="M3 18h18M4.5 15a7.5 7.5 0 0 1 15 0zM12 7.5V5M10.5 5h3"/>',
   insta:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2v.01"/>',
   aviao:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
@@ -2304,7 +2317,7 @@ UI.list='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 
 /* miniaturas sem foto: tons suaves da paleta, [fundo, ícone] */
 PH_COL = { cultura:["#D8F0E3","#0A6640"], gastro:["#FFF0C2","#6B4A00"], cloche:["#E3A916","#0B3355"], cafe:["#FFF0C2","#6B4A00"], sorvete:["#D6EAF6","#00528C"], aviao:["#D6EAF6","#00528C"], palco:["#0B3355","#FFFFFF"], praia:["#D6EAF6","#00528C"], natureza:["#D8F0E3","#0A6640"],
-  bar:["#0B3355","#FFFFFF"], musica:["#0B3355","#FFFFFF"], lgbt:["#0B3355","#FFFFFF"], festa:["#0B3355","#FFFFFF"], hotel:["#FFF0C2","#6B4A00"] };
+  bar:["#0B3355","#FFFFFF"], musica:["#0B3355","#FFFFFF"], lgbt:["#0B3355","#FFFFFF"], festa:["#0B3355","#FFFFFF"], hotel:["#FFF0C2","#6B4A00"], farmacia:["#D8F0E3","#0A6640"] };
 /* favoritos (Salvos) */
 try{ var o3=JSON.parse(localStorage.getItem(KEY)||"null"); if(o3 && o3.fav) state.fav=o3.fav; }catch(e){}
 if(!state.fav){ state.fav={}; try{ var o4=JSON.parse(localStorage.getItem("rioguia_reveillon_v1")||"null"); if(o4 && o4.fav) Object.keys(o4.fav).forEach(function(k){ if(o4.fav[k] && P[k]) state.fav[k]=true; }); }catch(e){} }
@@ -2438,7 +2451,7 @@ function refreshIcon(id){ var m=markers[id]; if(!m) return; m.setIcon(iconFor(P[
 
 /* ---------- Filtro, busca ---------- */
 var CHIPS=[
-  { k:"all", t:"Tudo", ic:"grid" }, { k:"rot", t:"Meu roteiro", ic:"cal", c:"#0B2545" }, { k:"new", t:"Novas sugestões", ic:"festa", c:"#E2574A" }, { k:"insta", t:"Instagram", ic:"insta", c:"#E2574A" }, { k:"r7", t:"Comer a até 700 m", ic:"cloche", c:"#B4532A" },
+  { k:"all", t:"Tudo", ic:"grid" }, { k:"rot", t:"Meu roteiro", ic:"cal", c:"#0B2545" }, { k:"new", t:"Novas sugestões", ic:"festa", c:"#E2574A" }, { k:"insta", t:"Instagram", ic:"insta", c:"#E2574A" }, { k:"r7", t:"Comer a até 700 m", ic:"cloche", c:"#B4532A" }, { k:"farmacia", t:"Farmácias", ic:"farmacia", c:GROUPS.farmacia.cor },
   { k:"cultura", t:GROUPS.cultura.nome, ic:"cultura", c:GROUPS.cultura.cor }, { k:"gastro", t:GROUPS.gastro.nome, ic:"gastro", c:GROUPS.gastro.cor }, { k:"cafes", t:"Cafés", ic:"cafe", c:"#8A5A3B" }, { k:"doce", t:"Sorvetes e açaí", ic:"sorvete", c:GROUPS.doce.cor },
   { k:"natureza", t:GROUPS.natureza.nome, ic:"praia", c:GROUPS.natureza.cor }, { k:"noite", t:GROUPS.noite.nome, ic:"bar", c:GROUPS.noite.cor },
   { k:"lgbt", t:GROUPS.lgbt.nome, ic:"lgbt", rb:true }, { k:"perto", t:"Perto do hotel", ic:"hotel", c:"#B08D4C" }
@@ -2704,9 +2717,9 @@ function showView(v){
 function chipTitle(){ for(var i=0;i<CHIPS.length;i++) if(CHIPS[i].k===filter) return CHIPS[i].t; return "Tudo"; }
 var hintId=null;
 function renderMapView(){
-  var r7=filter==="r7" && !query && !region, list=r7?sortR7(visible()):sortList(visible()); if(filter==="cafes" && !query && !region) list.sort(function(x,y){ return dHotel(x)-dHotel(y); });
+  var r7=filter==="r7" && !query && !region, list=r7?sortR7(visible()):sortList(visible()); if((filter==="cafes" || filter==="farmacia") && !query && !region) list.sort(function(x,y){ return dHotel(x)-dHotel(y); });
   var title = query ? 'Resultados para "'+esc(query)+'"' : region ? esc(REG[region].nome) : filter==="all" ? "Descubra o Rio" : esc(chipTitle());
-  var html='<div class="vh" data-mid="104"><div><h2>'+title+'</h2><p>'+list.length+(list.length===1?" lugar":" lugares")+(r7?": "+list.filter(function(p){ return p.r7===2; }).length+" novos, por nota, e os que já estavam no guia":query||filter!=="all"||region?"":" para a sua semana")+'</p></div><div class="acts"><button class="act" id="mvToggle">'+(snap==="full"?UI.map+"Mapa":UI.list+"Lista")+'</button>'+HIDE_BTN+'</div></div>';
+  var html='<div class="vh" data-mid="104"><div><h2>'+title+'</h2><p>'+list.length+(list.length===1?" lugar":" lugares")+(r7?": "+list.filter(function(p){ return p.r7===2; }).length+" novos, por nota, e os que já estavam no guia":filter==="farmacia" && !query && !region?" a até 400 m do hotel, em linha reta":query||filter!=="all"||region?"":" para a sua semana")+'</p></div><div class="acts"><button class="act" id="mvToggle">'+(snap==="full"?UI.map+"Mapa":UI.list+"Lista")+'</button>'+HIDE_BTN+'</div></div>';
   if(!list.length){ html+=emptyHtml("Nada por aqui", query?'Nenhum lugar combina com "'+esc(query)+'".':"Nenhum lugar neste filtro.", '<button class="btn b-navy" id="resetF">Limpar busca e filtros</button>'); vMap.innerHTML=html; $("#resetF").onclick=resetFilters; $("#mvToggle").onclick=toggleList; return; }
   html+='<div class="car mapcar" id="car">'+list.map(function(p){ return cardHtml(p); }).join("")+'</div>';
   html+='<div class="lst maplist">'+list.map(function(p){ return cardHtml(p); }).join("")+'</div>';
@@ -2744,10 +2757,10 @@ function renderExplore(){
   html+='<div class="vh"><div><h2>Explorar</h2><p>Ideias para 26/12 a 2/1, a partir do Posto 5</p></div><div class="acts">'+HIDE_BTN+'</div></div>';
   var news=PLACES.filter(function(p){ return p.nova; });
   html+='<div class="sect"><h3>Novas para esta semana</h3><span>'+news.length+' ideias</span></div><div class="car">'+news.map(function(p){ return cardHtml(p); }).join("")+'</div>';
-  html+='<div class="sect"><h3>Categorias</h3></div><div class="tiles">'+CHIPS.filter(function(c){ return ["cultura","gastro","cafes","doce","natureza","noite","lgbt","perto","r7","insta"].indexOf(c.k)>=0; }).map(function(c){
+  html+='<div class="sect"><h3>Categorias</h3></div><div class="tiles">'+CHIPS.filter(function(c){ return ["cultura","gastro","cafes","doce","natureza","noite","lgbt","perto","r7","farmacia","insta"].indexOf(c.k)>=0; }).map(function(c){
     var n=PLACES.filter(function(p){ return p.has && matchFilter(p,c.k); }).length;
     return '<button class="ct'+(c.rb?" rb":"")+'" data-cat="'+c.k+'" style="--c:'+(c.c||"#D63C7A")+'"><span>'+svg(c.ic,2)+'</span><b>'+esc(c.t)+'<small>'+n+' no mapa</small></b></button>'; }).join("")+'</div>';
-  var near=sortList(PLACES.filter(function(p){ return matchFilter(p,"perto"); })).slice(0,10);
+  var near=sortList(PLACES.filter(function(p){ return p.cat!=="farmacia" && matchFilter(p,"perto"); })).slice(0,10);
   html+='<div class="sect"><h3>A pé do hotel</h3><span>até 1,5 km</span></div><div class="car">'+near.map(function(p){ return cardHtml(p); }).join("")+'</div>';
   var counts={}; PLACES.forEach(function(p){ if(p.reg && p.id!=="hotel") counts[p.reg]=(counts[p.reg]||0)+1; });
   html+='<div class="sect"><h3>Por região</h3></div><div class="regs">'+REG_ORDER.filter(function(r){ return counts[r]; }).map(function(r){ var c=REG_COL[r]; return '<button class="rg" data-reg="'+r+'" style="--c1:'+c[0]+';--c2:'+c[1]+'"><small>'+counts[r]+(counts[r]===1?" lugar":" lugares")+'</small><b>'+esc(REG[r].nome)+'</b></button>'; }).join("")+'</div>';
@@ -2804,7 +2817,7 @@ function markRows(){ document.querySelectorAll("[data-focus]").forEach(function(
 function factHtml(l,v,w){ if(!v) return ""; return '<div class="fact'+(w?" w":"")+'"><small>'+l+'</small><span>'+esc(v)+'</span></div>'; }
 function openDetail(id){
   var p=P[id], st=status(p), d=dHotel(p), c=colOf(p), g=GROUPS[p.grp];
-  var near=p.has?PLACES.filter(function(q){ return q.has && q.id!==p.id && q.id!=="hotel"; }).map(function(q){ return { q:q, d:hav(C(p),C(q)) }; }).sort(function(a,b){ return a.d-b.d; }).slice(0,5):[];
+  var near=p.has?PLACES.filter(function(q){ return q.has && q.id!==p.id && q.id!=="hotel" && (q.cat!=="farmacia" || p.cat==="farmacia"); }).map(function(q){ return { q:q, d:hav(C(p),C(q)) }; }).sort(function(a,b){ return a.d-b.d; }).slice(0,5):[];
   var links=p.links||{}, lk="";
   if(links.tickets) lk+='<a class="lk" href="'+esc(links.tickets)+'" target="_blank" rel="noopener">'+UI.link+'Ingressos</a>';
   if(links.site && links.site!==links.tickets) lk+='<a class="lk" href="'+esc(links.site)+'" target="_blank" rel="noopener">'+UI.link+'Site oficial</a>';
@@ -2830,7 +2843,7 @@ function openDetail(id){
       '<div class="qa" data-mid="52">'+qa+'</div>'+
       '<div class="more mid-only"><button class="btn b-soft" id="dtMore">'+UI.expand+'Ver detalhes completos</button></div>'+
       '<p class="desc">'+esc(p.desc)+'</p>'+
-      (p.dica?'<div class="tip"><b>Por que vale e como aproveitar</b>'+esc(p.dica)+'</div>':'')+
+      (p.dica?'<div class="tip"><b>'+(p.cat==="farmacia"?"Bom saber":"Por que vale e como aproveitar")+'</b>'+esc(p.dica)+'</div>':'')+
       '<div class="facts">'+factHtml(st==="rot"?"No seu roteiro":"Dia sugerido", whenTxt(p), true)+factHtml("Horário", p.horario, true)+factHtml("Preço", p.preco, false)+
         factHtml("Nota no "+(p.notaF||"Tripadvisor"), p.nota?p.nota.toFixed(1).replace(".",",")+" de 5, com "+p.notaN.toLocaleString("pt-BR")+" avaliações (consultada em dez/2026)":"", true)+factHtml("Distância do hotel", p.id==="hotel"?"":(d!=null?"≈ "+km(d)+" em linha reta":"Local a confirmar"), false)+factHtml("Endereço", p.end, true)+'</div>'+
       ((p.aprox||state.geo[p.id])?'<div class="note">'+UI.info+'<span>'+esc(state.geo[p.id]?"Posição ajustada pelo endereço (OpenStreetMap).":(p.aproxTxt||"Posição aproximada no mapa. O Google Maps usa o endereço completo."))+'</span></div>':'')+
@@ -3272,7 +3285,7 @@ function applyRoteiro(j){
 }
 /* atualização automática: compara a versão desta página com versao.json, ao abrir e ao voltar para o app.
    Só recarrega a página; roteiro, anotações e salvos ficam no aparelho e não são tocados. */
-var APPV="2026-12-27.3", verT=0;
+var APPV="2026-12-27.4", verT=0;
 function checarVersao(){
   if(location.protocol==="file:" || Date.now()-verT<30000) return; verT=Date.now();
   fetch("versao.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(function(j){
