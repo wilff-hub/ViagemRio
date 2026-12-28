@@ -841,7 +841,8 @@ a{color:inherit;text-decoration:none}
     <button class="qbtn glass tbtn" id="themeBtn" aria-label="Alternar tema claro e noturno"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg></button>
     <button class="qbtn glass" id="qPlan" aria-label="Abrir roteiro do dia"><small id="qPlanW">Sáb</small><b id="qPlanD">26</b></button>
   </div>
-  <div class="chips" id="chips" role="tablist" aria-label="Filtros"></div>
+  <div class="chips" id="chips" role="group" aria-label="Filtros"></div>
+  <div class="fpan glass" id="chipPan" role="group" aria-label="Opções do filtro"></div>
 </header>
 <div class="ctrls" id="ctrls">
   <div class="grp glass">
@@ -1264,6 +1265,29 @@ a{color:inherit;text-decoration:none}
 .chip .n{color:var(--muted)}
 .chip.on,[data-theme=night] .chip.on{background:var(--fill);color:var(--onfill)}
 .chip.on svg,.chip.rb.on svg,[data-theme=night] .chip.on svg,.chip.on .n,[data-theme=night] .chip.on .n{color:var(--onfill)}
+.fg{flex:none;display:flex;align-items:center;height:40px;border-radius:999px;box-shadow:var(--sh1);color:var(--ink);white-space:nowrap}
+.fgb{display:flex;align-items:center;gap:6px;height:40px;padding:0 11px 0 15px;font-size:13.5px;font-weight:600;color:inherit}
+.fgb svg{width:16px;height:16px;flex:none}
+.fgb .cv{display:grid;transform:rotate(90deg);transition:transform .2s;color:var(--ocean)}
+.fgb .cv svg{width:14px;height:14px}
+.fg.ab .cv{transform:rotate(-90deg)}
+.fg.on,[data-theme=night] .fg.on{background:var(--fill);color:var(--onfill)}
+.fg.on .fgb{padding-right:4px}
+.fg.mini .fgb{width:40px;padding:0;justify-content:center;color:var(--ocean)}
+.fg.mini .cv{display:none}
+.fg.mini.ab{background:var(--sea2)}
+.fgx{display:grid;place-items:center;width:36px;height:40px;color:inherit}
+.fgx svg{width:15px;height:15px}
+.fpan{position:absolute;left:12px;right:12px;top:100%;display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;padding:8px;border-radius:24px;box-shadow:0 10px 30px rgba(11,51,85,.18)}
+.fpan.on{display:grid}
+.top.nochips .fpan{display:none}
+.fo{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 10px;border-radius:16px;text-align:left;font-size:13.5px;font-weight:600;line-height:1.2;color:var(--ink)}
+.fo svg{width:18px;height:18px;flex:none;color:var(--ocean)}
+.fo span{flex:1;min-width:0}
+.fo small{font-size:12px;font-weight:500;color:var(--muted)}
+.fo.on,.fo.on svg,.fo.on small{color:var(--onfill)}
+.fo.on{background:var(--fill)}
+@media(min-width:700px){.fpan{right:auto;width:420px}}
 .ctrls .grp{border-radius:999px}
 .ctrls button{color:var(--ocean)}
 .ctrls .grp button+button{border-top:0}
@@ -2083,6 +2107,7 @@ P["mane-copa"].casual=true;
   {"id": "farm-venancio-bolivar", "cat": "farmacia", "tags": ["farmacia"], "ic": "farmacia", "nome": "Drogaria Venancio · Rua Bolívar", "cozinha": "Farmácia 24 horas", "area": "Copacabana", "end": "Rua Bolívar, 54, loja A, Copacabana", "lat": -22.976, "lng": -43.1899, "desc": "Loja na esquina com a Av. Nossa Senhora de Copacabana, com atendimento em português e inglês.", "dica": "Boa opção para a madrugada. Telefone: (21) 2566-3300.", "horario": "Aberta 24 horas (confirmar no fim de ano).", "preco": "", "wiki": [], "aprox": true, "noGeo": true, "links": {}},
   {"id": "farm-raia-919", "cat": "farmacia", "tags": ["farmacia"], "ic": "farmacia", "nome": "Droga Raia · nº 919", "cozinha": "Farmácia 24 horas", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 919, loja A, Copacabana", "lat": -22.97571, "lng": -43.189728, "desc": "Unidade da rede Raia, perto da esquina com a Rua Bolívar.", "dica": "Telefone: (21) 2548-0524. Dois guias dizem que abre todos os dias e um diz que fecha no fim de semana, então ligue antes de ir de madrugada.", "horario": "Aberta 24 horas (confirmar no fim de semana e no fim de ano).", "preco": "", "wiki": [], "aprox": true, "noGeo": true, "links": {}},
   {"id": "farm-drogasmil-1058", "cat": "farmacia", "tags": ["farmacia"], "ic": "farmacia", "nome": "Drogasmil · nº 1058", "cozinha": "Farmácia", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 1058, loja B, Copacabana", "lat": -22.97787, "lng": -43.19089, "desc": "Unidade da rede Drogasmil, no sentido do Posto 6.", "dica": "Confira o horário antes de ir.", "horario": "A confirmar", "preco": "", "wiki": [], "aprox": true, "noGeo": true, "links": {}},
+  {"id": "farm-nova-forte", "cat": "farmacia", "tags": ["farmacia"], "ic": "farmacia", "nome": "Drogaria Nova Forte", "cozinha": "Farmácia", "area": "Copacabana", "end": "Rua Pompeu Loureiro, 27, loja A, Copacabana", "lat": -22.9732, "lng": -43.1921, "desc": "Farmácia de bairro, na parte interna de Copacabana.", "dica": "Telefone: (21) 2549-3900. Só um guia traz esta farmácia, então ligue antes de ir.", "horario": "Fecha às 22h, segundo um guia (confirmar).", "preco": "", "wiki": [], "aprox": true, "noGeo": true, "links": {}},
   {"id": "farm-venancio-872", "cat": "farmacia", "tags": ["farmacia"], "ic": "farmacia", "nome": "Drogaria Venancio · nº 872", "cozinha": "Farmácia", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 872, Copacabana", "lat": -22.97465, "lng": -43.18922, "desc": "Outra unidade da rede Venancio, no sentido do Posto 4.", "dica": "Telefone: (21) 3095-1000.", "horario": "Segunda a sexta, 7h às 23h. Sábado, 8h às 23h. Domingo a confirmar.", "preco": "", "wiki": [], "aprox": true, "noGeo": true, "links": {}}
 ].forEach(function(r){ PLACES.push(r); P[r.id]=r; });
 
@@ -2091,6 +2116,17 @@ P["mane-copa"].casual=true;
   {"id": "benza-copa", "cat": "cafe", "ic": "sorvete", "tags": ["gastro", "doce"], "nome": "Sorveteria Benza", "cozinha": "Sorvete artesanal", "area": "Copacabana", "end": "Rua Xavier da Silveira, 45, loja E, Copacabana", "lat": -22.9768, "lng": -43.1906, "aprox": true, "nota": 4.7, "notaN": 9, "desc": "Sorveteria artesanal na mesma rua do hotel, com sabores de frutas brasileiras.", "dica": "Telefone: (21) 2523-0148.", "horario": "Segunda a sábado, 10h às 19h; domingo, 11h às 18h, segundo o Tripadvisor (confirmar).", "preco": "A confirmar", "fotoDe": "piemonte-atlantica", "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d24148186"}},
   {"id": "maria-rodrigues", "cat": "restaurante", "tags": ["gastro"], "nome": "Maria Rodrigues", "cozinha": "Brasileira, comida caseira", "area": "Copacabana", "end": "Rua Leopoldo Miguez, 107, loja B, Copacabana", "lat": -22.9763, "lng": -43.1911, "aprox": true, "desc": "Restaurante e boteco de comida caseira, com moqueca, filés, peixes e bacalhau.", "dica": "Telefone e WhatsApp: (21) 99339-1700.", "horario": "Terça a domingo, 11h à 0h; segunda a confirmar.", "preco": "A confirmar", "rest": true, "links": {"site": "https://sites.google.com/view/restaurante--maria-rodrigues/p%C3%A1gina-inicial"}}
 ].forEach(function(r){ r.r7=1; PLACES.push(r); P[r.id]=r; });
+
+/* academias a até 700 m do hotel, em linha reta */
+[
+  {"id": "gym-smart-928", "cat": "academia", "tags": ["academia"], "ic": "academia", "nome": "Smart Fit · nº 928", "cozinha": "Academia", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 928, Copacabana", "lat": -22.97543, "lng": -43.190128, "desc": "Academia da rede Smart Fit na avenida principal de Copacabana, perto da Rua Bolívar.", "dica": "Pergunte na recepção pela diária antes de ir: a página da unidade só mostra planos mensais.", "horario": "Segunda a sexta, 5h às 23h; sábado e feriado, 8h às 17h; domingo, 8h às 14h (confirmar no fim de ano).", "preco": "Diária: um guia cita R$ 29,90 como valor comum da rede e R$ 49,90 em outra unidade de Copacabana (confirmar)", "wiki": [], "noGeo": true, "links": {"site": "https://www.smartfit.com.br/academias/nsa-copacabana-928"}},
+  {"id": "gym-balance", "cat": "academia", "tags": ["academia"], "ic": "academia", "nome": "Balance Fitness", "cozinha": "Academia", "area": "Copacabana", "end": "Rua Xavier da Silveira, 23, Copacabana", "lat": -22.9771, "lng": -43.19, "desc": "Academia na mesma rua do hotel, com musculação e aulas em grupo.", "dica": "Um guia para turistas indica venda de diária na recepção. Telefone: (21) 97036-6647.", "horario": "Segunda a sexta, 6h às 22h; sábado, 9h às 13h; domingo, 10h às 13h (confirmar no fim de ano).", "preco": "Diária de R$ 50, segundo um guia; um visitante relatou R$ 79 em 2025 (confirmar)", "wiki": [], "noGeo": true, "links": {}, "aprox": true},
+  {"id": "gym-formula", "cat": "academia", "tags": ["academia"], "ic": "academia", "nome": "Fórmula Academia · Barão de Ipanema", "cozinha": "Academia", "area": "Copacabana", "end": "Rua Barão de Ipanema, 71, loja B, Copacabana", "lat": -22.9745, "lng": -43.1903, "desc": "Academia com musculação, lutas e aulas em grupo.", "dica": "Confirme se há diária para visitantes. Contato da rede: (21) 99341-0670.", "horario": "Segunda a sexta, 6h às 22h; sábado, 8h às 14h; domingo, 10h às 13h (confirmar no fim de ano).", "preco": "A confirmar", "wiki": [], "noGeo": true, "links": {}, "aprox": true},
+  {"id": "gym-smart-pompeu", "cat": "academia", "tags": ["academia"], "ic": "academia", "nome": "Smart Fit · Pompeu Loureiro", "cozinha": "Academia", "area": "Copacabana", "end": "Rua Pompeu Loureiro, 35, Copacabana", "lat": -22.973249, "lng": -43.19221, "desc": "Academia da rede Smart Fit na parte interna do bairro.", "dica": "Pergunte na recepção pela diária antes de ir: a página da unidade só mostra planos mensais.", "horario": "Segunda a sexta, 5h30 às 23h; sábado e feriado, 8h às 17h; domingo, 8h às 14h (confirmar no fim de ano).", "preco": "Diária: um guia cita R$ 29,90 como valor comum da rede e R$ 49,90 em outra unidade de Copacabana (confirmar)", "wiki": [], "noGeo": true, "links": {"site": "https://www.smartfit.com.br/academias/pompeu-loureiro"}},
+  {"id": "gym-bodytech-1144", "cat": "academia", "tags": ["academia"], "ic": "academia", "nome": "Bodytech · nº 1144", "cozinha": "Academia", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 1144, Copacabana", "lat": -22.98, "lng": -43.1913, "desc": "Unidade da rede Bodytech, no sentido do Posto 6.", "dica": "Um guia informa que a unidade vende diária; confirme o valor. Contato da rede: (21) 99341-0670.", "horario": "Segunda a sexta, 6h às 22h; sábado, 9h às 18h; domingo, 9h às 14h (confirmar no fim de ano).", "preco": "A confirmar", "wiki": [], "noGeo": true, "links": {}, "aprox": true},
+  {"id": "gym-bodytech-801", "cat": "academia", "tags": ["academia"], "ic": "academia", "nome": "Bodytech · nº 801", "cozinha": "Academia", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 801, Copacabana", "lat": -22.973501, "lng": -43.188326, "desc": "Unidade da rede Bodytech, no sentido do Posto 4.", "dica": "Um guia informa que a unidade vende diária; confirme o valor.", "horario": "Segunda a sexta, 6h às 22h; sábado, 9h às 18h; domingo, 9h às 13h (confirmar no fim de ano).", "preco": "A confirmar", "wiki": [], "noGeo": true, "links": {}},
+  {"id": "gym-smart-749", "cat": "academia", "tags": ["academia"], "ic": "academia", "nome": "Smart Fit · nº 749", "cozinha": "Academia", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 749, Copacabana", "lat": -22.972395, "lng": -43.187715, "desc": "Outra unidade da rede Smart Fit, no sentido do Posto 4.", "dica": "Pergunte na recepção pela diária antes de ir: a página da unidade só mostra planos mensais.", "horario": "Segunda a sexta, 5h às 23h; sábado, 8h às 17h; domingo e feriado, 8h às 14h (confirmar no fim de ano).", "preco": "Diária: um guia cita R$ 29,90 como valor comum da rede e R$ 49,90 em outra unidade de Copacabana (confirmar)", "wiki": [], "noGeo": true, "links": {"site": "https://www.smartfit.com.br/academias/nsa-copacabana-749"}}
+].forEach(function(r){ PLACES.push(r); P[r.id]=r; });
 
 /* passos da viagem de ida: aparecem só no roteiro, sem mapa nem detalhes */
 [
@@ -2106,7 +2142,8 @@ var GROUPS = {
   natureza:{ nome:"Praias e natureza", cor:"#5E9A6E" },
   noite:{ nome:"Bares e vida noturna", cor:"#7B4BA6" },
   lgbt:{ nome:"Experiências LGBT", cor:"#D63C7A" },
-  farmacia:{ nome:"Farmácias", cor:"#0A6640" }
+  farmacia:{ nome:"Farmácias", cor:"#0A6640" },
+  academia:{ nome:"Academias", cor:"#00528C" }
 };
 var LGBT_EXTRA = { "reveillon-pink":1, "reveillon-cheers":1, "reveillon-blk":1, xlsior:1, "black-pre":1, tchiboom:1, oculto:1, guapo:1, "festa-raro":1, "welcome-rio":1, zaza:1 };
 var TAGS_OVR = { "forte-copacabana":["cultura","natureza"], "forte-leme":["natureza","cultura"], "orla-conde":["cultura","natureza"], "pedra-do-sal":["noite","cultura"], "praia-farme":["lgbt","natureza"] };
@@ -2124,6 +2161,7 @@ PLACES.forEach(function(p){
 });
 
 var IC = {
+  academia:'<path d="M8 12h8M6 7v10M18 7v10M3 9.5v5M21 9.5v5"/>',
   farmacia:'<path d="M9 3.5h6V9h5.5v6H15v5.5H9V15H3.5V9H9z"/>',
   cloche:'<path d="M3 18h18M4.5 15a7.5 7.5 0 0 1 15 0zM12 7.5V5M10.5 5h3"/>',
   insta:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2v.01"/>',
@@ -2323,7 +2361,7 @@ UI.list='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 
 /* miniaturas sem foto: tons suaves da paleta, [fundo, ícone] */
 PH_COL = { cultura:["#D8F0E3","#0A6640"], gastro:["#FFF0C2","#6B4A00"], cloche:["#E3A916","#0B3355"], cafe:["#FFF0C2","#6B4A00"], sorvete:["#D6EAF6","#00528C"], aviao:["#D6EAF6","#00528C"], palco:["#0B3355","#FFFFFF"], praia:["#D6EAF6","#00528C"], natureza:["#D8F0E3","#0A6640"],
-  bar:["#0B3355","#FFFFFF"], musica:["#0B3355","#FFFFFF"], lgbt:["#0B3355","#FFFFFF"], festa:["#0B3355","#FFFFFF"], hotel:["#FFF0C2","#6B4A00"], farmacia:["#D8F0E3","#0A6640"] };
+  bar:["#0B3355","#FFFFFF"], musica:["#0B3355","#FFFFFF"], lgbt:["#0B3355","#FFFFFF"], festa:["#0B3355","#FFFFFF"], hotel:["#FFF0C2","#6B4A00"], farmacia:["#D8F0E3","#0A6640"], academia:["#D6EAF6","#00528C"] };
 /* favoritos (Salvos) */
 try{ var o3=JSON.parse(localStorage.getItem(KEY)||"null"); if(o3 && o3.fav) state.fav=o3.fav; }catch(e){}
 if(!state.fav){ state.fav={}; try{ var o4=JSON.parse(localStorage.getItem("rioguia_reveillon_v1")||"null"); if(o4 && o4.fav) Object.keys(o4.fav).forEach(function(k){ if(o4.fav[k] && P[k]) state.fav[k]=true; }); }catch(e){} }
@@ -2466,11 +2504,19 @@ function refreshIcon(id){ var m=markers[id]; if(!m) return; m.setIcon(iconFor(P[
 
 /* ---------- Filtro, busca ---------- */
 var CHIPS=[
-  { k:"all", t:"Tudo", ic:"grid" }, { k:"rot", t:"Meu roteiro", ic:"cal", c:"#0B2545" }, { k:"new", t:"Novas sugestões", ic:"festa", c:"#E2574A" }, { k:"insta", t:"Instagram", ic:"insta", c:"#E2574A" }, { k:"r7", t:"Comer a até 700 m", ic:"cloche", c:"#B4532A" }, { k:"farmacia", t:"Farmácias", ic:"farmacia", c:GROUPS.farmacia.cor },
+  { k:"all", t:"Tudo", ic:"grid" }, { k:"rot", t:"Meu roteiro", ic:"cal", c:"#0B2545" }, { k:"new", t:"Novas sugestões", ic:"festa", c:"#E2574A" }, { k:"insta", t:"Instagram", ic:"insta", c:"#E2574A" }, { k:"r7", t:"Comer a até 700 m", ic:"cloche", c:"#B4532A" }, { k:"farmacia", t:"Farmácias", ic:"farmacia", c:GROUPS.farmacia.cor }, { k:"academia", t:"Academias", ic:"academia", c:GROUPS.academia.cor },
   { k:"cultura", t:GROUPS.cultura.nome, ic:"cultura", c:GROUPS.cultura.cor }, { k:"gastro", t:GROUPS.gastro.nome, ic:"gastro", c:GROUPS.gastro.cor }, { k:"cafes", t:"Cafés", ic:"cafe", c:"#8A5A3B" }, { k:"doce", t:"Sorvetes e açaí", ic:"sorvete", c:GROUPS.doce.cor },
   { k:"natureza", t:GROUPS.natureza.nome, ic:"praia", c:GROUPS.natureza.cor }, { k:"noite", t:GROUPS.noite.nome, ic:"bar", c:GROUPS.noite.cor },
   { k:"lgbt", t:GROUPS.lgbt.nome, ic:"lgbt", rb:true }, { k:"perto", t:"Perto do hotel", ic:"hotel", c:"#B08D4C" }
 ];
+/* grupos da barra de filtros: as opções só aparecem ao tocar no grupo */
+var FGRUPOS=[
+  { k:"comer", t:"Comer e beber", ic:"gastro", f:["gastro","r7","cafes","doce"] },
+  { k:"passeios", t:"Passeios", ic:"natureza", f:["cultura","natureza","noite","lgbt","rot","perto","new","insta"] },
+  { k:"servicos", t:"Serviços", ic:"farmacia", f:["farmacia","academia"] }
+];
+function chipDe(k){ return CHIPS.filter(function(c){ return c.k===k; })[0]; }
+function ehServico(p){ return p.cat==="farmacia" || p.cat==="academia"; }
 var NEAR_M=1500;
 function matchFilter(p,f){
   if(p.id==="aeroporto" || p.passo) return false;
@@ -2732,9 +2778,9 @@ function showView(v){
 function chipTitle(){ for(var i=0;i<CHIPS.length;i++) if(CHIPS[i].k===filter) return CHIPS[i].t; return "Tudo"; }
 var hintId=null;
 function renderMapView(){
-  var r7=filter==="r7" && !query && !region, list=r7?sortR7(visible()):sortList(visible()); if((filter==="cafes" || filter==="farmacia") && !query && !region) list.sort(function(x,y){ return dHotel(x)-dHotel(y); });
+  var r7=filter==="r7" && !query && !region, list=r7?sortR7(visible()):sortList(visible()); if((filter==="cafes" || filter==="farmacia" || filter==="academia") && !query && !region) list.sort(function(x,y){ return dHotel(x)-dHotel(y); });
   var title = query ? 'Resultados para "'+esc(query)+'"' : region ? esc(REG[region].nome) : filter==="all" ? "Descubra o Rio" : esc(chipTitle());
-  var html='<div class="vh" data-mid="104"><div><h2>'+title+'</h2><p>'+list.length+(list.length===1?" lugar":" lugares")+(r7?": "+list.filter(function(p){ return p.r7===2; }).length+" novos, por nota, e os que já estavam no guia":filter==="farmacia" && !query && !region?" a até 400 m do hotel, em linha reta":query||filter!=="all"||region?"":" para a sua semana")+'</p></div><div class="acts"><button class="act" id="mvToggle">'+(snap==="full"?UI.map+"Mapa":UI.list+"Lista")+'</button>'+HIDE_BTN+'</div></div>';
+  var html='<div class="vh" data-mid="104"><div><h2>'+title+'</h2><p>'+list.length+(list.length===1?" lugar":" lugares")+(r7?": "+list.filter(function(p){ return p.r7===2; }).length+" novos, por nota, e os que já estavam no guia":(filter==="farmacia" || filter==="academia") && !query && !region?" a até "+(filter==="farmacia"?400:700)+" m do hotel, em linha reta":query||filter!=="all"||region?"":" para a sua semana")+'</p></div><div class="acts"><button class="act" id="mvToggle">'+(snap==="full"?UI.map+"Mapa":UI.list+"Lista")+'</button>'+HIDE_BTN+'</div></div>';
   if(!list.length){ html+=emptyHtml("Nada por aqui", query?'Nenhum lugar combina com "'+esc(query)+'".':"Nenhum lugar neste filtro.", '<button class="btn b-navy" id="resetF">Limpar busca e filtros</button>'); vMap.innerHTML=html; $("#resetF").onclick=resetFilters; $("#mvToggle").onclick=toggleList; return; }
   html+='<div class="car mapcar" id="car">'+list.map(function(p){ return cardHtml(p); }).join("")+'</div>';
   html+='<div class="lst maplist">'+list.map(function(p){ return cardHtml(p); }).join("")+'</div>';
@@ -2772,10 +2818,10 @@ function renderExplore(){
   html+='<div class="vh"><div><h2>Explorar</h2><p>Ideias para 26/12 a 2/1, a partir do Posto 5</p></div><div class="acts">'+HIDE_BTN+'</div></div>';
   var news=PLACES.filter(function(p){ return p.nova; });
   html+='<div class="sect"><h3>Novas para esta semana</h3><span>'+news.length+' ideias</span></div><div class="car">'+news.map(function(p){ return cardHtml(p); }).join("")+'</div>';
-  html+='<div class="sect"><h3>Categorias</h3></div><div class="tiles">'+CHIPS.filter(function(c){ return ["cultura","gastro","cafes","doce","natureza","noite","lgbt","perto","r7","farmacia","insta"].indexOf(c.k)>=0; }).map(function(c){
+  html+=FGRUPOS.map(function(g){ return '<div class="sect"><h3>'+g.t+'</h3></div><div class="tiles">'+g.f.filter(function(k){ return k!=="rot" && k!=="new"; }).map(chipDe).map(function(c){
     var n=PLACES.filter(function(p){ return p.has && matchFilter(p,c.k); }).length;
-    return '<button class="ct'+(c.rb?" rb":"")+'" data-cat="'+c.k+'" style="--c:'+(c.c||"#D63C7A")+'"><span>'+svg(c.ic,2)+'</span><b>'+esc(c.t)+'<small>'+n+' no mapa</small></b></button>'; }).join("")+'</div>';
-  var near=sortList(PLACES.filter(function(p){ return p.cat!=="farmacia" && matchFilter(p,"perto"); })).slice(0,10);
+    return '<button class="ct'+(c.rb?" rb":"")+'" data-cat="'+c.k+'" style="--c:'+(c.c||"#D63C7A")+'"><span>'+svg(c.ic,2)+'</span><b>'+esc(c.t)+'<small>'+n+' no mapa</small></b></button>'; }).join("")+'</div>'; }).join("");
+  var near=sortList(PLACES.filter(function(p){ return !ehServico(p) && matchFilter(p,"perto"); })).slice(0,10);
   html+='<div class="sect"><h3>A pé do hotel</h3><span>até 1,5 km</span></div><div class="car">'+near.map(function(p){ return cardHtml(p); }).join("")+'</div>';
   var counts={}; PLACES.forEach(function(p){ if(p.reg && p.id!=="hotel") counts[p.reg]=(counts[p.reg]||0)+1; });
   html+='<div class="sect"><h3>Por região</h3></div><div class="regs">'+REG_ORDER.filter(function(r){ return counts[r]; }).map(function(r){ var c=REG_COL[r]; return '<button class="rg" data-reg="'+r+'" style="--c1:'+c[0]+';--c2:'+c[1]+'"><small>'+counts[r]+(counts[r]===1?" lugar":" lugares")+'</small><b>'+esc(REG[r].nome)+'</b></button>'; }).join("")+'</div>';
@@ -2832,7 +2878,7 @@ function markRows(){ document.querySelectorAll("[data-focus]").forEach(function(
 function factHtml(l,v,w){ if(!v) return ""; return '<div class="fact'+(w?" w":"")+'"><small>'+l+'</small><span>'+esc(v)+'</span></div>'; }
 function openDetail(id){
   var p=P[id], st=status(p), d=dHotel(p), c=colOf(p), g=GROUPS[p.grp];
-  var near=p.has?PLACES.filter(function(q){ return q.has && q.id!==p.id && q.id!=="hotel" && (q.cat!=="farmacia" || p.cat==="farmacia"); }).map(function(q){ return { q:q, d:hav(C(p),C(q)) }; }).sort(function(a,b){ return a.d-b.d; }).slice(0,5):[];
+  var near=p.has?PLACES.filter(function(q){ return q.has && q.id!==p.id && q.id!=="hotel" && (!ehServico(q) || q.cat===p.cat); }).map(function(q){ return { q:q, d:hav(C(p),C(q)) }; }).sort(function(a,b){ return a.d-b.d; }).slice(0,5):[];
   var links=p.links||{}, lk="";
   if(links.tickets) lk+='<a class="lk" href="'+esc(links.tickets)+'" target="_blank" rel="noopener">'+UI.link+'Ingressos</a>';
   if(links.site && links.site!==links.tickets) lk+='<a class="lk" href="'+esc(links.site)+'" target="_blank" rel="noopener">'+UI.link+'Site oficial</a>';
@@ -2858,7 +2904,7 @@ function openDetail(id){
       '<div class="qa" data-mid="52">'+qa+'</div>'+
       '<div class="more mid-only"><button class="btn b-soft" id="dtMore">'+UI.expand+'Ver detalhes completos</button></div>'+
       '<p class="desc">'+esc(p.desc)+'</p>'+
-      (p.dica?'<div class="tip"><b>'+(p.cat==="farmacia"?"Bom saber":"Por que vale e como aproveitar")+'</b>'+esc(p.dica)+'</div>':'')+
+      (p.dica?'<div class="tip"><b>'+(ehServico(p)?"Bom saber":"Por que vale e como aproveitar")+'</b>'+esc(p.dica)+'</div>':'')+
       '<div class="facts">'+factHtml(st==="rot"?"No seu roteiro":"Dia sugerido", whenTxt(p), true)+factHtml("Horário", p.horario, true)+factHtml("Preço", p.preco, false)+
         factHtml("Nota no "+(p.notaF||"Tripadvisor"), p.nota?p.nota.toFixed(1).replace(".",",")+" de 5, com "+p.notaN.toLocaleString("pt-BR")+" avaliações (consultada em dez/2026)":"", true)+factHtml("Distância do hotel", p.id==="hotel"?"":(d!=null?"≈ "+km(d)+" em linha reta":"Local a confirmar"), false)+factHtml("Endereço", p.end, true)+'</div>'+
       ((p.aprox||state.geo[p.id])?'<div class="note">'+UI.info+'<span>'+esc(state.geo[p.id]?"Posição ajustada pelo endereço (OpenStreetMap).":(p.aproxTxt||"Posição aproximada no mapa. O Google Maps usa o endereço completo."))+'</span></div>':'')+
@@ -3110,19 +3156,32 @@ function legsHtml(){
 }
 
 /* ---------- Chips, abas, topo ---------- */
+var grpAberto=null;
 function renderChips(){
-  $("#chips").innerHTML=CHIPS.map(function(c){
-    var n=PLACES.filter(function(p){ return p.has && matchFilter(p,c.k) && p.id!=="hotel"; }).length;
-    return '<button class="chip glass'+(filter===c.k?" on":"")+(c.rb?" rb":"")+'" data-f="'+c.k+'" role="tab" aria-selected="'+(filter===c.k)+'" style="--c:'+(c.c||"#0B2545")+'">'+svg(c.ic,2.1)+esc(c.t)+'<span class="n">'+n+'</span></button>';
+  $("#chips").innerHTML=FGRUPOS.map(function(g){
+    var at=g.f.indexOf(filter)>=0, c=at?chipDe(filter):null, ab=grpAberto===g.k, mini=!at && filter!=="all";
+    return '<span class="fg glass'+(at?" on":"")+(ab?" ab":"")+(mini?" mini":"")+'"><button class="fgb" aria-label="'+(c?g.t+": "+esc(c.t):g.t)+'" data-g="'+g.k+'" aria-expanded="'+ab+'" aria-controls="chipPan">'+(c?svg(c.ic,2.1)+esc(c.t):mini?svg(g.ic,2.1):g.t+'<i class="cv">'+UI.chev+'</i>')+'</button>'+
+      (at?'<button class="fgx" data-limpa aria-label="Limpar filtro '+esc(c.t)+'">'+UI.x+'</button>':'')+'</span>';
   }).join("");
-  $("#chips").querySelectorAll("[data-f]").forEach(function(b){ b.onclick=function(){ setFilter(b.getAttribute("data-f"), true); }; });
+  var g=FGRUPOS.filter(function(x){ return x.k===grpAberto; })[0], pan=$("#chipPan");
+  pan.classList.toggle("on",!!g);
+  if(g) pan.innerHTML=g.f.map(chipDe).map(function(c){
+    var n=PLACES.filter(function(p){ return p.has && matchFilter(p,c.k) && p.id!=="hotel"; }).length;
+    return '<button class="fo'+(filter===c.k?" on":"")+(c.rb?" rb":"")+'" data-f="'+c.k+'" aria-pressed="'+(filter===c.k)+'">'+svg(c.ic,2)+'<span>'+esc(c.t)+'</span><small>'+n+'</small></button>';
+  }).join("");
+  $("#chips").querySelectorAll("[data-g]").forEach(function(b){ b.onclick=function(){ var k=b.getAttribute("data-g"); grpAberto=grpAberto===k?null:k; renderChips(); }; });
+  $("#chips").querySelectorAll("[data-limpa]").forEach(function(b){ b.onclick=function(){ setFilter("all"); }; });
+  pan.querySelectorAll("[data-f]").forEach(function(b){ b.onclick=function(){ setFilter(b.getAttribute("data-f"), true); }; });
 }
+function fechaGrupo(){ if(grpAberto){ grpAberto=null; renderChips(); } }
+document.addEventListener("pointerdown",function(e){ if(grpAberto && !e.target.closest("#chips,#chipPan")) fechaGrupo(); },true);
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") fechaGrupo(); });
 function setFilter(f, toggle){
-  filter=(toggle && filter===f && f!=="all")?"all":f; region=null; clearRegion();
+  filter=(toggle && filter===f && f!=="all")?"all":f; grpAberto=null; region=null; clearRegion();
   if(!vDt.classList.contains("off-r")){ history=[]; deselect(); }
   if(tab!=="map"){ tab="map"; syncTabs(); showView(vMap); } else showView(vMap);
   renderChips(); update(true); if(snap==="low"||snap==="hide") setSnap("mid");
-  var nb=$('#chips [data-f="'+filter+'"]'), cs=$("#chips"); if(nb && cs) cs.scrollTo({ left:Math.max(0,nb.offsetLeft-(cs.clientWidth-nb.offsetWidth)/2), behavior:"smooth" });
+  var nb=$("#chips .fg.on"), cs=$("#chips"); if(nb && cs) cs.scrollTo({ left:Math.max(0,nb.offsetLeft-(cs.clientWidth-nb.offsetWidth)/2), behavior:"smooth" });
 }
 function syncTabs(){
   document.querySelectorAll(".tab").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-tab")===tab); });
@@ -3300,7 +3359,7 @@ function applyRoteiro(j){
 }
 /* atualização automática: compara a versão desta página com versao.json, ao abrir e ao voltar para o app.
    Só recarrega a página; roteiro, anotações e salvos ficam no aparelho e não são tocados. */
-var APPV="2026-12-27.5", verT=0;
+var APPV="2026-12-28.1", verT=0;
 function checarVersao(){
   if(location.protocol==="file:" || Date.now()-verT<30000) return; verT=Date.now();
   fetch("versao.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(function(j){
