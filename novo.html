@@ -2086,6 +2086,12 @@ P["mane-copa"].casual=true;
   {"id": "farm-venancio-872", "cat": "farmacia", "tags": ["farmacia"], "ic": "farmacia", "nome": "Drogaria Venancio · nº 872", "cozinha": "Farmácia", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 872, Copacabana", "lat": -22.97465, "lng": -43.18922, "desc": "Outra unidade da rede Venancio, no sentido do Posto 4.", "dica": "Telefone: (21) 3095-1000.", "horario": "Segunda a sexta, 7h às 23h. Sábado, 8h às 23h. Domingo a confirmar.", "preco": "", "wiki": [], "aprox": true, "noGeo": true, "links": {}}
 ].forEach(function(r){ PLACES.push(r); P[r.id]=r; });
 
+/* lugares de Copacabana visitados na noite de 27/12 */
+[
+  {"id": "benza-copa", "cat": "cafe", "ic": "sorvete", "tags": ["gastro", "doce"], "nome": "Sorveteria Benza", "cozinha": "Sorvete artesanal", "area": "Copacabana", "end": "Rua Xavier da Silveira, 45, loja E, Copacabana", "lat": -22.9768, "lng": -43.1906, "aprox": true, "nota": 4.7, "notaN": 9, "desc": "Sorveteria artesanal na mesma rua do hotel, com sabores de frutas brasileiras.", "dica": "Telefone: (21) 2523-0148.", "horario": "Segunda a sábado, 10h às 19h; domingo, 11h às 18h, segundo o Tripadvisor (confirmar).", "preco": "A confirmar", "fotoDe": "piemonte-atlantica", "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d24148186"}},
+  {"id": "maria-rodrigues", "cat": "restaurante", "tags": ["gastro"], "nome": "Maria Rodrigues", "cozinha": "Brasileira, comida caseira", "area": "Copacabana", "end": "Rua Leopoldo Miguez, 107, loja B, Copacabana", "lat": -22.9763, "lng": -43.1911, "aprox": true, "desc": "Restaurante e boteco de comida caseira, com moqueca, filés, peixes e bacalhau.", "dica": "Telefone e WhatsApp: (21) 99339-1700.", "horario": "Terça a domingo, 11h à 0h; segunda a confirmar.", "preco": "A confirmar", "rest": true, "links": {"site": "https://sites.google.com/view/restaurante--maria-rodrigues/p%C3%A1gina-inicial"}}
+].forEach(function(r){ r.r7=1; PLACES.push(r); P[r.id]=r; });
+
 /* passos da viagem de ida: aparecem só no roteiro, sem mapa nem detalhes */
 [
   { id:"congonhas", passo:true, cat:"hotel", ic:"aviao", nome:"Aeroporto de Congonhas", area:"São Paulo", end:"São Paulo", lat:null, lng:null, desc:"Chegada ao aeroporto e almoço na sala VIP.", wiki:[["pt","Aeroporto de São Paulo/Congonhas"],["pt","Aeroporto de Congonhas"]] },
@@ -2397,7 +2403,7 @@ if((state.pv||0)<9){
 var HORAS={ "2026-12-26":{
   tarde:{ congonhas:["12h30","Chegada e almoço na sala VIP"], "voo-ida":["15h",""], hotel:["17h","Chegada ao hotel, por volta das 17h"] },
   noite:{ "guacamole-copa":["20h","Jantar"], "piemonte-atlantica":["21h","Sorvete"], "praia-posto5":["","Depois do sorvete","Caminhada na orla"], hotel:["22h","Retorno ao hotel"] } },
-  "2026-12-27":{ manha:{ "praia-posto9":["Até 12h",""] }, tarde:{ zaza:["","Almoço"], "porto-sabor":["","Açaí"] } } };
+  "2026-12-27":{ manha:{ "praia-posto9":["Até 12h",""] }, tarde:{ zaza:["","Almoço"], "porto-sabor":["","Açaí"] }, noite:{ "drop-coffee":["18h","Café"], "benza-copa":["19h","Sorvete"], "maria-rodrigues":["21h30","Jantar"] } } };
 (function(){
   var K="2026-12-26", D=DEFAULT_PLAN[K]={ manha:[], tarde:[["congonhas",1],["voo-ida",1],["hotel",1]], noite:[["guacamole-copa",1],["piemonte-atlantica",1],["praia-posto5",1],["hotel",1]] };
   DAYS.forEach(function(d){ if(d.k===K){ d.tema="Chegada ao Rio"; d.nota="Almoço na sala VIP de Congonhas, voo às 15h e primeira noite perto do hotel, com jantar, sorvete e caminhada na orla."; } });
@@ -2416,6 +2422,15 @@ var HORAS={ "2026-12-26":{
     p.manha=[{ id:"praia-posto9", s:true }];
     p.tarde=[{ id:"zaza", s:true },{ id:"porto-sabor", s:true }].concat(p.tarde.filter(fora)); p.noite=p.noite.filter(fora);
     state.pv=12; save();
+  }
+})();
+/* v13: domingo, 27, completo, como aconteceu; os outros dias não mudam */
+(function(){
+  var K="2026-12-27", D=DEFAULT_PLAN[K]={ manha:[["praia-posto9",1]], tarde:[["zaza",1],["porto-sabor",1]], noite:[["drop-coffee",1],["benza-copa",1],["maria-rodrigues",1]] };
+  DAYS.forEach(function(d){ if(d.k===K){ d.tema="Praia em Ipanema e noite em Copacabana"; d.nota="Manhã de praia no Posto 9, almoço no Zaza Bistrô e açaí no Porto do Sabor, tudo em Ipanema. No fim do dia, café no Drop Coffee, sorvete na Benza e jantar no Maria Rodrigues, em Copacabana."; } });
+  if((state.pv||0)<13){
+    PERIODS.forEach(function(per){ state.plan[K][per.k]=D[per.k].map(function(x){ return { id:x[0], s:!!x[1] }; }); });
+    state.pv=13; save();
   }
 })();
 if(!state.rev) state.rev=1; /* versão 1 do roteiro.json é igual ao roteiro embutido acima */
@@ -3285,7 +3300,7 @@ function applyRoteiro(j){
 }
 /* atualização automática: compara a versão desta página com versao.json, ao abrir e ao voltar para o app.
    Só recarrega a página; roteiro, anotações e salvos ficam no aparelho e não são tocados. */
-var APPV="2026-12-27.4", verT=0;
+var APPV="2026-12-27.5", verT=0;
 function checarVersao(){
   if(location.protocol==="file:" || Date.now()-verT<30000) return; verT=Date.now();
   fetch("versao.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(function(j){

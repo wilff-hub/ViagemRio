@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-27T13:40:00-03:00",
+  "atualizado": "2026-12-27T23:15:00-03:00",
   "sobre": "Roteiro publicado de Rio sem perrengue. O site e o widget leem este arquivo. Em cada período, os itens com escolhido=true formam o roteiro; os demais são alternativas.",
   "viagem": {
     "titulo": "Rio sem perrengue · Réveillon 2026/27",
@@ -103,8 +103,8 @@
       "semana": "Dom",
       "dia": "27",
       "titulo": "Domingo, 27 de dezembro",
-      "tema": "Praia em Ipanema e jantar com vista",
-      "nota": "Manhã de praia no Posto 9, almoço no Zaza Bistrô e açaí no Porto do Sabor, tudo em Ipanema. À tarde, Ilha Fiscal: a última saída prevista é às 15h30 (confirmar). Depois, jantar no Xian, na cobertura do Bossa Nova Mall, também no Centro, com vista para a Baía de Guanabara. Reserve antes.",
+      "tema": "Praia em Ipanema e noite em Copacabana",
+      "nota": "Manhã de praia no Posto 9, almoço no Zaza Bistrô e açaí no Porto do Sabor, tudo em Ipanema. No fim do dia, café no Drop Coffee, sorvete na Benza e jantar no Maria Rodrigues, em Copacabana.",
       "periodos": {
         "manha": [
           {
@@ -132,38 +132,35 @@
             "escolhido": true,
             "descricao": "Açaí",
             "feito": true
-          },
-          {
-            "id": "ilha-fiscal",
-            "nome": "Ilha Fiscal",
-            "area": "Centro · Baía de Guanabara",
-            "escolhido": true
-          },
-          {
-            "id": "paco-imperial",
-            "nome": "Paço Imperial",
-            "area": "Centro · Praça XV",
-            "escolhido": false
-          },
-          {
-            "id": "orla-conde",
-            "nome": "Orla Conde e Boulevard Olímpico",
-            "area": "Centro · Zona Portuária",
-            "escolhido": false
           }
         ],
         "noite": [
           {
-            "id": "xian",
-            "nome": "Xian Rio",
-            "area": "Centro · Santos Dumont",
-            "escolhido": true
+            "id": "drop-coffee",
+            "nome": "Drop Coffee",
+            "area": "Copacabana",
+            "escolhido": true,
+            "hora": "18h",
+            "descricao": "Café",
+            "feito": true
           },
           {
-            "id": "black-pre",
-            "nome": "Festa Black Pré-NYE (open air)",
-            "area": "Local a confirmar",
-            "escolhido": false
+            "id": "benza-copa",
+            "nome": "Sorveteria Benza",
+            "area": "Copacabana",
+            "escolhido": true,
+            "hora": "19h",
+            "descricao": "Sorvete",
+            "feito": true
+          },
+          {
+            "id": "maria-rodrigues",
+            "nome": "Maria Rodrigues",
+            "area": "Copacabana",
+            "escolhido": true,
+            "hora": "21h30",
+            "descricao": "Jantar",
+            "feito": true
           }
         ]
       }
@@ -1291,6 +1288,47 @@
       "horario": "Segunda a sábado, 9h às 20h; domingos e feriados, 10h às 18h (confirmar no fim de ano).",
       "descricao": "Casa de açaí ao lado da Praça Nossa Senhora da Paz.",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Porto%20do%20Sabor%2C%20Rua%20Visconde%20de%20Piraj%C3%A1%2C%20303%2C%20Ipanema%2C%20Rio%20de%20Janeiro"
+    },
+    "drop-coffee": {
+      "nome": "Drop Coffee",
+      "categoria": "cafe",
+      "categoria_nome": "Cafés e sorvetes",
+      "area": "Copacabana",
+      "endereco": "Av. Nossa Senhora de Copacabana, 1088, Copacabana",
+      "lat": -22.978963,
+      "lng": -43.191048,
+      "cozinha": "Café e lanches",
+      "horario": "Segunda a sábado, 7h às 21h; domingo, 7h às 19h30 (confirmar no fim de ano).",
+      "descricao": "Cafeteria com cappuccino, pão de queijo, waffle e combos de café da manhã.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Drop%20Coffee%2C%20Av.%20Nossa%20Senhora%20de%20Copacabana%2C%201088%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "benza-copa": {
+      "nome": "Sorveteria Benza",
+      "categoria": "cafe",
+      "categoria_nome": "Cafés e sorvetes",
+      "area": "Copacabana",
+      "endereco": "Rua Xavier da Silveira, 45, loja E, Copacabana",
+      "lat": -22.9768,
+      "lng": -43.1906,
+      "aproximado": true,
+      "cozinha": "Sorvete artesanal",
+      "horario": "Segunda a sábado, 10h às 19h; domingo, 11h às 18h, segundo o Tripadvisor (confirmar).",
+      "descricao": "Sorveteria artesanal na mesma rua do hotel, com sabores de frutas brasileiras.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Sorveteria%20Benza%2C%20Rua%20Xavier%20da%20Silveira%2C%2045%2C%20loja%20E%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "maria-rodrigues": {
+      "nome": "Maria Rodrigues",
+      "categoria": "restaurante",
+      "categoria_nome": "Gastronomia",
+      "area": "Copacabana",
+      "endereco": "Rua Leopoldo Miguez, 107, loja B, Copacabana",
+      "lat": -22.9763,
+      "lng": -43.1911,
+      "aproximado": true,
+      "cozinha": "Brasileira, comida caseira",
+      "horario": "Terça a domingo, 11h à 0h; segunda a confirmar.",
+      "descricao": "Restaurante e boteco de comida caseira, com moqueca, filés, peixes e bacalhau.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Maria%20Rodrigues%2C%20Rua%20Leopoldo%20Miguez%2C%20107%2C%20loja%20B%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
     }
   }
 }
