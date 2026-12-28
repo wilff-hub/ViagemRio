@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-27T23:15:00-03:00",
+  "atualizado": "2026-12-28T16:30:00-03:00",
   "sobre": "Roteiro publicado de Rio sem perrengue. O site e o widget leem este arquivo. Em cada período, os itens com escolhido=true formam o roteiro; os demais são alternativas.",
   "viagem": {
     "titulo": "Rio sem perrengue · Réveillon 2026/27",
@@ -171,49 +171,58 @@
       "dia": "28",
       "titulo": "Segunda, 28 de dezembro",
       "tema": "Zona Portuária e noite em Copacabana",
-      "nota": "Segunda é o melhor dia para o Museu do Amanhã (pago e mais vazio). O AquaRio fica a cerca de 15 minutos a pé, pela Orla Conde. O Forte de Copacabana fecha às segundas. À noite, volta para o hotel, jantar no Canton e Quiosque Rainbow, que ficam perto um do outro em Copacabana. Reserve o Canton antes.",
+      "nota": "AquaRio e Museu do Amanhã na Zona Portuária, almoço no Scotton, em Botafogo, e café no Café Cardin, em Copacabana. À noite, ainda em aberto, as sugestões são jantar no Canton e Quiosque Rainbow, que ficam perto um do outro em Copacabana. Reserve o Canton antes.",
       "periodos": {
         "manha": [
-          {
-            "id": "museu-amanha",
-            "nome": "Museu do Amanhã",
-            "area": "Centro · Praça Mauá",
-            "escolhido": true
-          },
-          {
-            "id": "orla-conde",
-            "nome": "Orla Conde e Boulevard Olímpico",
-            "area": "Centro · Zona Portuária",
-            "escolhido": false
-          }
-        ],
-        "tarde": [
           {
             "id": "aquario",
             "nome": "AquaRio",
             "area": "Gamboa · Zona Portuária",
-            "escolhido": true
-          },
-          {
-            "id": "mar",
-            "nome": "MAR · Museu de Arte do Rio",
-            "area": "Centro · Praça Mauá",
-            "escolhido": false
-          },
-          {
-            "id": "coffee-five",
-            "nome": "Coffee Five",
-            "area": "Centro",
-            "escolhido": false
+            "escolhido": true,
+            "hora": "11h",
+            "descricao": "Visita",
+            "feito": true
           }
         ],
-        "noite": [
+        "tarde": [
+          {
+            "id": "museu-amanha",
+            "nome": "Museu do Amanhã",
+            "area": "Centro · Praça Mauá",
+            "escolhido": true,
+            "hora": "12h",
+            "descricao": "Visita",
+            "feito": true
+          },
+          {
+            "id": "scotton",
+            "nome": "Scotton",
+            "area": "Botafogo",
+            "escolhido": true,
+            "hora": "13h30",
+            "descricao": "Almoço",
+            "feito": true
+          },
+          {
+            "id": "cafe-cardin",
+            "nome": "Café Cardin",
+            "area": "Copacabana",
+            "escolhido": true,
+            "hora": "15h30",
+            "descricao": "Café",
+            "feito": true
+          },
           {
             "id": "hotel",
             "nome": "ibis Copacabana Posto 5",
             "area": "Copacabana · Posto 5",
-            "escolhido": true
-          },
+            "escolhido": true,
+            "hora": "16h30",
+            "descricao": "Retorno ao hotel",
+            "feito": true
+          }
+        ],
+        "noite": [
           {
             "id": "canton",
             "nome": "Canton",
@@ -1329,6 +1338,32 @@
       "horario": "Terça a domingo, 11h à 0h; segunda a confirmar.",
       "descricao": "Restaurante e boteco de comida caseira, com moqueca, filés, peixes e bacalhau.",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Maria%20Rodrigues%2C%20Rua%20Leopoldo%20Miguez%2C%20107%2C%20loja%20B%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "scotton": {
+      "nome": "Scotton",
+      "categoria": "restaurante",
+      "categoria_nome": "Gastronomia",
+      "area": "Botafogo",
+      "endereco": "Praia de Botafogo, 228, 2º andar, Botafogo",
+      "lat": -22.9426583,
+      "lng": -43.1813208,
+      "cozinha": "Brasileira, com vista",
+      "horario": "Segunda a sexta, a partir das 12h; fecha aos sábados e domingos (confirmar no fim de ano).",
+      "descricao": "Restaurante no 2º andar do Centro Empresarial Rio, de frente para a Enseada de Botafogo.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Scotton%2C%20Praia%20de%20Botafogo%2C%20228%2C%202%C2%BA%20andar%2C%20Botafogo%2C%20Rio%20de%20Janeiro"
+    },
+    "cafe-cardin": {
+      "nome": "Café Cardin",
+      "categoria": "cafe",
+      "categoria_nome": "Cafés e sorvetes",
+      "area": "Copacabana",
+      "endereco": "Rua Constante Ramos, 44, Copacabana",
+      "lat": -22.9740226,
+      "lng": -43.1886817,
+      "cozinha": "Padaria artesanal e confeitaria",
+      "horario": "Todos os dias, 7h30 às 21h (confirmar no fim de ano).",
+      "descricao": "Padaria de fermentação natural, com pães, tortas, waffles e café da manhã.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Cardin%2C%20Rua%20Constante%20Ramos%2C%2044%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
     }
   }
 }

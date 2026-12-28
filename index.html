@@ -2267,7 +2267,9 @@ function freshPlan(){
 var state = { v:2, plan:freshPlan(), geo:{} };
 try{
   var raw = localStorage.getItem(KEY);
-  if(raw){ var o=JSON.parse(raw); if(o && o.plan) state.plan=o.plan; if(o && o.geo) state.geo=o.geo; }
+  if(raw){ var o=JSON.parse(raw); if(o && o.plan) state.plan=o.plan; if(o && o.geo) state.geo=o.geo;
+    /* sem isto, cada abertura refaria os ajustes do roteiro e desfaria as escolhas feitas no celular */
+    if(o && o.plan){ if(o.pv) state.pv=+o.pv; if(o.rev) state.rev=+o.rev; } }
   else { var old = JSON.parse(localStorage.getItem("rioguia_reveillon_v1")||"null"); if(old && old.plan && old.planVer>=2){ state.plan=old.plan; if(old.geo) state.geo=old.geo; } }
 }catch(e){}
 DAYS.forEach(function(d){ if(!state.plan[d.k]) state.plan[d.k]={}; PERIODS.forEach(function(per){ if(!state.plan[d.k][per.k]) state.plan[d.k][per.k]=[]; }); });
@@ -2441,7 +2443,8 @@ if((state.pv||0)<9){
 var HORAS={ "2026-12-26":{
   tarde:{ congonhas:["12h30","Chegada e almoço na sala VIP"], "voo-ida":["15h",""], hotel:["17h","Chegada ao hotel, por volta das 17h"] },
   noite:{ "guacamole-copa":["20h","Jantar"], "piemonte-atlantica":["21h","Sorvete"], "praia-posto5":["","Depois do sorvete","Caminhada na orla"], hotel:["22h","Retorno ao hotel"] } },
-  "2026-12-27":{ manha:{ "praia-posto9":["Até 12h",""] }, tarde:{ zaza:["","Almoço"], "porto-sabor":["","Açaí"] }, noite:{ "drop-coffee":["18h","Café"], "benza-copa":["19h","Sorvete"], "maria-rodrigues":["21h30","Jantar"] } } };
+  "2026-12-27":{ manha:{ "praia-posto9":["Até 12h",""] }, tarde:{ zaza:["","Almoço"], "porto-sabor":["","Açaí"] }, noite:{ "drop-coffee":["18h","Café"], "benza-copa":["19h","Sorvete"], "maria-rodrigues":["21h30","Jantar"] } },
+  "2026-12-28":{ manha:{ aquario:["11h","Visita"] }, tarde:{ "museu-amanha":["12h","Visita"], scotton:["13h30","Almoço"], "cafe-cardin":["15h30","Café"], hotel:["16h30","Retorno ao hotel"] } } };
 (function(){
   var K="2026-12-26", D=DEFAULT_PLAN[K]={ manha:[], tarde:[["congonhas",1],["voo-ida",1],["hotel",1]], noite:[["guacamole-copa",1],["piemonte-atlantica",1],["praia-posto5",1],["hotel",1]] };
   DAYS.forEach(function(d){ if(d.k===K){ d.tema="Chegada ao Rio"; d.nota="Almoço na sala VIP de Congonhas, voo às 15h e primeira noite perto do hotel, com jantar, sorvete e caminhada na orla."; } });
@@ -2469,6 +2472,18 @@ var HORAS={ "2026-12-26":{
   if((state.pv||0)<13){
     PERIODS.forEach(function(per){ state.plan[K][per.k]=D[per.k].map(function(x){ return { id:x[0], s:!!x[1] }; }); });
     state.pv=13; save();
+  }
+})();
+/* v14: segunda, 28, com a manhã e a tarde como aconteceram; as escolhas da noite não mudam (só o retorno ao hotel passa para a tarde) */
+(function(){
+  var K="2026-12-28", D=DEFAULT_PLAN[K], fora=function(x){ return (x[0]||x.id)!=="hotel"; };
+  D.manha=[["aquario",1]]; D.tarde=[["museu-amanha",1],["scotton",1],["cafe-cardin",1],["hotel",1]]; D.noite=D.noite.filter(fora);
+  DAYS.forEach(function(d){ if(d.k===K) d.nota="AquaRio e Museu do Amanhã na Zona Portuária, almoço no Scotton, em Botafogo, e café no Café Cardin, em Copacabana. À noite, ainda em aberto, as sugestões são jantar no Canton e Quiosque Rainbow, que ficam perto um do outro em Copacabana. Reserve o Canton antes."; });
+  if((state.pv||0)<14){
+    var p=state.plan[K];
+    ["manha","tarde"].forEach(function(k){ p[k]=D[k].map(function(x){ return { id:x[0], s:!!x[1] }; }); });
+    p.noite=p.noite.filter(fora);
+    state.pv=14; save();
   }
 })();
 if(!state.rev) state.rev=1; /* versão 1 do roteiro.json é igual ao roteiro embutido acima */
@@ -3359,7 +3374,7 @@ function applyRoteiro(j){
 }
 /* atualização automática: compara a versão desta página com versao.json, ao abrir e ao voltar para o app.
    Só recarrega a página; roteiro, anotações e salvos ficam no aparelho e não são tocados. */
-var APPV="2026-12-28.1", verT=0;
+var APPV="2026-12-28.2", verT=0;
 function checarVersao(){
   if(location.protocol==="file:" || Date.now()-verT<30000) return; verT=Date.now();
   fetch("versao.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(function(j){
