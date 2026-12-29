@@ -1615,11 +1615,11 @@ var PLACES = [
     desc:"Bar e clube LGBT de Copacabana: shows mais cedo e DJs até tarde, com clima misto e amistoso.",
     horario:"Segunda a sábado, 20h às 5h; domingo, 22h às 5h (confirmar).",
     preco:"A confirmar", custo:null, status:"confirmar" },
-  { id:"maxims", cat:"lgbt", nome:"Maxim's Rio", area:"Copacabana · Posto 2",
-    end:"Av. Atlântica, 1850, Copacabana", lat:-22.96850, lng:-43.17960, aprox:true,
-    desc:"Bar gay clássico de frente para a praia, com pop e hits brasileiros.",
-    horario:"Quarta e quinta, 22h às 3h; sexta e sábado, 22h às 5h; domingo, 22h às 3h; fecha segunda e terça (confirmar).",
-    preco:"A confirmar", custo:null, status:"confirmar" },
+  { id:"maxims", cat:"restaurante", tags:["gastro"], rest:true, nome:"Maxim's Rio", cozinha:"Brasileira e frutos do mar", area:"Copacabana · Posto 2",
+    end:"Av. Atlântica, 1850, Copacabana", lat:-22.96850, lng:-43.17960, aprox:true, nota:3.5, notaN:676,
+    desc:"Restaurante e bar tradicional de frente para a praia, com frutos do mar, carnes e petiscos.",
+    dica:"Telefone: (21) 2255-7444.", horario:"Todos os dias, 12h à 1h, segundo o Tripadvisor (confirmar no fim de ano).",
+    preco:"Intermediário, segundo o Tripadvisor", custo:null, links:{ ta:"https://www.tripadvisor.com/Restaurant_Review-g303506-d2095133" } },
   { id:"rainbow", cat:"lgbt", nome:"Quiosque Rainbow", area:"Copacabana · Posto 2",
     end:"Av. Atlântica, em frente ao Copacabana Palace", lat:-22.96740, lng:-43.17810, noGeo:true,
     desc:"Quiosque LGBT na orla, ponto de encontro tradicional para drinques e petiscos depois da praia.",
@@ -3374,7 +3374,7 @@ function applyRoteiro(j){
 }
 /* atualização automática: compara a versão desta página com versao.json, ao abrir e ao voltar para o app.
    Só recarrega a página; roteiro, anotações e salvos ficam no aparelho e não são tocados. */
-var APPV="2026-12-28.2", verT=0;
+var APPV="2026-12-28.3", verT=0;
 function checarVersao(){
   if(location.protocol==="file:" || Date.now()-verT<30000) return; verT=Date.now();
   fetch("versao.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(function(j){
