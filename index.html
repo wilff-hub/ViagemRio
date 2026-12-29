@@ -2128,6 +2128,11 @@ P["mane-copa"].casual=true;
   {"id": "gym-smart-749", "cat": "academia", "tags": ["academia"], "ic": "academia", "nome": "Smart Fit · nº 749", "cozinha": "Academia", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 749, Copacabana", "lat": -22.972395, "lng": -43.187715, "desc": "Outra unidade da rede Smart Fit, no sentido do Posto 4.", "dica": "Pergunte na recepção pela diária antes de ir: a página da unidade só mostra planos mensais.", "horario": "Segunda a sexta, 5h às 23h; sábado, 8h às 17h; domingo e feriado, 8h às 14h (confirmar no fim de ano).", "preco": "Diária: um guia cita R$ 29,90 como valor comum da rede e R$ 49,90 em outra unidade de Copacabana (confirmar)", "wiki": [], "noGeo": true, "links": {"site": "https://www.smartfit.com.br/academias/nsa-copacabana-749"}}
 ].forEach(function(r){ PLACES.push(r); P[r.id]=r; });
 
+/* jantar de 28/12 */
+[
+  {"id": "aipo-aipim", "cat": "restaurante", "tags": ["gastro"], "nome": "Aipo e Aipim", "cozinha": "Brasileira", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 920, Copacabana", "lat": -22.975355, "lng": -43.189963, "nota": 4.3, "notaN": 2679, "notaF": "Google", "desc": "Restaurante de comida brasileira, com opções vegetarianas, na avenida principal de Copacabana.", "dica": "Telefone: (21) 2146-1755.", "horario": "Segunda a sexta, 11h às 22h; sábado e domingo, 11h às 17h (confirmar no fim de ano).", "preco": "Intermediário, segundo o Tripadvisor", "rest": true, "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d3445850"}}
+].forEach(function(r){ r.r7=1; PLACES.push(r); P[r.id]=r; });
+
 /* passos da viagem de ida: aparecem só no roteiro, sem mapa nem detalhes */
 [
   { id:"congonhas", passo:true, cat:"hotel", ic:"aviao", nome:"Aeroporto de Congonhas", area:"São Paulo", end:"São Paulo", lat:null, lng:null, desc:"Chegada ao aeroporto e almoço na sala VIP.", wiki:[["pt","Aeroporto de São Paulo/Congonhas"],["pt","Aeroporto de Congonhas"]] },
@@ -2444,7 +2449,7 @@ var HORAS={ "2026-12-26":{
   tarde:{ congonhas:["12h30","Chegada e almoço na sala VIP"], "voo-ida":["15h",""], hotel:["17h","Chegada ao hotel, por volta das 17h"] },
   noite:{ "guacamole-copa":["20h","Jantar"], "piemonte-atlantica":["21h","Sorvete"], "praia-posto5":["","Depois do sorvete","Caminhada na orla"], hotel:["22h","Retorno ao hotel"] } },
   "2026-12-27":{ manha:{ "praia-posto9":["Até 12h",""] }, tarde:{ zaza:["","Almoço"], "porto-sabor":["","Açaí"] }, noite:{ "drop-coffee":["18h","Café"], "benza-copa":["19h","Sorvete"], "maria-rodrigues":["21h30","Jantar"] } },
-  "2026-12-28":{ manha:{ aquario:["11h","Visita"] }, tarde:{ "museu-amanha":["12h","Visita"], scotton:["13h30","Almoço"], "cafe-cardin":["15h30","Café"], hotel:["16h30","Retorno ao hotel"] } } };
+  "2026-12-28":{ manha:{ aquario:["11h","Visita"] }, tarde:{ "museu-amanha":["12h","Visita"], scotton:["13h30","Almoço"], "cafe-cardin":["15h30","Café"], hotel:["16h30","Retorno ao hotel"] }, noite:{ "aipo-aipim":["21h","Jantar"] } } };
 (function(){
   var K="2026-12-26", D=DEFAULT_PLAN[K]={ manha:[], tarde:[["congonhas",1],["voo-ida",1],["hotel",1]], noite:[["guacamole-copa",1],["piemonte-atlantica",1],["praia-posto5",1],["hotel",1]] };
   DAYS.forEach(function(d){ if(d.k===K){ d.tema="Chegada ao Rio"; d.nota="Almoço na sala VIP de Congonhas, voo às 15h e primeira noite perto do hotel, com jantar, sorvete e caminhada na orla."; } });
@@ -2485,6 +2490,12 @@ var HORAS={ "2026-12-26":{
     p.noite=p.noite.filter(fora);
     state.pv=14; save();
   }
+})();
+/* v15: segunda, 28, com a noite como aconteceu; os outros dias não mudam */
+(function(){
+  var K="2026-12-28", D=DEFAULT_PLAN[K]; D.noite=[["aipo-aipim",1]];
+  DAYS.forEach(function(d){ if(d.k===K) d.nota="AquaRio e Museu do Amanhã na Zona Portuária, almoço no Scotton, em Botafogo, e café no Café Cardin, em Copacabana. À noite, jantar no Aipo e Aipim, perto do hotel."; });
+  if((state.pv||0)<15){ state.plan[K].noite=[{ id:"aipo-aipim", s:true }]; state.pv=15; save(); }
 })();
 if(!state.rev) state.rev=1; /* versão 1 do roteiro.json é igual ao roteiro embutido acima */
 
@@ -3374,7 +3385,7 @@ function applyRoteiro(j){
 }
 /* atualização automática: compara a versão desta página com versao.json, ao abrir e ao voltar para o app.
    Só recarrega a página; roteiro, anotações e salvos ficam no aparelho e não são tocados. */
-var APPV="2026-12-28.3", verT=0;
+var APPV="2026-12-28.4", verT=0;
 function checarVersao(){
   if(location.protocol==="file:" || Date.now()-verT<30000) return; verT=Date.now();
   fetch("versao.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(function(j){

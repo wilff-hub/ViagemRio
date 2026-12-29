@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-28T16:30:00-03:00",
+  "atualizado": "2026-12-28T22:20:00-03:00",
   "sobre": "Roteiro publicado de Rio sem perrengue. O site e o widget leem este arquivo. Em cada período, os itens com escolhido=true formam o roteiro; os demais são alternativas.",
   "viagem": {
     "titulo": "Rio sem perrengue · Réveillon 2026/27",
@@ -171,7 +171,7 @@
       "dia": "28",
       "titulo": "Segunda, 28 de dezembro",
       "tema": "Zona Portuária e noite em Copacabana",
-      "nota": "AquaRio e Museu do Amanhã na Zona Portuária, almoço no Scotton, em Botafogo, e café no Café Cardin, em Copacabana. À noite, ainda em aberto, as sugestões são jantar no Canton e Quiosque Rainbow, que ficam perto um do outro em Copacabana. Reserve o Canton antes.",
+      "nota": "AquaRio e Museu do Amanhã na Zona Portuária, almoço no Scotton, em Botafogo, e café no Café Cardin, em Copacabana. À noite, jantar no Aipo e Aipim, perto do hotel.",
       "periodos": {
         "manha": [
           {
@@ -224,40 +224,13 @@
         ],
         "noite": [
           {
-            "id": "canton",
-            "nome": "Canton",
-            "area": "Copacabana · Posto 2",
-            "escolhido": true
-          },
-          {
-            "id": "rainbow",
-            "nome": "Quiosque Rainbow",
-            "area": "Copacabana · Posto 2",
-            "escolhido": true
-          },
-          {
-            "id": "deck-pestana",
-            "nome": "Deck Bar · Pestana Rio Atlântica",
+            "id": "aipo-aipim",
+            "nome": "Aipo e Aipim",
             "area": "Copacabana",
-            "escolhido": false
-          },
-          {
-            "id": "arataca",
-            "nome": "Arataca",
-            "area": "Copacabana",
-            "escolhido": false
-          },
-          {
-            "id": "pink-flamingo",
-            "nome": "Pink Flamingo",
-            "area": "Copacabana · Posto 6",
-            "escolhido": false
-          },
-          {
-            "id": "tchiboom",
-            "nome": "Festa Tchiboom e Jungle",
-            "area": "Local a confirmar",
-            "escolhido": false
+            "escolhido": true,
+            "hora": "21h",
+            "descricao": "Jantar",
+            "feito": true
           }
         ]
       }
@@ -1364,6 +1337,19 @@
       "horario": "Todos os dias, 7h30 às 21h (confirmar no fim de ano).",
       "descricao": "Padaria de fermentação natural, com pães, tortas, waffles e café da manhã.",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Cardin%2C%20Rua%20Constante%20Ramos%2C%2044%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "aipo-aipim": {
+      "nome": "Aipo e Aipim",
+      "categoria": "restaurante",
+      "categoria_nome": "Gastronomia",
+      "area": "Copacabana",
+      "endereco": "Av. Nossa Senhora de Copacabana, 920, Copacabana",
+      "lat": -22.975355,
+      "lng": -43.189963,
+      "cozinha": "Brasileira",
+      "horario": "Segunda a sexta, 11h às 22h; sábado e domingo, 11h às 17h (confirmar no fim de ano).",
+      "descricao": "Restaurante de comida brasileira, com opções vegetarianas, na avenida principal de Copacabana.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Aipo%20e%20Aipim%2C%20Av.%20Nossa%20Senhora%20de%20Copacabana%2C%20920%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
     }
   }
 }
