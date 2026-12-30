@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-29T23:06:00-03:00",
+  "atualizado": "2026-12-29T23:12:00-03:00",
   "sobre": "Roteiro publicado de Rio sem perrengue. O site e o widget leem este arquivo. Em cada período, os itens com escolhido=true formam o roteiro; os demais são alternativas.",
   "viagem": {
     "titulo": "Rio sem perrengue · Réveillon 2026/27",
@@ -241,7 +241,7 @@
       "dia": "29",
       "titulo": "Terça, 29 de dezembro",
       "tema": "Praia Vermelha e noite em Copacabana",
-      "nota": "Manhã na Praia Vermelha, na Urca, e almoço no Basha, em Copacabana. Depois, caminhada até o hotel e descanso. À noite, jantar e chope no Boteco Bom de Copo, na Rua Constante Ramos.",
+      "nota": "Manhã na Praia Vermelha, na Urca, e almoço no Basha, em Copacabana. Depois, caminhada até o hotel e descanso. À noite, jantar e chope no Boteco Bom de Copo, na Rua Constante Ramos, e volta a pé pela orla até o hotel.",
       "periodos": {
         "manha": [
           {
@@ -280,7 +280,16 @@
             "nome": "Boteco Bom de Copo",
             "area": "Copacabana",
             "escolhido": true,
+            "hora": "21h30",
             "descricao": "Jantar e chope",
+            "feito": true
+          },
+          {
+            "id": "hotel",
+            "nome": "ibis Copacabana Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": true,
+            "descricao": "Volta a pé pela orla",
             "feito": true
           }
         ]

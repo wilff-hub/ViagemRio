@@ -2456,7 +2456,7 @@ var HORAS={ "2026-12-26":{
   noite:{ "guacamole-copa":["20h","Jantar"], "piemonte-atlantica":["21h","Sorvete"], "praia-posto5":["","Depois do sorvete","Caminhada na orla"], hotel:["22h","Retorno ao hotel"] } },
   "2026-12-27":{ manha:{ "praia-posto9":["Até 12h",""] }, tarde:{ zaza:["","Almoço"], "porto-sabor":["","Açaí"] }, noite:{ "drop-coffee":["18h","Café"], "benza-copa":["19h","Sorvete"], "maria-rodrigues":["21h30","Jantar"] } },
   "2026-12-28":{ manha:{ aquario:["11h","Visita"] }, tarde:{ "museu-amanha":["12h","Visita"], scotton:["13h30","Almoço"], "cafe-cardin":["15h30","Café"], hotel:["16h30","Retorno ao hotel"] }, noite:{ "aipo-aipim":["21h","Jantar"] } },
-  "2026-12-29":{ manha:{ "praia-vermelha":["10h","Praia"] }, tarde:{ basha:["14h","Almoço"], hotel:["16h","Volta a pé e descanso"] }, noite:{ "bom-de-copo":["","Jantar e chope"] } } };
+  "2026-12-29":{ manha:{ "praia-vermelha":["10h","Praia"] }, tarde:{ basha:["14h","Almoço"], hotel:["16h","Volta a pé e descanso"] }, noite:{ "bom-de-copo":["21h30","Jantar e chope"], hotel:["","Volta a pé pela orla"] } } };
 (function(){
   var K="2026-12-26", D=DEFAULT_PLAN[K]={ manha:[], tarde:[["congonhas",1],["voo-ida",1],["hotel",1]], noite:[["guacamole-copa",1],["piemonte-atlantica",1],["praia-posto5",1],["hotel",1]] };
   DAYS.forEach(function(d){ if(d.k===K){ d.tema="Chegada ao Rio"; d.nota="Almoço na sala VIP de Congonhas, voo às 15h e primeira noite perto do hotel, com jantar, sorvete e caminhada na orla."; } });
@@ -2506,11 +2506,16 @@ var HORAS={ "2026-12-26":{
 })();
 /* v16: terça, 29, como aconteceu; os outros dias não mudam */
 (function(){
-  var K="2026-12-29", D=DEFAULT_PLAN[K]={ manha:[["praia-vermelha",1]], tarde:[["basha",1],["hotel",1]], noite:[["bom-de-copo",1]] };
-  DAYS.forEach(function(d){ if(d.k===K){ d.tema="Praia Vermelha e noite em Copacabana"; d.nota="Manhã na Praia Vermelha, na Urca, e almoço no Basha, em Copacabana. Depois, caminhada até o hotel e descanso. À noite, jantar e chope no Boteco Bom de Copo, na Rua Constante Ramos."; } });
+  var K="2026-12-29", D=DEFAULT_PLAN[K]={ manha:[["praia-vermelha",1]], tarde:[["basha",1],["hotel",1]], noite:[["bom-de-copo",1],["hotel",1]] };
+  DAYS.forEach(function(d){ if(d.k===K){ d.tema="Praia Vermelha e noite em Copacabana"; d.nota="Manhã na Praia Vermelha, na Urca, e almoço no Basha, em Copacabana. Depois, caminhada até o hotel e descanso. À noite, jantar e chope no Boteco Bom de Copo, na Rua Constante Ramos, e volta a pé pela orla até o hotel."; } });
   if((state.pv||0)<16){
     PERIODS.forEach(function(per){ state.plan[K][per.k]=D[per.k].map(function(x){ return { id:x[0], s:!!x[1] }; }); });
     state.pv=16; save();
+  }
+  /* v17: volta ao hotel no fim da noite, para quem já tinha aberto a v16 */
+  if(state.pv<17){
+    var n=state.plan[K].noite; if(!n.some(function(x){ return x.id==="hotel"; })) n.push({ id:"hotel", s:true });
+    state.pv=17; save();
   }
 })();
 if(!state.rev) state.rev=1; /* versão 1 do roteiro.json é igual ao roteiro embutido acima */
@@ -3401,7 +3406,7 @@ function applyRoteiro(j){
 }
 /* atualização automática: compara a versão desta página com versao.json, ao abrir e ao voltar para o app.
    Só recarrega a página; roteiro, anotações e salvos ficam no aparelho e não são tocados. */
-var APPV="2026-12-29.1", verT=0;
+var APPV="2026-12-29.2", verT=0;
 function checarVersao(){
   if(location.protocol==="file:" || Date.now()-verT<30000) return; verT=Date.now();
   fetch("versao.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(function(j){
