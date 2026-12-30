@@ -2133,6 +2133,12 @@ P["mane-copa"].casual=true;
   {"id": "aipo-aipim", "cat": "restaurante", "tags": ["gastro"], "nome": "Aipo e Aipim", "cozinha": "Brasileira", "area": "Copacabana", "end": "Av. Nossa Senhora de Copacabana, 920, Copacabana", "lat": -22.975355, "lng": -43.189963, "nota": 4.3, "notaN": 2679, "notaF": "Google", "desc": "Restaurante de comida brasileira, com opções vegetarianas, na avenida principal de Copacabana.", "dica": "Telefone: (21) 2146-1755.", "horario": "Segunda a sexta, 11h às 22h; sábado e domingo, 11h às 17h (confirmar no fim de ano).", "preco": "Intermediário, segundo o Tripadvisor", "rest": true, "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d3445850"}}
 ].forEach(function(r){ r.r7=1; PLACES.push(r); P[r.id]=r; });
 
+/* lugares visitados em 29/12 */
+[
+  {"id": "praia-vermelha", "cat": "arlivre", "ic": "praia", "nome": "Praia Vermelha", "area": "Urca", "end": "Praça General Tibúrcio, Urca", "aprox": true, "noGeo": true, "desc": "Praia pequena na Urca, aos pés do Pão de Açúcar e ao lado da Pista Cláudio Coutinho.", "horario": "Livre", "preco": "Gratuito", "custo": 0, "wiki": [["pt", "Praia Vermelha (Rio de Janeiro)"], ["pt", "Pista Cláudio Coutinho"]], "lat": -22.9553, "lng": -43.165},
+  {"id": "bom-de-copo", "cat": "restaurante", "tags": ["gastro", "noite"], "nome": "Boteco Bom de Copo", "cozinha": "Boteco", "area": "Copacabana", "end": "Rua Constante Ramos, 120, Copacabana", "lat": -22.97294, "lng": -43.19135, "aprox": true, "desc": "Boteco na parte interna de Copacabana, para jantar e tomar chope.", "dica": "Telefone: (21) 3586-4005.", "horario": "A confirmar", "preco": "A confirmar", "rest": true, "r7": 1}
+].forEach(function(r){ PLACES.push(r); P[r.id]=r; });
+
 /* passos da viagem de ida: aparecem só no roteiro, sem mapa nem detalhes */
 [
   { id:"congonhas", passo:true, cat:"hotel", ic:"aviao", nome:"Aeroporto de Congonhas", area:"São Paulo", end:"São Paulo", lat:null, lng:null, desc:"Chegada ao aeroporto e almoço na sala VIP.", wiki:[["pt","Aeroporto de São Paulo/Congonhas"],["pt","Aeroporto de Congonhas"]] },
@@ -2449,7 +2455,8 @@ var HORAS={ "2026-12-26":{
   tarde:{ congonhas:["12h30","Chegada e almoço na sala VIP"], "voo-ida":["15h",""], hotel:["17h","Chegada ao hotel, por volta das 17h"] },
   noite:{ "guacamole-copa":["20h","Jantar"], "piemonte-atlantica":["21h","Sorvete"], "praia-posto5":["","Depois do sorvete","Caminhada na orla"], hotel:["22h","Retorno ao hotel"] } },
   "2026-12-27":{ manha:{ "praia-posto9":["Até 12h",""] }, tarde:{ zaza:["","Almoço"], "porto-sabor":["","Açaí"] }, noite:{ "drop-coffee":["18h","Café"], "benza-copa":["19h","Sorvete"], "maria-rodrigues":["21h30","Jantar"] } },
-  "2026-12-28":{ manha:{ aquario:["11h","Visita"] }, tarde:{ "museu-amanha":["12h","Visita"], scotton:["13h30","Almoço"], "cafe-cardin":["15h30","Café"], hotel:["16h30","Retorno ao hotel"] }, noite:{ "aipo-aipim":["21h","Jantar"] } } };
+  "2026-12-28":{ manha:{ aquario:["11h","Visita"] }, tarde:{ "museu-amanha":["12h","Visita"], scotton:["13h30","Almoço"], "cafe-cardin":["15h30","Café"], hotel:["16h30","Retorno ao hotel"] }, noite:{ "aipo-aipim":["21h","Jantar"] } },
+  "2026-12-29":{ manha:{ "praia-vermelha":["10h","Praia"] }, tarde:{ basha:["14h","Almoço"], hotel:["16h","Volta a pé e descanso"] }, noite:{ "bom-de-copo":["","Jantar e chope"] } } };
 (function(){
   var K="2026-12-26", D=DEFAULT_PLAN[K]={ manha:[], tarde:[["congonhas",1],["voo-ida",1],["hotel",1]], noite:[["guacamole-copa",1],["piemonte-atlantica",1],["praia-posto5",1],["hotel",1]] };
   DAYS.forEach(function(d){ if(d.k===K){ d.tema="Chegada ao Rio"; d.nota="Almoço na sala VIP de Congonhas, voo às 15h e primeira noite perto do hotel, com jantar, sorvete e caminhada na orla."; } });
@@ -2496,6 +2503,15 @@ var HORAS={ "2026-12-26":{
   var K="2026-12-28", D=DEFAULT_PLAN[K]; D.noite=[["aipo-aipim",1]];
   DAYS.forEach(function(d){ if(d.k===K) d.nota="AquaRio e Museu do Amanhã na Zona Portuária, almoço no Scotton, em Botafogo, e café no Café Cardin, em Copacabana. À noite, jantar no Aipo e Aipim, perto do hotel."; });
   if((state.pv||0)<15){ state.plan[K].noite=[{ id:"aipo-aipim", s:true }]; state.pv=15; save(); }
+})();
+/* v16: terça, 29, como aconteceu; os outros dias não mudam */
+(function(){
+  var K="2026-12-29", D=DEFAULT_PLAN[K]={ manha:[["praia-vermelha",1]], tarde:[["basha",1],["hotel",1]], noite:[["bom-de-copo",1]] };
+  DAYS.forEach(function(d){ if(d.k===K){ d.tema="Praia Vermelha e noite em Copacabana"; d.nota="Manhã na Praia Vermelha, na Urca, e almoço no Basha, em Copacabana. Depois, caminhada até o hotel e descanso. À noite, jantar e chope no Boteco Bom de Copo, na Rua Constante Ramos."; } });
+  if((state.pv||0)<16){
+    PERIODS.forEach(function(per){ state.plan[K][per.k]=D[per.k].map(function(x){ return { id:x[0], s:!!x[1] }; }); });
+    state.pv=16; save();
+  }
 })();
 if(!state.rev) state.rev=1; /* versão 1 do roteiro.json é igual ao roteiro embutido acima */
 
@@ -3385,7 +3401,7 @@ function applyRoteiro(j){
 }
 /* atualização automática: compara a versão desta página com versao.json, ao abrir e ao voltar para o app.
    Só recarrega a página; roteiro, anotações e salvos ficam no aparelho e não são tocados. */
-var APPV="2026-12-28.4", verT=0;
+var APPV="2026-12-29.1", verT=0;
 function checarVersao(){
   if(location.protocol==="file:" || Date.now()-verT<30000) return; verT=Date.now();
   fetch("versao.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(function(j){

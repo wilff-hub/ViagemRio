@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-28T22:20:00-03:00",
+  "atualizado": "2026-12-29T23:06:00-03:00",
   "sobre": "Roteiro publicado de Rio sem perrengue. O site e o widget leem este arquivo. Em cada período, os itens com escolhido=true formam o roteiro; os demais são alternativas.",
   "viagem": {
     "titulo": "Rio sem perrengue · Réveillon 2026/27",
@@ -240,55 +240,48 @@
       "semana": "Ter",
       "dia": "29",
       "titulo": "Terça, 29 de dezembro",
-      "tema": "Verde, arte moderna e choro",
-      "nota": "Jardim Botânico logo na abertura, às 8h, quando está mais fresco e vazio. À tarde, o MAM fica no caminho de volta pelo Aterro. O CCBB fecha às terças. No Bip Bip, terça é dia de roda de choro.",
+      "tema": "Praia Vermelha e noite em Copacabana",
+      "nota": "Manhã na Praia Vermelha, na Urca, e almoço no Basha, em Copacabana. Depois, caminhada até o hotel e descanso. À noite, jantar e chope no Boteco Bom de Copo, na Rua Constante Ramos.",
       "periodos": {
         "manha": [
           {
-            "id": "jardim-botanico",
-            "nome": "Jardim Botânico do Rio",
-            "area": "Jardim Botânico",
-            "escolhido": true
-          },
-          {
-            "id": "forte-leme",
-            "nome": "Forte do Leme (Duque de Caxias)",
-            "area": "Leme",
-            "escolhido": false
-          },
-          {
-            "id": "mar",
-            "nome": "MAR · Museu de Arte do Rio",
-            "area": "Centro · Praça Mauá",
-            "escolhido": false
+            "id": "praia-vermelha",
+            "nome": "Praia Vermelha",
+            "area": "Urca",
+            "escolhido": true,
+            "hora": "10h",
+            "descricao": "Praia",
+            "feito": true
           }
         ],
         "tarde": [
           {
-            "id": "mam",
-            "nome": "MAM Rio",
-            "area": "Parque do Flamengo",
-            "escolhido": true
+            "id": "basha",
+            "nome": "Basha",
+            "area": "Copacabana · Lido",
+            "escolhido": true,
+            "hora": "14h",
+            "descricao": "Almoço",
+            "feito": true
           },
           {
-            "id": "mar",
-            "nome": "MAR · Museu de Arte do Rio",
-            "area": "Centro · Praça Mauá",
-            "escolhido": false
+            "id": "hotel",
+            "nome": "ibis Copacabana Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": true,
+            "hora": "16h",
+            "descricao": "Volta a pé e descanso",
+            "feito": true
           }
         ],
         "noite": [
           {
-            "id": "isabel-lounge",
-            "nome": "Isabel Lounge · Hilton",
-            "area": "Leme",
-            "escolhido": true
-          },
-          {
-            "id": "oculto",
-            "nome": "Festa Oculto",
-            "area": "Local a confirmar",
-            "escolhido": false
+            "id": "bom-de-copo",
+            "nome": "Boteco Bom de Copo",
+            "area": "Copacabana",
+            "escolhido": true,
+            "descricao": "Jantar e chope",
+            "feito": true
           }
         ]
       }
@@ -1350,6 +1343,35 @@
       "horario": "Segunda a sexta, 11h às 22h; sábado e domingo, 11h às 17h (confirmar no fim de ano).",
       "descricao": "Restaurante de comida brasileira, com opções vegetarianas, na avenida principal de Copacabana.",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Aipo%20e%20Aipim%2C%20Av.%20Nossa%20Senhora%20de%20Copacabana%2C%20920%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "praia-vermelha": {
+      "nome": "Praia Vermelha",
+      "categoria": "arlivre",
+      "categoria_nome": "Praias e natureza",
+      "area": "Urca",
+      "endereco": "Praça General Tibúrcio, Urca",
+      "lat": -22.9553,
+      "lng": -43.165,
+      "aproximado": true,
+      "horario": "Livre",
+      "preco": "Gratuito",
+      "descricao": "Praia pequena na Urca, aos pés do Pão de Açúcar e ao lado da Pista Cláudio Coutinho.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Praia%20Vermelha%2C%20Pra%C3%A7a%20General%20Tib%C3%BArcio%2C%20Urca%2C%20Rio%20de%20Janeiro"
+    },
+    "bom-de-copo": {
+      "nome": "Boteco Bom de Copo",
+      "categoria": "restaurante",
+      "categoria_nome": "Gastronomia",
+      "area": "Copacabana",
+      "endereco": "Rua Constante Ramos, 120, Copacabana",
+      "lat": -22.97294,
+      "lng": -43.19135,
+      "aproximado": true,
+      "cozinha": "Boteco",
+      "horario": "A confirmar",
+      "preco": "A confirmar",
+      "descricao": "Boteco na parte interna de Copacabana, para jantar e tomar chope.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Boteco%20Bom%20de%20Copo%2C%20Rua%20Constante%20Ramos%2C%20120%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
     }
   }
 }
