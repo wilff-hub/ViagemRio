@@ -1445,7 +1445,7 @@ var GEO = {"land":[[[[-22.9041,-43.13678],[-22.90158,-43.13624],[-22.89999,-43.1
 var TRIP = {
   nome: "Réveillon no Rio",
   inicio: "2026-12-26T00:00:00-03:00",
-  fim: "2027-01-02T12:00:00-03:00",
+  fim: "2027-01-02T18:05:00-03:00",
   hotel: { nome: "ibis Copacabana Posto 5", end: "Rua Xavier da Silveira, 82, Copacabana", lat: -22.97612, lng: -43.19187 },
   pesquisa: "17/11/2026"
 };
@@ -2151,7 +2151,10 @@ P["mane-copa"].casual=true;
 /* passos da viagem de ida: aparecem só no roteiro, sem mapa nem detalhes */
 [
   { id:"congonhas", passo:true, cat:"hotel", ic:"aviao", nome:"Aeroporto de Congonhas", area:"São Paulo", end:"São Paulo", lat:null, lng:null, desc:"Chegada ao aeroporto e almoço na sala VIP.", wiki:[["pt","Aeroporto de São Paulo/Congonhas"],["pt","Aeroporto de Congonhas"]] },
-  { id:"voo-ida", passo:true, cat:"hotel", ic:"aviao", nome:"Voo para o Rio", area:"Saída de Congonhas", end:"São Paulo", lat:null, lng:null, desc:"Voo de São Paulo para o Rio de Janeiro.", fotoDe:"maxims" }
+  { id:"voo-ida", passo:true, cat:"hotel", ic:"aviao", nome:"Voo para o Rio", area:"Saída de Congonhas", end:"São Paulo", lat:null, lng:null, desc:"Voo de São Paulo para o Rio de Janeiro.", fotoDe:"maxims" },
+  { id:"volta-hotel", passo:true, cat:"hotel", ic:"hotel", nome:"ibis Copacabana Posto 5", area:"Copacabana · Posto 5", end:"Rua Xavier da Silveira, 82, Copacabana", lat:null, lng:null, desc:"Volta ao hotel depois dos fogos.", fotoDe:"hotel" },
+  { id:"voo-cancelado", passo:true, cat:"hotel", ic:"aviao", nome:"Voo de volta", area:"Aeroporto a confirmar", end:"Rio de Janeiro", lat:null, lng:null, desc:"Voo das 10h55, cancelado.", fotoDe:"aeroporto" },
+  { id:"voo-volta", passo:true, cat:"hotel", ic:"aviao", nome:"Voo de volta", area:"Aeroporto a confirmar", end:"Rio de Janeiro", lat:null, lng:null, desc:"Voo das 18h05, que substituiu o das 10h55.", fotoDe:"aeroporto" }
 ].forEach(function(r){ PLACES.push(r); P[r.id]=r; });
 
 /* ---------- Categorias para filtros e ícones ---------- */
@@ -2466,9 +2469,10 @@ var HORAS={ "2026-12-26":{
   "2026-12-27":{ manha:{ "praia-posto9":["Até 12h",""] }, tarde:{ zaza:["","Almoço"], "porto-sabor":["","Açaí"] }, noite:{ "drop-coffee":["18h","Café"], "benza-copa":["19h","Sorvete"], "maria-rodrigues":["21h30","Jantar"] } },
   "2026-12-28":{ manha:{ aquario:["11h","Visita"] }, tarde:{ "museu-amanha":["12h","Visita"], scotton:["13h30","Almoço"], "cafe-cardin":["15h30","Café"], hotel:["16h30","Retorno ao hotel"] }, noite:{ "aipo-aipim":["21h","Jantar"] } },
   "2026-12-29":{ manha:{ "praia-vermelha":["10h","Praia"] }, tarde:{ basha:["14h","Almoço"], hotel:["16h","Volta a pé e descanso"] }, noite:{ "bom-de-copo":["21h30","Jantar e chope"], hotel:["","Volta a pé pela orla"] } },
-  "2026-12-30":{"manha": {"praia-posto5": ["", "Dia na praia", "Praia de Copacabana"]}, "tarde": {"copa-green": ["15h", "Almoço"]}, "noite": {"maria-rodrigues": ["", "Jantar"]}},
-  "2026-12-31":{"manha": {"flor-do-caribe": ["11h", "Até as 14h"]}, "tarde": {"constante": ["14h30", "Almoço"], "cafe-cardin": ["", "Café depois do almoço"]}, "noite": {"praia-posto5": ["18h", "Último pôr do sol do ano", "Praia de Copacabana"], "hotel": ["19h", "Retorno ao hotel"], "guacamole-copa": ["21h30", "Jantar"], "reveillon-posto5": ["22h", "Queima de fogos", "Praia de Copacabana"]}},
-  "2027-01-01":{"manha": {"praia-ipanema": ["", "Dia na praia"]}, "tarde": {"galeto-picanha": ["15h", "Almoço"], "hotel": ["18h", "Retorno ao hotel"]}, "noite": {"hotel": ["21h30", "Jantar no hotel"]}} };
+  "2026-12-30":{"manha": {"praia-posto5": ["", "Dia na praia", "Praia de Copacabana"]}, "tarde": {"copa-green": ["15h", "Almoço"]}, "noite": {"maria-rodrigues": ["21h", "Jantar"]}},
+  "2026-12-31":{"manha": {"flor-do-caribe": ["11h", "Até as 14h"]}, "tarde": {"constante": ["14h30", "Almoço"], "cafe-cardin": ["", "Café depois do almoço"]}, "noite": {"praia-posto5": ["18h", "Último pôr do sol do ano", "Praia de Copacabana"], "hotel": ["19h", "Retorno ao hotel"], "guacamole-copa": ["21h30", "Jantar"], "reveillon-posto5": ["22h", "Queima de fogos", "Praia de Copacabana"], "volta-hotel": ["1h", "Retorno ao hotel, já em 1º/01"]}},
+  "2027-01-01":{"manha": {"praia-ipanema": ["", "Dia na praia"]}, "tarde": {"galeto-picanha": ["15h", "Almoço"], "hotel": ["18h", "Retorno ao hotel"]}, "noite": {"hotel": ["21h30", "Jantar no hotel"]}},
+  "2027-01-02":{ manha:{ "voo-cancelado":["10h55","Cancelado"] }, tarde:{ xian:["","Almoço e tarde"] }, noite:{ "voo-volta":["18h05","Voo reagendado"] } } };
 (function(){
   var K="2026-12-26", D=DEFAULT_PLAN[K]={ manha:[], tarde:[["congonhas",1],["voo-ida",1],["hotel",1]], noite:[["guacamole-copa",1],["piemonte-atlantica",1],["praia-posto5",1],["hotel",1]] };
   DAYS.forEach(function(d){ if(d.k===K){ d.tema="Chegada ao Rio"; d.nota="Almoço na sala VIP de Congonhas, voo às 15h e primeira noite perto do hotel, com jantar, sorvete e caminhada na orla."; } });
@@ -2532,13 +2536,24 @@ var HORAS={ "2026-12-26":{
 })();
 /* v18: 30/12, 31/12 e 01/01 como aconteceram; os outros dias não mudam */
 (function(){
-  var R={"2026-12-30": {"tema": "Dia leve na praia de Copacabana", "nota": "Dia mais leve, perto do hotel: praia de Copacabana, almoço no Copa Green por volta das 15h e jantar no Maria Rodrigues.", "plano": {"manha": ["praia-posto5"], "tarde": ["copa-green"], "noite": ["maria-rodrigues"]}}, "2026-12-31": {"tema": "Réveillon em Copacabana", "nota": "Manhã no quiosque Flor do Caribe, almoço no buffet do Constante Restaurante e café no Café Cardin, em frente. No fim da tarde, o último pôr do sol do ano na praia de Copacabana. À noite, jantar no Guacamole e queima de fogos na praia.", "plano": {"manha": ["flor-do-caribe"], "tarde": ["constante", "cafe-cardin"], "noite": ["praia-posto5", "hotel", "guacamole-copa", "reveillon-posto5"]}}, "2027-01-01": {"tema": "Praia em Ipanema", "nota": "Dia na praia de Ipanema, com almoço no Galeto e Picanha na Brasa, e jantar no hotel.", "plano": {"manha": ["praia-ipanema"], "tarde": ["galeto-picanha", "hotel"], "noite": ["hotel"]}}};
+  var R={"2026-12-30": {"tema": "Dia leve na praia de Copacabana", "nota": "Dia mais leve, perto do hotel: praia de Copacabana, almoço no Copa Green por volta das 15h e jantar no Maria Rodrigues às 21h.", "plano": {"manha": ["praia-posto5"], "tarde": ["copa-green"], "noite": ["maria-rodrigues"]}}, "2026-12-31": {"tema": "Réveillon em Copacabana", "nota": "Manhã no quiosque Flor do Caribe, almoço no buffet do Constante Restaurante e café no Café Cardin, em frente. No fim da tarde, o último pôr do sol do ano na praia de Copacabana. À noite, jantar no Guacamole e queima de fogos na praia, com volta ao hotel à 1h.", "plano": {"manha": ["flor-do-caribe"], "tarde": ["constante", "cafe-cardin"], "noite": ["praia-posto5", "hotel", "guacamole-copa", "reveillon-posto5"]}}, "2027-01-01": {"tema": "Praia em Ipanema", "nota": "Dia na praia de Ipanema, com almoço no Galeto e Picanha na Brasa, e jantar no hotel.", "plano": {"manha": ["praia-ipanema"], "tarde": ["galeto-picanha", "hotel"], "noite": ["hotel"]}}};
   Object.keys(R).forEach(function(K){
     var D=DEFAULT_PLAN[K]={}; PERIODS.forEach(function(per){ D[per.k]=R[K].plano[per.k].map(function(id){ return [id,1]; }); });
     DAYS.forEach(function(d){ if(d.k===K){ d.tema=R[K].tema; d.nota=R[K].nota; } });
     if((state.pv||0)<18) PERIODS.forEach(function(per){ state.plan[K][per.k]=D[per.k].map(function(x){ return { id:x[0], s:true }; }); });
   });
   if((state.pv||0)<18){ state.pv=18; save(); }
+})();
+/* v19: volta ao hotel depois dos fogos e 02/01 com o voo reagendado; os outros dias não mudam */
+(function(){
+  var K="2027-01-02", N="2026-12-31", D=DEFAULT_PLAN[K]={ manha:[["voo-cancelado",1]], tarde:[["xian",1]], noite:[["voo-volta",1]] };
+  DEFAULT_PLAN[N].noite.push(["volta-hotel",1]);
+  DAYS.forEach(function(d){ if(d.k===K){ d.tema="Xian e voo de volta"; d.nota="O voo das 10h55 foi cancelado e reagendado para as 18h05. Com isso, o almoço e a tarde foram no Xian. Aeroporto e número do voo a confirmar."; } });
+  if((state.pv||0)<19){
+    PERIODS.forEach(function(per){ state.plan[K][per.k]=D[per.k].map(function(x){ return { id:x[0], s:true }; }); });
+    state.plan[N].noite=state.plan[N].noite.filter(function(x){ return x.id!=="volta-hotel"; }).concat([{ id:"volta-hotel", s:true }]);
+    state.pv=19; save();
+  }
 })();
 if(!state.rev) state.rev=1; /* versão 1 do roteiro.json é igual ao roteiro embutido acima */
 
@@ -3129,7 +3144,7 @@ function wxHtml(k){
 
 /* ---------- Roteiro (timeline) ---------- */
 var routeOn=false, routeLayer=null, legsData=null, routeSeq=0;
-function countTxt(){ var now=new Date(), s=new Date("2026-12-26T00:00:00-03:00"), e=new Date("2027-01-02T12:00:00-03:00");
+function countTxt(){ var now=new Date(), s=new Date("2026-12-26T00:00:00-03:00"), e=new Date("2027-01-02T18:05:00-03:00");
   if(now<s){ var dd=Math.ceil((s-now)/86400000); return dd===1?"Falta 1 dia":"Faltam "+dd+" dias"; } if(now<e) return "Dia "+(Math.floor((now-s)/86400000)+1)+" de 8"; return "Viagem concluída"; }
 /* atualizações que chegam sozinhas (tempo, trajeto, roteiro) esperam a pessoa terminar de escrever */
 var planPend=false;
@@ -3428,7 +3443,7 @@ function applyRoteiro(j){
 }
 /* atualização automática: compara a versão desta página com versao.json, ao abrir e ao voltar para o app.
    Só recarrega a página; roteiro, anotações e salvos ficam no aparelho e não são tocados. */
-var APPV="2027-01-02.1", verT=0;
+var APPV="2027-01-02.2", verT=0;
 function checarVersao(){
   if(location.protocol==="file:" || Date.now()-verT<30000) return; verT=Date.now();
   fetch("versao.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(function(j){
