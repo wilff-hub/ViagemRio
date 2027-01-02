@@ -2008,8 +2008,8 @@ NEWS.forEach(function(n){ n.nova=true; PLACES.push(n); P[n.id]=n; });
 /* pontos de referência pedidos: aeroporto e palco da virada */
 [
   { id:"santos-dumont", cat:"hotel", ic:"aviao", nome:"Aeroporto Santos Dumont", cozinha:"Aeroporto", area:"Centro", end:"Praça Senador Salgado Filho, s/n, Centro", lat:-22.9097959, lng:-43.1638162, noGeo:true,
-    desc:"Aeroporto de voos domésticos, na beira da Baía de Guanabara, ao lado do Centro.", dica:"Confira na passagem se o seu voo é no Santos Dumont ou no Galeão e saia com folga, porque é fim de semana de volta de feriado.",
-    horario:"Confira o horário do seu voo.", preco:"Táxi ou aplicativo (valor a confirmar)", custo:null, status:"ok", tags:[], wiki:[["pt","Aeroporto Santos Dumont"]] },
+    desc:"Aeroporto de voos domésticos, na beira da Baía de Guanabara, ao lado do Centro.", dica:"É daqui que sai o voo de volta, em 02/01, às 18h05.",
+    horario:"Voo de volta às 18h05, em 02/01.", preco:"Táxi ou aplicativo (valor a confirmar)", custo:null, status:"ok", tags:[], wiki:[["pt","Aeroporto Santos Dumont"]] },
   { id:"palco-rio", cat:"festa", ic:"palco", nome:"Palco Rio · palco da virada", cozinha:"Palco principal do Réveillon", area:"Copacabana · Posto 2", end:"Areia em frente ao Copacabana Palace, Av. Atlântica, 1702", lat:-22.9682, lng:-43.1780, aprox:true, noGeo:true,
     aproxTxt:"O ponto marca a areia em frente ao Copacabana Palace. A posição exata da estrutura é aproximada.",
     desc:"Palco principal do Réveillon de Copacabana, montado na areia. Em 31/12: DJ JP às 18h, Djavan às 20h, Simone Mendes às 22h09, fogos à meia-noite, Xande de Pilares com Revelação e Ferrugem às 0h16, Pedro Sampaio às 1h55 e Unidos do Viradouro às 3h22.",
@@ -2145,7 +2145,7 @@ P["mane-copa"].casual=true;
   {"id": "flor-do-caribe", "cat": "bar", "ic": "praia", "tags": ["gastro", "noite"], "nome": "Quiosque Flor do Caribe", "cozinha": "Quiosque na orla", "area": "Copacabana · Posto 5", "end": "Av. Atlântica, na altura do Rio Othon Palace, Copacabana", "lat": -22.9782, "lng": -43.1881, "aprox": true, "noGeo": true, "desc": "Quiosque no calçadão de Copacabana, com comida, bebidas e vista para a praia.", "dica": "Telefone: (21) 99825-6167.", "horario": "Todos os dias, 7h às 23h (confirmar).", "preco": "A confirmar", "fotoDe": "wave", "links": {"site": "https://riotur.rio/onde_comer/flor-do-caribe-qc34/"}},
   {"id": "constante", "cat": "restaurante", "tags": ["gastro"], "nome": "Constante Restaurante", "cozinha": "Buffet", "area": "Copacabana", "end": "Rua Constante Ramos, 35, Copacabana", "lat": -22.974366, "lng": -43.188658, "nota": 3.2, "notaN": 13, "desc": "Restaurante com buffet para o almoço, em frente ao Café Cardin.", "dica": "Só almoço. Telefone: (21) 2256-0170.", "horario": "Todos os dias, 11h às 17h (confirmar).", "preco": "Intermediário, segundo o Tripadvisor", "rest": true, "r7": 1, "links": {"ta": "https://www.tripadvisor.com/Restaurant_Review-g303506-d14112884"}},
   {"id": "praia-ipanema", "cat": "arlivre", "ic": "praia", "nome": "Praia de Ipanema", "area": "Ipanema", "end": "Av. Vieira Souto, Ipanema", "lat": -22.9868, "lng": -43.205, "aprox": true, "noGeo": true, "desc": "Praia entre o Arpoador e o Leblon, conhecida pelo pôr do sol.", "aproxTxt": "O ponto marca a praia de modo geral, não o trecho exato.", "horario": "Livre", "preco": "Gratuito", "custo": 0, "wiki": [["pt", "Praia de Ipanema"]]},
-  {"id": "galeto-picanha", "cat": "restaurante", "tags": ["gastro"], "nome": "Galeto e Picanha na Brasa", "cozinha": "Galeto e churrasco", "area": "Ipanema", "end": "Ipanema (endereço a confirmar)", "lat": null, "lng": null, "desc": "Restaurante de galeto e picanha na brasa, em Ipanema.", "dica": "O endereço ainda precisa ser confirmado, por isso o lugar não aparece no mapa.", "horario": "A confirmar", "preco": "A confirmar", "rest": true}
+  {"id": "galeto-picanha", "cat": "restaurante", "tags": ["gastro"], "nome": "Galeto e Picanha na Brasa", "cozinha": "Galeto e churrasco", "area": "Ipanema", "end": "Rua Barão da Torre, 334, Ipanema", "lat": -22.9835, "lng": -43.204, "aprox": true, "desc": "Restaurante de galeto e picanha na brasa, em Ipanema.", "dica": "Foi o almoço de 1º/01, no dia de praia em Ipanema.", "horario": "A confirmar", "preco": "A confirmar", "rest": true}
 ].forEach(function(r){ PLACES.push(r); P[r.id]=r; });
 
 /* passos da viagem de ida: aparecem só no roteiro, sem mapa nem detalhes */
@@ -2153,8 +2153,8 @@ P["mane-copa"].casual=true;
   { id:"congonhas", passo:true, cat:"hotel", ic:"aviao", nome:"Aeroporto de Congonhas", area:"São Paulo", end:"São Paulo", lat:null, lng:null, desc:"Chegada ao aeroporto e almoço na sala VIP.", wiki:[["pt","Aeroporto de São Paulo/Congonhas"],["pt","Aeroporto de Congonhas"]] },
   { id:"voo-ida", passo:true, cat:"hotel", ic:"aviao", nome:"Voo para o Rio", area:"Saída de Congonhas", end:"São Paulo", lat:null, lng:null, desc:"Voo de São Paulo para o Rio de Janeiro.", fotoDe:"maxims" },
   { id:"volta-hotel", passo:true, cat:"hotel", ic:"hotel", nome:"ibis Copacabana Posto 5", area:"Copacabana · Posto 5", end:"Rua Xavier da Silveira, 82, Copacabana", lat:null, lng:null, desc:"Volta ao hotel depois dos fogos.", fotoDe:"hotel" },
-  { id:"voo-cancelado", passo:true, cat:"hotel", ic:"aviao", nome:"Voo de volta", area:"Aeroporto a confirmar", end:"Rio de Janeiro", lat:null, lng:null, desc:"Voo das 10h55, cancelado.", fotoDe:"aeroporto" },
-  { id:"voo-volta", passo:true, cat:"hotel", ic:"aviao", nome:"Voo de volta", area:"Aeroporto a confirmar", end:"Rio de Janeiro", lat:null, lng:null, desc:"Voo das 18h05, que substituiu o das 10h55.", fotoDe:"aeroporto" }
+  { id:"voo-cancelado", passo:true, cat:"hotel", ic:"aviao", nome:"Voo de volta", area:"Rio de Janeiro", end:"Rio de Janeiro", lat:null, lng:null, desc:"Voo das 10h55, cancelado.", fotoDe:"aeroporto" },
+  { id:"voo-volta", passo:true, cat:"hotel", ic:"aviao", nome:"Voo de volta", area:"Aeroporto Santos Dumont", end:"Praça Senador Salgado Filho, s/n, Centro", lat:null, lng:null, desc:"Voo das 18h05, que substituiu o das 10h55.", fotoDe:"aeroporto" }
 ].forEach(function(r){ PLACES.push(r); P[r.id]=r; });
 
 /* ---------- Categorias para filtros e ícones ---------- */
@@ -2548,7 +2548,7 @@ var HORAS={ "2026-12-26":{
 (function(){
   var K="2027-01-02", N="2026-12-31", D=DEFAULT_PLAN[K]={ manha:[["voo-cancelado",1]], tarde:[["xian",1]], noite:[["voo-volta",1]] };
   DEFAULT_PLAN[N].noite.push(["volta-hotel",1]);
-  DAYS.forEach(function(d){ if(d.k===K){ d.tema="Xian e voo de volta"; d.nota="O voo das 10h55 foi cancelado e reagendado para as 18h05. Com isso, o almoço e a tarde foram no Xian. Aeroporto e número do voo a confirmar."; } });
+  DAYS.forEach(function(d){ if(d.k===K){ d.tema="Xian e voo de volta"; d.nota="O voo das 10h55 foi cancelado e reagendado para as 18h05. Com isso, o almoço e a tarde foram no Xian. O voo sai do Santos Dumont."; } });
   if((state.pv||0)<19){
     PERIODS.forEach(function(per){ state.plan[K][per.k]=D[per.k].map(function(x){ return { id:x[0], s:true }; }); });
     state.plan[N].noite=state.plan[N].noite.filter(function(x){ return x.id!=="volta-hotel"; }).concat([{ id:"volta-hotel", s:true }]);
@@ -3443,7 +3443,7 @@ function applyRoteiro(j){
 }
 /* atualização automática: compara a versão desta página com versao.json, ao abrir e ao voltar para o app.
    Só recarrega a página; roteiro, anotações e salvos ficam no aparelho e não são tocados. */
-var APPV="2027-01-02.2", verT=0;
+var APPV="2027-01-02.3", verT=0;
 function checarVersao(){
   if(location.protocol==="file:" || Date.now()-verT<30000) return; verT=Date.now();
   fetch("versao.json?t="+Date.now(),{ cache:"no-store" }).then(function(r){ return r.ok?r.json():null; }).then(function(j){
