@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-12-29T23:12:00-03:00",
+  "atualizado": "2027-01-02T17:15:00-03:00",
   "sobre": "Roteiro publicado de Rio sem perrengue. O site e o widget leem este arquivo. Em cada período, os itens com escolhido=true formam o roteiro; os demais são alternativas.",
   "viagem": {
     "titulo": "Rio sem perrengue · Réveillon 2026/27",
@@ -300,91 +300,38 @@
       "semana": "Qua",
       "dia": "30",
       "titulo": "Quarta, 30 de dezembro",
-      "tema": "Centro histórico a pé",
-      "nota": "O Museu do Amanhã fecha às quartas. Bom dia para Real Gabinete, Confeitaria Colombo, CCBB e Paço Imperial, todos próximos entre si.",
+      "tema": "Dia leve na praia de Copacabana",
+      "nota": "Dia mais leve, perto do hotel: praia de Copacabana, almoço no Copa Green por volta das 15h e jantar no Maria Rodrigues.",
       "periodos": {
         "manha": [
           {
-            "id": "cafe-ao-leu",
-            "nome": "Café ao Léu",
-            "area": "Copacabana · Posto 5",
-            "escolhido": true
-          },
-          {
             "id": "praia-posto5",
-            "nome": "Areia do Posto 5",
+            "nome": "Praia de Copacabana",
             "area": "Copacabana · Posto 5",
-            "escolhido": false
+            "escolhido": true,
+            "descricao": "Dia na praia",
+            "feito": true
           }
         ],
         "tarde": [
           {
-            "id": "real-gabinete",
-            "nome": "Real Gabinete Português de Leitura",
-            "area": "Centro",
-            "escolhido": true
-          },
-          {
-            "id": "colombo-centro",
-            "nome": "Confeitaria Colombo (Centro)",
-            "area": "Centro",
-            "escolhido": true
-          },
-          {
-            "id": "ccbb",
-            "nome": "CCBB Rio",
-            "area": "Centro",
-            "escolhido": false
-          },
-          {
-            "id": "casa-cave",
-            "nome": "Casa Cavé",
-            "area": "Centro",
-            "escolhido": false
-          },
-          {
-            "id": "paco-imperial",
-            "nome": "Paço Imperial",
-            "area": "Centro · Praça XV",
-            "escolhido": false
-          },
-          {
-            "id": "museu-nacional",
-            "nome": "Museu Nacional (visita parcial)",
-            "area": "São Cristóvão",
-            "escolhido": false
+            "id": "copa-green",
+            "nome": "Copa Green",
+            "area": "Copacabana",
+            "escolhido": true,
+            "hora": "15h",
+            "descricao": "Almoço",
+            "feito": true
           }
         ],
         "noite": [
           {
-            "id": "deck-pestana",
-            "nome": "Deck Bar · Pestana Rio Atlântica",
+            "id": "maria-rodrigues",
+            "nome": "Maria Rodrigues",
             "area": "Copacabana",
-            "escolhido": true
-          },
-          {
-            "id": "zaza",
-            "nome": "Zaza Bistrô",
-            "area": "Ipanema",
-            "escolhido": false
-          },
-          {
-            "id": "guapo",
-            "nome": "GUAPO: Playground",
-            "area": "Local a confirmar",
-            "escolhido": false
-          },
-          {
-            "id": "ravetheworld",
-            "nome": "RAVETHEWORLD com Alok",
-            "area": "Festival de Verão Rio",
-            "escolhido": false
-          },
-          {
-            "id": "sindiqueer",
-            "nome": "V de Viadão · Sindiqueer",
-            "area": "Saúde · Zona Portuária",
-            "escolhido": true
+            "escolhido": true,
+            "descricao": "Jantar",
+            "feito": true
           }
         ]
       }
@@ -394,73 +341,75 @@
       "semana": "Qui",
       "dia": "31",
       "titulo": "Quinta, 31 de dezembro",
-      "tema": "Réveillon no Posto 5",
-      "nota": "A orla de Copacabana é fechada para carros ao longo do dia (horários oficiais a confirmar). Planeje tudo a pé a partir do hotel e evite compromissos longe à tarde. No último ano, o AquaRio fechou às 15h no dia 31.",
+      "tema": "Réveillon em Copacabana",
+      "nota": "Manhã no quiosque Flor do Caribe, almoço no buffet do Constante Restaurante e café no Café Cardin, em frente. No fim da tarde, o último pôr do sol do ano na praia de Copacabana. À noite, jantar no Guacamole e queima de fogos na praia.",
       "periodos": {
         "manha": [
           {
-            "id": "hotel",
-            "nome": "ibis Copacabana Posto 5",
+            "id": "flor-do-caribe",
+            "nome": "Quiosque Flor do Caribe",
             "area": "Copacabana · Posto 5",
-            "escolhido": true
-          },
-          {
-            "id": "praia-posto5",
-            "nome": "Areia do Posto 5",
-            "area": "Copacabana · Posto 5",
-            "escolhido": false
-          },
-          {
-            "id": "cafe-ao-leu",
-            "nome": "Café ao Léu",
-            "area": "Copacabana · Posto 5",
-            "escolhido": false
+            "escolhido": true,
+            "hora": "11h",
+            "descricao": "Até as 14h",
+            "feito": true
           }
         ],
         "tarde": [
           {
-            "id": "baalbeck",
-            "nome": "Baalbeck Delícias Árabes",
+            "id": "constante",
+            "nome": "Constante Restaurante",
             "area": "Copacabana",
-            "escolhido": true
+            "escolhido": true,
+            "hora": "14h30",
+            "descricao": "Almoço",
+            "feito": true
+          },
+          {
+            "id": "cafe-cardin",
+            "nome": "Café Cardin",
+            "area": "Copacabana",
+            "escolhido": true,
+            "descricao": "Café depois do almoço",
+            "feito": true
+          }
+        ],
+        "noite": [
+          {
+            "id": "praia-posto5",
+            "nome": "Praia de Copacabana",
+            "area": "Copacabana · Posto 5",
+            "escolhido": true,
+            "hora": "18h",
+            "descricao": "Último pôr do sol do ano",
+            "feito": true
           },
           {
             "id": "hotel",
             "nome": "ibis Copacabana Posto 5",
             "area": "Copacabana · Posto 5",
-            "escolhido": true
-          }
-        ],
-        "noite": [
+            "escolhido": true,
+            "hora": "19h",
+            "descricao": "Retorno ao hotel",
+            "feito": true
+          },
           {
-            "id": "reveillon-pink",
-            "nome": "Réveillon Pink Flamingo 2027",
-            "area": "Copacabana · Posto 6",
-            "escolhido": true
+            "id": "guacamole-copa",
+            "nome": "Guacamole Taqueria",
+            "area": "Copacabana",
+            "escolhido": true,
+            "hora": "21h30",
+            "descricao": "Jantar",
+            "feito": true
           },
           {
             "id": "reveillon-posto5",
-            "nome": "Virada na areia do Posto 5",
+            "nome": "Praia de Copacabana",
             "area": "Copacabana · Posto 5",
-            "escolhido": false
-          },
-          {
-            "id": "reveillon-cheers",
-            "nome": "Réveillon Cheers 2027",
-            "area": "Centro · Museu do Amanhã",
-            "escolhido": false
-          },
-          {
-            "id": "reveillon-blk",
-            "nome": "Réveillon BLK Rio (Festa Black)",
-            "area": "Glória · Marina da Glória",
-            "escolhido": false
-          },
-          {
-            "id": "white-rooftop",
-            "nome": "White Rooftop Réveillon · Santa Teresa",
-            "area": "Santa Teresa",
-            "escolhido": false
+            "escolhido": true,
+            "hora": "22h",
+            "descricao": "Queima de fogos",
+            "feito": true
           }
         ]
       }
@@ -470,55 +419,48 @@
       "semana": "Sex",
       "dia": "01",
       "titulo": "Sexta, 1º de janeiro",
-      "tema": "Feriado e recuperação",
-      "nota": "No último 1º de janeiro, Museu do Amanhã, MAR, CCBB, Jardim Botânico e até o Forte de Copacabana não abriram. Dia de descanso, praia e programação perto do hotel.",
+      "tema": "Praia em Ipanema",
+      "nota": "Dia na praia de Ipanema, com almoço no Galeto e Picanha na Brasa, e jantar no hotel.",
       "periodos": {
         "manha": [
           {
-            "id": "hotel",
-            "nome": "ibis Copacabana Posto 5",
-            "area": "Copacabana · Posto 5",
-            "escolhido": true
-          },
-          {
-            "id": "cafe-ao-leu",
-            "nome": "Café ao Léu",
-            "area": "Copacabana · Posto 5",
-            "escolhido": false
+            "id": "praia-ipanema",
+            "nome": "Praia de Ipanema",
+            "area": "Ipanema",
+            "escolhido": true,
+            "descricao": "Dia na praia",
+            "feito": true
           }
         ],
         "tarde": [
           {
-            "id": "praia-farme",
-            "nome": "Praia da Farme (Ipanema)",
+            "id": "galeto-picanha",
+            "nome": "Galeto e Picanha na Brasa",
             "area": "Ipanema",
-            "escolhido": true
+            "escolhido": true,
+            "hora": "15h",
+            "descricao": "Almoço",
+            "feito": true
           },
           {
-            "id": "praia-posto5",
-            "nome": "Areia do Posto 5",
+            "id": "hotel",
+            "nome": "ibis Copacabana Posto 5",
             "area": "Copacabana · Posto 5",
-            "escolhido": false
+            "escolhido": true,
+            "hora": "18h",
+            "descricao": "Retorno ao hotel",
+            "feito": true
           }
         ],
         "noite": [
           {
-            "id": "festa-raro",
-            "nome": "Festa Raro",
-            "area": "Centro · Praça Mauá",
-            "escolhido": false
-          },
-          {
-            "id": "welcome-rio",
-            "nome": "Welcome Rio 2027",
-            "area": "Local a confirmar",
-            "escolhido": false
-          },
-          {
-            "id": "tau-bar",
-            "nome": "Tau Bar Club",
-            "area": "Copacabana · Posto 6",
-            "escolhido": false
+            "id": "hotel",
+            "nome": "ibis Copacabana Posto 5",
+            "area": "Copacabana · Posto 5",
+            "escolhido": true,
+            "hora": "21h30",
+            "descricao": "Jantar no hotel",
+            "feito": true
           }
         ]
       }
@@ -1381,6 +1323,78 @@
       "preco": "A confirmar",
       "descricao": "Boteco na parte interna de Copacabana, para jantar e tomar chope.",
       "google_maps": "https://www.google.com/maps/search/?api=1&query=Boteco%20Bom%20de%20Copo%2C%20Rua%20Constante%20Ramos%2C%20120%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "copa-green": {
+      "nome": "Copa Green",
+      "categoria": "restaurante",
+      "categoria_nome": "Gastronomia",
+      "area": "Copacabana",
+      "endereco": "Rua Djalma Ulrich, 50, Copacabana",
+      "lat": -22.9789326,
+      "lng": -43.1900547,
+      "cozinha": "Brasileira e pizza",
+      "horario": "Domingo a quarta, 11h à 0h; quinta a sábado, 11h à 1h (confirmar).",
+      "preco": "A confirmar",
+      "descricao": "Restaurante de comida brasileira e pizza, perto da praia e do hotel.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Copa%20Green%2C%20Rua%20Djalma%20Ulrich%2C%2050%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "flor-do-caribe": {
+      "nome": "Quiosque Flor do Caribe",
+      "categoria": "bar",
+      "categoria_nome": "Gastronomia",
+      "area": "Copacabana · Posto 5",
+      "endereco": "Av. Atlântica, na altura do Rio Othon Palace, Copacabana",
+      "lat": -22.9782,
+      "lng": -43.1881,
+      "aproximado": true,
+      "cozinha": "Quiosque na orla",
+      "horario": "Todos os dias, 7h às 23h (confirmar).",
+      "preco": "A confirmar",
+      "descricao": "Quiosque no calçadão de Copacabana, com comida, bebidas e vista para a praia.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Quiosque%20Flor%20do%20Caribe%2C%20Av.%20Atl%C3%A2ntica%2C%20na%20altura%20do%20Rio%20Othon%20Palace%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "constante": {
+      "nome": "Constante Restaurante",
+      "categoria": "restaurante",
+      "categoria_nome": "Gastronomia",
+      "area": "Copacabana",
+      "endereco": "Rua Constante Ramos, 35, Copacabana",
+      "lat": -22.974366,
+      "lng": -43.188658,
+      "cozinha": "Buffet",
+      "horario": "Todos os dias, 11h às 17h (confirmar).",
+      "preco": "Intermediário, segundo o Tripadvisor",
+      "descricao": "Restaurante com buffet para o almoço, em frente ao Café Cardin.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Constante%20Restaurante%2C%20Rua%20Constante%20Ramos%2C%2035%2C%20Copacabana%2C%20Rio%20de%20Janeiro"
+    },
+    "praia-ipanema": {
+      "nome": "Praia de Ipanema",
+      "categoria": "arlivre",
+      "categoria_nome": "Praias e natureza",
+      "area": "Ipanema",
+      "endereco": "Av. Vieira Souto, Ipanema",
+      "lat": -22.9868,
+      "lng": -43.205,
+      "aproximado": true,
+      "horario": "Livre",
+      "preco": "Gratuito",
+      "descricao": "Praia entre o Arpoador e o Leblon, conhecida pelo pôr do sol.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Praia%20de%20Ipanema%2C%20Av.%20Vieira%20Souto%2C%20Ipanema%2C%20Rio%20de%20Janeiro"
+    },
+    "galeto-picanha": {
+      "nome": "Galeto e Picanha na Brasa",
+      "categoria": "restaurante",
+      "categoria_nome": "Gastronomia",
+      "area": "Ipanema",
+      "endereco": "Ipanema (endereço a confirmar)",
+      "lat": null,
+      "lng": null,
+      "aproximado": true,
+      "cozinha": "Galeto e churrasco",
+      "horario": "A confirmar",
+      "preco": "A confirmar",
+      "descricao": "Restaurante de galeto e picanha na brasa, em Ipanema.",
+      "google_maps": "https://www.google.com/maps/search/?api=1&query=Galeto%20e%20Picanha%20na%20Brasa%2C%20Ipanema%2C%20Rio%20de%20Janeiro"
     }
   }
 }
